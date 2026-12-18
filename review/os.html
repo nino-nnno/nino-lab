@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>操作系统原理 · 期末复习指南</title>
+<style>
+:root{--ink:oklch(26% .035 185);--mut:oklch(46% .024 185);--line:oklch(90% .012 180);--hot:oklch(54% .17 39);--green:oklch(40% .077 177);--mint:oklch(95% .03 165)}
+*{box-sizing:border-box}body{margin:0;background:oklch(98.6% .004 170);font:15px/1.75 "Microsoft YaHei",sans-serif;color:var(--ink)}header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1120px,93%);margin:auto}.flex,nav,.row{display:flex;align-items:center;gap:12px}nav{height:72px;gap:32px}nav strong{font-size:18px;margin-right:22px}.logo{font:bold 19px monospace;padding:6px;background:var(--ink);color:white;border-radius:7px}button,select{font:inherit;cursor:pointer;border:none;color:inherit;background:none;padding:6px 10px;border-radius:7px}button:hover,select:hover,summary:hover{color:var(--hot)}nav button{height:100%;border-radius:0;border-bottom:3px solid transparent;padding:3px 0 0}nav .on{border-color:var(--hot);color:var(--hot);font-weight:bold}.end{margin-left:auto}small,.sub{color:var(--mut);font-size:13px}b,summary,h2,h1{font-weight:700}h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,44px);letter-spacing:1px;line-height:1.45;margin:4px 0 10px}h2{font-size:21px}main{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:30px;margin:30px 0 60px}.hero{background:linear-gradient(105deg,var(--mint) 40%,transparent 94%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),var(--mint);background-size:auto,22px 22px,22px 22px,auto;margin-top:28px;overflow:hidden;position:relative;padding:31px 4%;border-radius:16px;border:1px solid var(--line)}.hero svg{position:absolute;right:3%;width:38%;top:0;height:100%}.hero b{font: bold 13px monospace;color:var(--green);letter-spacing:2px}.hero p{color:var(--green);font-weight:600}.hero button,.cta{margin-top:20px;background:var(--ink);color:white;padding:9px 19px;font-weight:bold}.hero button:hover,.cta:hover{background:var(--green);color:white}.panel,details{background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}.panel{padding:22px}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:18px 21px;font-size:17px}summary:after{content:'＋';font-weight:400}details[open]>summary:after{content:'−'}summary i{font:bold 16px monospace;color:var(--green);background:var(--mint);padding:8px;border-radius:7px}.row{padding:15px 0;margin:0 22px;border-top:1px solid var(--line);align-items:flex-start}.row p{color:var(--mut);font-size:14px;margin-top:3px}input{width:18px;height:18px;accent-color:var(--green);flex:none;margin:5px 1px;cursor:pointer}input:checked+div b{text-decoration:line-through;color:var(--mut)}em{font-style:normal;color:var(--hot)}.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0}.bar div{height:100%;background:var(--green)}.tools{margin-bottom:16px;flex-wrap:wrap}.tools button,select,.outline{border:1px solid var(--line);background:white;font-size:14px}.tools .on,.pick{color:var(--green);background:var(--mint);border-color:var(--green)}aside h2{font-size:18px}.dist{display:grid;grid-template-columns:54px 1fr 42px;gap:12px;align-items:center;font-size:14px;margin:9px 0}.dist .bar{height:7px}.dist:last-of-type .bar div{background:var(--hot)}.link{color:var(--hot);padding:0;font-weight:bold}hr{border:none;border-top:1px solid var(--line);margin:18px 0}.opt{display:block;text-align:left;width:100%;margin:10px 0;border:1px solid var(--line);padding:11px}.answer{padding:14px;background:var(--mint);border-radius:8px;margin-top:14px;white-space:pre-line}.body{padding:0 22px 20px;white-space:pre-line}table{width:100%;text-align:center;border-collapse:collapse;margin:15px 0;font-size:14px}td,th{padding:6px 2px;border-bottom:1px solid var(--line)}a{color:var(--green)}.q{font-size:17px;margin:16px 0;white-space:pre-line}.gap{margin-top:14px}.hidden{display:none}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:12px}nav{gap:17px;height:auto;flex-wrap:wrap;padding-top:12px}nav strong{margin:0}nav button{height:43px}.hero svg{right:0;width:34%}}
+@media(max-width:640px){nav strong{width:100%}nav{gap:6px;justify-content:space-between;font-size:14px}nav .end{position:absolute;right:4%;top:16px}.hero{margin-top:15px;padding:21px 15px}.hero svg{top:auto;bottom:0;height:46%;width:39%}.hero p{font-size:13px}.tools{gap:6px}.tools button{padding:5px 7px}summary{padding:13px;gap:8px;font-size:15px}.row{margin:0 14px}.panel{padding:16px}h2{font-size:18px}main{margin-top:20px}}
+</style>
+<header><nav class="wrap"><strong><span class="logo">&gt;_</span>　OS 复习手册</strong><button onclick="go(0)">考前速记</button><button onclick="go(1)">作业题库</button><button onclick="go(2)">大题精练</button><button onclick="go(3)">考试大纲</button><small class="end" id="status"></small></nav></header>
+<div class="wrap"><div class="hero" id="hero"><b>● FINAL REVIEW　/　2026</b><h1>操作系统原理</h1><p>期末复习指南　 ·　闭卷笔试　 /　90 分钟　 /　100 分</p><button onclick="practice('wrong')">重练历史错题　→</button>
+<svg viewBox="0 0 410 235" aria-label="复古电脑与教材插画" role="img">
+<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#266659" d="M0 0h2"/></pattern></defs>
+<ellipse fill="#badaca" cx="212" cy="198" rx="182" ry="17"/>
+<g stroke="#193d38" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="#fff8dd">
+<path d="M27 166h106v30H27Q14 181 27 166" fill="#ed7844"/><path d="M132 172H29q-6 9 0 17h103"/><path d="M39 139h97v27H39Q28 152 39 139" fill="#52ab93"/><path d="M136 145H42q-5 8 0 15h94"/>
+<path d="M57 139q-9-17 3-27h49l-4 27" fill="#ffba68"/><path d="M72 111Q40 82 60 70Q80 75 78 109M78 111Q72 54 96 56Q108 76 85 110M89 111Q113 75 124 89Q125 104 95 111" fill="#56ad89"/>
+<rect x="114" y="25" width="194" height="133" rx="16" fill="#89b4a4"/><rect x="111" y="25" width="166" height="133" rx="15"/><rect x="126" y="39" width="135" height="94" rx="15" fill="#89b4a4"/><rect x="132" y="45" width="123" height="82" rx="13" fill="#193d38"/>
+<path d="M151 70l15 13-15 13m28 0h21" stroke="#94efbe" stroke-width="6" fill="none"/><path d="M132 145h24m77 0h13" stroke-width="5"/><circle cx="257" cy="145" r="3" fill="#ed7844"/><path d="M286 58v41m7-41v41m7-41v41" stroke-width="2"/>
+<rect x="107" y="158" width="208" height="32" rx="6" fill="#89b4a4"/><rect x="107" y="158" width="174" height="32" rx="6"/><path d="M212 173h49" stroke-width="5"/><path d="M120 166h56v16h-56" fill="url(#dots)" stroke="none"/>
+<path d="M118 181h154l14 25H96zM96 206v6h190v-6" /><path d="M124 189h141m-148 8h20m12 0h84m12 0h24" stroke-dasharray="6 5"/>
+<path d="M316 171q83-63 49 20" fill="none"/><path d="M334 197q4-30 31-20 16 8 12 20z"/><path d="M356 177l-1 7"/>
+<path fill="#ff8945" d="M347 46q2 21 18 22-16 2-18 22-2-20-18-22 16-1 18-22Z"/><path d="M68 27v17m-8-9h16m303 61v13m-6-6h12"/></g></svg></div>
+<main><section id="content"></section><aside id="side"></aside></main></div><script>
+const Q=[[1, 1, "(单选题)", "操作系统的基本类型主要有（）。", ["A. 批处理系统、分时操作系统及实时操作系统", "B. 单用户系统、多用户系统和批处理系统", "C. 批处理系统、分时系统和多任务系统", "D. 实时系统、分时系统和多用户系统"], "A :批处理系统、分时操作系统及实时操作系统;", false], [1, 2, "(单选题)", "操作系统是（）对 进行管理的软件。", ["A. 软件", "B. 应用程序", "C. 计算机资源", "D. 硬件"], "C :计算机资源;", false], [1, 3, "(单选题)", "下列关于批处理系统的叙述中，正确的是（） 。 ①批处理系统允许多个用户与计算机直接交互 ②批处理系统分为单道批处理系统和多道批处理系统 ③中断技术使得多道批处理系统的 I/O 设备可与 CPU 并行工作", ["A. 仅 ①、②", "B. 仅 ②", "C. 仅 ②、③", "D. 仅 ①、③"], "C :仅②、③;", true], [1, 4, "(单选题)", "如果分时操作系统的时间片一定，那么（） ，则响应时间越长。", ["A. 用户数越多", "B. 内存越多", "C. 用户数越少", "D. 内存越少"], "A :用户数越多;", false], [1, 5, "(单选题)", "计算机操作中，最外层的 是（） 。", ["A. 系统软件", "B. 应用软件", "C. 支撑软件", "D. 硬件系统"], "B :应用软件;", false], [1, 6, "(单选题)", "分时操作系统通常采用（） 策略为用户服务 。", ["A. 短作业优先", "B. 时间片加权分配", "C. 时间片轮转", "D. 可靠性和灵活性"], "C :时间片轮转;", false], [1, 7, "(单选题)", "下列存储器中速度最快的是（） 。", ["A. 内存", "B. 磁盘", "C. 寄存器", "D. Cache"], "C :寄存器;", false], [1, 8, "(单选题)", "若把操作系统看作计算机资源的管理者，则下列的（） 不属于操作系统所管理的资源。", ["A. 中断", "B. 磁盘", "C. CPU", "D. 内存"], "A :中断;", false], [1, 9, "(单选题)", "操作系统是一种（） 。", ["A. 工具软件", "B. 应用软件", "C. 系统软件", "D. 通用软件"], "C :系统软件;", false], [1, 10, "(单选题)", "下面关于操作系统的叙述中正确的是（） 。", ["A. 批处理作业必须具有作业控制信息", "B. 分时系统不一定都具有人机交互能力", "C. 由于采用了分时技术，用户可以独占计算机的资源", "D. 从响应时间的角度看，实时系统和分时系统差不多"], "A :批处理作业必须具有作业控制信息;", false], [1, 11, "(单选题)", "使多个用户通过与计算机相连的终端、以交互方式同时使用计算机的操作系统是（） 。", ["A. 实时系统", "B. 多道批处理系统", "C. 分时系统", "D. 单道批处理系统"], "C :分时系统;", false], [1, 12, "(填空题)", "如果操作系统在用户提交作业后，不提供交互功能，它所追求的是计算机资源的高利用率、大吞吐量和作业流程的自动化，则属于 类型；如果操作系统具有很强的交互性，可同时供多个用户使用，但时间响应不太及时， 则属于 类型；如果操作系统可靠性高，时间响应及时，但仅有简单的交互能力，则属于 类型。 A. 分时 B. 实时 C. 集群 D. 批处理", [], "(1) D (2) A (3) B", false], [1, 13, "(填空题)", "允许若干作业同时装入主存储器，使一个中央处理机轮流地执行各个作业，各作业可以同时使用各自所需的外围设备，提高资源利用率，但作业执行时用户不能直接干预的操作系统是 。", [], "(1) 多道批处理操作系统", false], [1, 14, "(填空题)", "计算机系统由 和 两大部分组成。", [], "(1) 硬件子系统 (2) 软件子系统", false], [2, 1, "(单选题)", "处理器中的寄存器主要分为哪两类？", ["A. 用户程序可见寄存器和控制与状态寄存器", "B. 数据寄存器和地址寄存器", "C. 内存寄存器和I/O寄存器", "D. 通用寄存器和专用寄存器"], "A :用户程序可见寄存器和控制与状态寄存器;", false], [2, 2, "(单选题)", "条件码寄存器中的零标志位（ZF）主要用于什么？", ["A. 指示运算结果是否溢出", "B. 指示运算结果是否为零", "C. 指示运算结果是否为正数", "D. 指示是否有进位发生"], "B :指示运算结果是否为零;", false], [2, 3, "(单选题)", "下列哪个寄存器用于存储下一条要执行的指令的地址？", ["A. 程序计数器PC", "B. 指令寄存器IR", "C. 栈指针寄存器SP", "D. 数据寄存器AX"], "A :程序计数器PC;", false], [2, 4, "(单选题)", "程序状态字PSW不包括以下哪项内容？", ["A. 用户栈指针", "B. 指令寄存器IR", "C. 程序计数器PC", "D. 条件码CC"], "A :用户栈指针;", true], [2, 5, "(单选题)", "用户栈主要用于保存什么信息？", ["A. 中断现场信息", "B. 应用程序的子程序调用参数、返回值等", "C. 程序状态字PSW", "D. OS程序间相互调用的参数"], "B :应用程序的子程序调用参数、返回值等;", false], [2, 6, "(单选题)", "在处理器模式中，哪个模式可以执行全部指令？", ["A. 应用程序级", "B. 用户态", "C. 内核态", "D. 共享库级"], "C :内核态;", false], [2, 7, "(单选题)", "下列哪个中断是来自CPU执行指令以外的事件？", ["A. 异常", "B. 时钟中断", "C. 操作数溢出", "D. 除数为零中断"], "B :时钟中断;", false], [2, 8, "(多选题)", "用户程序可见寄存器主要包括哪些类型？", ["A. 地址寄存器", "B. 数据寄存器", "C. 状态寄存器", "D. 控制寄存器"], "AB :地址寄存器; 数据寄存器;", true], [2, 9, "(多选题)", "控制与状态寄存器中包括哪些特殊的寄存器？", ["A. 指令寄存器IR", "B. 程序计数器PC", "C. 数据寄存器DX", "D. 程序状态字PSW"], "ABD :指令寄存器IR; 程序计数器PC; 程序状态字PSW;", false], [2, 10, "(判断题)", "寄存器是计算机中用于存储数据和指令的高速存储设备，其存储容量一般很大。（）", [], "错", false], [2, 11, "(判断题)", "程序计数器PC用于存储当前正在执行的指令的地址。（）", [], "错", false], [2, 12, "(判断题)", "用户程序可以直接访问和修改控制与状态寄存器。（）", [], "错", false], [2, 13, "(判断题)", "特权指令只能在用户态下执行。（）", [], "错", false], [2, 14, "(判断题)", "执行系统调用时，处理器模式从用户态切换到内核态是自愿的。（）", [], "对", false], [2, 15, "(判断题)", "当中断发生时，运行用户态的CPU会立即进入内核态。（）", [], "对", false], [2, 16, "(判断题)", "条件码寄存器中的溢出标志位（OF）主要用于无符号数的加减法运算。（）", [], "错", false], [3, 1, "(单选题)", "系统可把等待资源的进程组织成等待队列，这样的等待队列有 。", ["A. 0个", "B. 1个或多个", "C. 2个", "D. 1个"], "B :1个或多个;", false], [3, 2, "(单选题)", "进程的组成部分中 是进程存在的唯一标志 。", ["A. PCB", "B. 共享程序", "C. 数据集合", "D. 非共享程序"], "A :PCB;", false], [3, 3, "(单选题)", "在进程管理中，当 时，进程从阻塞状态变为就绪状态 。", ["A. 等待的事件发生", "B. 进程被进程调度程序选中", "C. 时间片用完", "D. 等待某一事件"], "A :等待的事件发生;", false], [3, 4, "(单选题)", "能从一种状态转变为 3 种状态的进程状态是 。", ["A. 阻塞", "B. 完成", "C. 就绪", "D. 执行"], "D :执行;", false], [3, 5, "(单选题)", "采用时间片轮转调度算法是为了 。", ["A. 优先级高的进程能得到及时调度", "B. 需 CPU 最短的进程先执行", "C. 多个终端用户能得到系统的及时响应", "D. 先来先服务"], "C :多个终端用户能得到系统的及时响应;", false], [3, 6, "(单选题)", "已经获得了除 以外的所有运行所需资源的进程处于就绪状态。", ["A. 打印机", "B. CPU", "C. 存储器", "D. 磁盘空间"], "B :CPU;", false], [3, 7, "(单选题)", "分配到必要的资源并获得处理机时的进程状态是 。", ["A. 执行状态", "B. 就绪状态", "C. 阻塞状态", "D. 新状态"], "A :执行状态;", false], [3, 8, "(单选题)", "在操作系统中，进程是一个具有独立运行功能的程序在某个数据集合上的一次 。", ["A. 等待过程", "B. 关联过程", "C. 单独过程", "D. 运行过程"], "D :运行过程;", false], [3, 9, "(单选题)", "分配给进程占用处理机的时间到而强迫进程让出处理机，或有更高优先级的进程要运行，迫使正在运行的进程让出处理机，则进程状态变化的情况为 。", ["A. 就绪状态→执行状态", "B. 执行状态→阻塞状态", "C. 执行状态→就绪状态", "D. 阻塞状态→就绪状态"], "C :执行状态→就绪状态;", false], [3, 10, "(单选题)", "下列进程变化状态中， 变化是不可能发生的 。", ["A. 执行→阻塞", "B. 阻塞→就绪", "C. 阻塞→执行", "D. 执行→就绪"], "C :阻塞→执行;", false], [3, 11, "(单选题)", "进程从执行态到阻塞状态可能是由于 。", ["A. 进程调度程序的调度", "B. 请求某种资源", "C. 现运行进程时间片用完", "D. 释放某种资源"], "B :请求某种资源;", false], [3, 12, "(多选题)", "进程的 3 种基本状态是 。", ["A. 就绪状态", "B. 新状态", "C. 终止状态", "D. 执行状态", "E. 阻塞状态"], "ADE :就绪状态; 执行状态; 阻塞状态;", false], [3, 13, "(多选题)", "在任何时刻，一个进程的状态变化 引起另一个进程的状态变化。", ["A. 必然", "B. 一定", "C. 可能", "D. 不能", "E. 不一定"], "CE :可能; 不一定;", false], [3, 14, "(多选题)", "下列 情况引起的进程切换一定会执行另外一个进程。", ["A. 一个进程执行结束", "B. 一个进程从执行态变成就绪态", "C. 一个进程由阻塞态变成就绪态", "D. 一个进程从阻塞态变成执行态", "E. 一个进程从执行态变成阻塞态"], "ABE :一个进程执行结束; 一个进程从执行态变成就绪态  ; 一个进程从执行态变成阻塞态;", false], [3, 15, "(填空题)", "抢占式的优先级调度算法在 操作系统中很有用。", [], "(1) 实时操作系统", false], [3, 16, "(填空题)", "时间片轮转调度算法经常用于 操作系统。", [], "(1) 分时操作系统", false], [3, 17, "(填空题)", "在 调度算法中，按照进程进入就绪队列的先后顺序来分配处理机 。", [], "(1) 先来先服务", false], [3, 18, "(填空题)", "进程控制块包含 、 、 。", [], "(1) 标识信息 (2) 现场信息 (3) 控制信息", false], [4, 1, "(单选题)", "静态重定位 不能够实现下面哪一项（）", ["A. 程序运行过程中在内存移动位置", "B. 程序装入内存完成地址变换", "C. 将可执行模块装入连续内存分区", "D. 将逻辑地址转换为物理地址"], "A :程序运行过程中在内存移动位置;", false], [4, 2, "(单选题)", "下列存储管理模式中，二维段式逻辑地址，程序占用多个主存可变分区的是（）", ["A. 页式存储管理", "B. 单连续分区存储管理", "C. 段式存储管理", "D. 段页式存储管理"], "C :段式存储管理;", false], [4, 3, "(单选题)", "下面关于 虚拟存储器基本思想 ，说法正确的是（）", ["A. 虚拟存储器不需要局部性原理就可以实现", "B. 进程全部信息存放在辅存，执行时只装入部分内容，按需调入调出", "C. 虚拟存储器要求物理内存大小大于程序总大小才能运行", "D. 运行进程时，必须把进程全部内容装入主存才能执行"], "B :进程全部信息存放在辅存，执行时只装入部分内容，按需调入调出;", false], [4, 4, "(单选题)", "界限寄存器用于存储保护，下面说法属于可变分区存储保护实现的是（）", ["A. 只设置下限寄存器，不需要限长寄存器", "B. 越界时系统直接删除进程，不会产生中断", "C. 使用基址寄存器 + 限长寄存器，判断逻辑地址是否小于限长", "D. 只检查物理地址大小，不需要和寄存器对比"], "C :使用基址寄存器 + 限长寄存器，判断逻辑地址是否小于限长;", false], [4, 5, "(多选题)", "下面关于静态重定位与动态重定位说法正确的有（）", ["A. 静态重定位装入内存时完成地址转换", "B. 动态重定位支持内存移动，内存利用率更高", "C. 静态重定位的程序运行中可以在内存移动", "D. 动态重定位需要硬件重定位寄存器支持"], "ABD :静态重定位装入内存时完成地址转换; 动态重定位支持内存移动，内存利用率更高; 动态重定位需要硬件重定位寄存器支持;", false], [4, 6, "(多选题)", "属于存储管理五大功能的有（）", ["A. 进程 CPU 调度", "B. 地址转换", "C. 主存分配与去配", "D. 存储保护"], "BCD :地址转换; 主存分配与去配; 存储保护;", false], [4, 7, "(判断题)", "CPU 访问内存时，硬件将访问地址和界限寄存器比较；如果访问地址越界，系统将触发存储保护越界中断，交由操作系统处理。（）", [], "对", false], [4, 8, "(判断题)", "物理地址又称为相对地址，用户写程序直接使用物理地址编程。（）", [], "错", false], [4, 9, "(判断题)", "虚拟存储器运行程序时，必须将整个程序全部装入物理内存才可以开始运行。（）", [], "错", false], [5, 1, "(单选题)", "在固定分区分配中，每个分区的大小是 。", ["A. 可以不同但预先固定", "B. 随进程程度变化", "C. 相同", "D. 可以不同但根据进程程度固定"], "A :可以不同但预先固定;", false], [5, 2, "(单选题)", "在可变分区存储管理中，某进程完成后要收回其内存空间，该空间可能与相邻空闲区合并，修改空闲区表使空闲区始址改变但空闲区数不变的是 情况 。", ["A. 无上邻空闲区但有下邻空闲区", "B. 有上邻空闲区也有下邻空闲区", "C. 有上邻空闲区但无下邻空闲区", "D. 无上邻空闲区也无下邻空闲区"], "A :无上邻空闲区但有下邻空闲区;", false], [5, 3, "(单选题)", "可变分区方式常用的内存分配算法中， 总是找到能满足进程要求的最大空闲区分配。", ["A. 最先适应算法", "B. 最坏适应算法", "C. 最优适应算法", "D. 邻近适应算法"], "B :最坏适应算法;", false], [5, 4, "(单选题)", "下列 存储方式不能实现虚拟存储器 。", ["A. 分区", "B. 段页式", "C. 页式", "D. 段式"], "A :分区;", false], [5, 5, "(单选题)", "分区管理要求对每一个进程都分配 的内存单元 。", ["A. 地址连续", "B. 若干不连续的帧", "C. 若干地址不连续", "D. 若干连续的页"], "A :地址连续;", false], [5, 6, "(单选题)", "存储管理主要管理的是 。", ["A. 外存存储器系统区", "B. 内存储器用户区", "C. 外存存储器用户区", "D. 内存储器系统区"], "B :内存储器用户区;", false], [5, 7, "(单选题)", "固定分区存储管理中，CPU在执行作业的指令时，均会核对不等式 是否成立，若不成立，则产生地址越界中断事件，中止该指令的执行。", ["A. 界限寄存器 ≤绝对地址 \u003c 最大地址", "B. 基址寄存器 \u003c 绝对地址 \u003c 限长寄存器", "C. 下限地址 ≤绝对地址 \u003c 上限地址", "D. 基址寄存器 ≤绝对地址≤限长寄存器"], "C :下限地址≤绝对地址\u003c上限地址;", false], [5, 8, "(单选题)", "将主存空闲区按地址顺序从小到大登记在空闲区表中，每次分配时总是顺序查找空闲区表，此种分配算法称为 分配算法。", ["A. 最坏适配", "B. 最先适配", "C. 最优适配", "D. 随机适配"], "B :最先适配;", false], [5, 9, "(单选题)", "可变分区存储管理系统中，若采用最优适应分配算法， “空闲区表”中的空闲区可按 顺序排列。", ["A. 地址递减", "B. 地址递增", "C. 长度递增", "D. 长度递减"], "C :长度递增;", false], [5, 10, "(填空题)", "将进程地址空间中的逻辑地址转换为内存中物理地址的过程称为 。", [], "(1) 地址转换；重定位", false], [5, 11, "(填空题)", "为了解决碎片问题，可采用一种方法，将内存中的所有进程进行移动，使原来分散的多个小分区拼接成一个大分区，这种方法称为 。", [], "(1) 移动技术； 主存紧凑", false], [6, 1, "(单选题)", "磁盘和主存进行信息交换的基本单位是 。", ["A. 盘面", "B. 磁盘块（扇区）", "C. 柱面", "D. 磁道"], "B :磁盘块（扇区）;", false], [6, 2, "(单选题)", "指定扇区旋转到磁头下所需的时间是 。", ["A. 优化时间", "B. 寻道时间", "C. 旋转时间", "D. 传输时间"], "C :旋转时间;", false], [6, 3, "(单选题)", "磁头在移动臂带动下移动到指定磁道所花的时间是 。", ["A. 寻道时间", "B. 传输时间", "C. 优化时间", "D. 旋转时间"], "A :寻道时间;", false], [6, 4, "(单选题)", "由磁头进行读/写完成信息传送的时间是 。", ["A. 优化时间", "B. 传输时间", "C. 旋转时间", "D. 寻道时间"], "B :传输时间;", false], [6, 5, "(填空题)", "文件的逻辑结构有两种实现形式，分别是无结构的 和有结构的 。", [], "(1) 流式文件 (2) 记录式文件", false], [6, 6, "(判断题)", "并发的进程之间存在竞争和协作 两种基本关系，即 进程间的互斥与同步关系。", [], "对", false], [6, 7, "(多选题)", "以下哪一项属于死锁产生的必要条件？", ["A. 资源不可抢夺", "B. 循环等待链", "C. 互斥使用资源", "D. 占有已分得的资源同时等待请求的资源"], "ABCD :资源不可抢夺; 循环等待链; 互斥使用资源; 占有已分得的资源同时等待请求的资源;", false]];
+const C=[["计算机操作系统概述", ["认识操作系统的目标和作用★", "认识操作系统的发展过程★", "掌握操作系统的基本特性", "掌握操作系统的主要功能★", "了解操作系统的OS结构设计"]], ["处理器管理", ["了解前期图和程序执行", "掌握进程的定义、特征及进程的组成，掌握进程与程序的区别★", "掌握进程的三态图以及三种基本状态的转换★", "了解进程控制的操作过程", "掌握线程与进程的区别；掌握线程的状态和线程控制块", "理解线程的创建和终止", "理解处理机的三级调度层次★", "掌握批处理系统的目标，如周转时间，带权周转时间，吞吐量等★", "理解作业与作业调度的主要任务★", "掌握先来先服务算法、短作业优先算法的思想，并能用该算法解决实际问题★", "掌握高响应比优先调度算法的思想，并能用该算法解决实际问题", "理解进程调度的任务、进程调度方式★", "掌握轮转调度算法的思想，并能用该算法解决实际问题★"]], ["存储管理", ["掌握存储器的多层结构★", "掌握程序的三种装入方式", "了解程序的三种链接方式", "理解连续分配存储管理方式★", "了解对换的引入以及对换的类型", "掌握分页存储管理的基本方法及地址变换的过程★", "掌握分段存储管理的基本原理及地址变换的过程", "掌握分页存储管理和分段存储管理的主要区别", "理解段页式存储管理的基本原理及地址变换过程", "理解虚拟存储方式的特征和局部性原理", "掌握虚拟存储器的定义和特征", "理解请求分页存储管理方式★", "掌握页面置换算法★"]], ["设备管理", ["了解I/O系统的功能、模型和接口", "掌握I/O设备的类型和设备控制器★", "理解中断和中断处理程序★", "掌握I/O设备的控制方式", "掌握假脱机（Spooling）系统的组成和特点", "理解缓冲的引入以及缓冲区的类型"]], ["文件管理", ["理解文件的定义；文件的逻辑结构★", "掌握文件目录", "了解文件的共享和保护"]], ["并发程序设计", ["掌握进程同步的概念，临界资源，临界区★", "掌握进程同步机制应遵循的规则★", "理解信号量的定义、分类、组成", "掌握利用信号量解决进程同步与互斥问题★", "了解进程通信", "理解死锁的定义，死锁发生的原因★", "掌握死锁发生的必要条件★", "理解预防死锁的方法", "掌握避免死锁的基本思想，并掌握利用银行家算法避免死锁", "掌握死锁检测的方法，并能用死锁定理检测资源分配台是否存在死锁", "理解死锁解除的方法"]]];
+const T=[["选择题", "10小题，每小题 2 分，共 20 分", "1", "3", "3", "1", "1", "1"], ["判断题", "10小题，每小题 2 分，共 20 分", "3", "2", "2", "1", "1", "1"], ["填空题", "5小题，每小题 2 分，共 10 分", "2", "1", "2", "", "", ""], ["简答题", "2小题，每小题 10 分，共 20 分", "", "1", "", "", "", "1"], ["计算题", "3小题，每小题 10 分，共 30 分", "", "", "1", "1", "1", ""]];
+const notes=`操作系统是系统软件。向下统一管理软硬件资源，向上提供接口，目标是方便使用、高效利用资源并便于扩展。
+手工操作 → 单道批处理 → 多道批处理。批处理重吞吐，作业提交后不直接交互。分时靠时间片兼顾交互，实时强调按期限响应。
+并发指同一时间段交替推进，并行指同一时刻执行。另记共享、虚拟、异步。
+管理处理器、存储器、设备、文件，并提供用户接口。中断是实现管理的机制。
+单体内核在内核中集成服务，分层结构逐层调用，微内核将较多服务移到用户态。
+前趋图的箭头表示执行先后。没有依赖的分支可并发，汇合处要等全部前驱完成。
+程序是静态指令集合。进程是一次动态执行，由程序段、数据段、PCB 组成。PCB 是存在标志，记录标识、现场及控制信息。
+就绪 → 运行靠调度，运行 → 就绪因时间片到或被抢占，运行 → 阻塞因等待事件，阻塞 → 就绪因事件发生。唤醒后仍要排队。
+创建时分配 PCB 并入队。阻塞时保存现场，唤醒时转入就绪队列，终止时回收资源。
+进程是资源分配单位，线程是 CPU 调度的基本单位。同进程线程共享地址空间，各有栈、寄存器和 TCB，也有就绪、运行、阻塞态。
+创建时设置入口、栈和 TCB，退出时保存返回值，等待回收或由系统释放。
+高级选作业进入内存，中级决定挂起与调入，低级从就绪队列选进程上 CPU。
+周转时间 T＝完成时刻－到达时刻。带权周转＝T ÷ 服务时间。吞吐量＝完成作业数 ÷ 时间。先逐个算，再求平均。
+从外存后备队列中选取满足资源要求的作业，分配资源、建立进程并送入就绪队列。
+FCFS 按到达顺序。非抢占 SJF 每次只比较已到达作业的服务时间，短作业优先，长作业可能饥饿。
+HRRN 选响应比最大者。响应比＝1＋等待时间 ÷ 服务时间，每次调度前重算。
+保存原进程现场，选择就绪进程并恢复现场。抢占式允许强制收回 CPU，非抢占式等待主动放弃或结束。
+RR 每次运行 min(时间片，剩余时间)，未完成则回队尾。片太短切换开销大，太长接近 FCFS。
+寄存器 → Cache → 主存 → 辅存。向下容量通常变大，速度变慢，单位成本下降。
+绝对装入预定地址。静态重定位在装入时转换，动态重定位在运行时由硬件转换，可支持移动。
+静态链接在运行前合并模块，装入时动态链接边装边连，运行时动态链接按调用需要链接。
+固定分区易有内部碎片，可变分区易有外部碎片。首次适应按地址找首个够大区，最佳选最小够用区，最坏选最大区。回收合并相邻空闲区。
+内存紧张时将暂不用内容换出，需要时换入。整体对换以进程为单位，部分对换以页或段为单位。
+页号＝逻辑地址整除页大小，页内偏移＝余数。检查页号后查页表，物理地址＝块号 × 页大小＋偏移。
+段号查段表，先验证段号，再检查 0 ≤ 偏移 < 段长。物理地址＝段基址＋偏移，等于段长也越界。
+页是定长物理管理单位，地址一维。段按逻辑模块划分，长度可变，地址由段号和段内偏移组成。
+先用段号查段表取得页表起址，再查页表取块号，最后拼偏移。无快表且无缺页时，连取数据共访存三次。
+最近访问的内容可能很快再访问，称时间局部性。邻近地址可能被访问，称空间局部性。
+只装入部分程序即可运行，按需调入并置换，让逻辑空间可超过物理内存。记多次性、对换性、虚拟性。
+先检查地址合法性。合法页不在内存则缺页，找空块或选牺牲页，脏页先写回，再调页、更新页表、重启指令。
+FIFO 淘汰最早调入页，LRU 淘汰最久未访问页，OPT 淘汰未来最晚使用页。首次装入也算缺页，缺页率＝缺页次数 ÷ 访问次数。
+用户请求经设备独立层、驱动和控制器到设备。统一接口屏蔽硬件差异，提供保护和错误处理。
+磁盘属块设备，键盘属字符设备。控制器通过数据、状态、控制寄存器与 CPU 交互，负责译码和设备控制。
+中断请求 → 响应并保存现场 → 执行服务程序 → 恢复现场返回。时钟是外中断，系统调用通过陷入进入内核态。
+程序查询忙等，中断方式由 CPU 传数据，DMA 让控制器与内存成块传输，通道可执行通道程序。
+输入井、输出井、缓冲区及管理程序配合，先把请求放入磁盘队列，使独占设备能被多个进程逻辑共享。
+缓冲用来匹配速度、减少中断、提高并行性。单缓冲交替使用，双缓冲可一边输入一边处理，还可用循环缓冲和缓冲池。
+文件是有名字的相关信息集合。无结构文件是字节流，有结构文件由记录组成。连续、链接、索引描述物理组织。
+目录项把文件名映射到文件控制信息。绝对路径从根开始，相对路径从当前目录开始。
+硬链接共享同一索引节点，软链接保存路径。用访问控制表或读写执行权限限定访问。
+同步规定协作顺序，互斥保证排他使用。临界资源一次只允许一个进程访问，访问它的代码叫临界区。
+空闲让进、忙则等待、有限等待、让权等待。分别对应可进入、不同时进入、不无限推迟、不占 CPU 空等。
+信号量可表示可用资源数。记录型含整数值与等待队列。P 先减一，负则阻塞。V 先加一，非正则唤醒一个等待者。
+互斥量初值 1，用 P 和 V 包围临界区。前驱完成后 V，后继开始前 P，同步量初值 0。先申请资源再加互斥锁。
+共享内存需配合同步，消息传递靠发送与接收，管道以字节流传递数据。
+一组进程各自等待组内其他进程持有的资源，无法继续。资源竞争与不当推进顺序会导致死锁。
+互斥、请求并保持、不可剥夺、循环等待。四项同时成立才可能死锁。
+一次申请全部资源破坏请求并保持，按统一顺序申请破坏循环等待，允许剥夺仅适用于可恢复资源。
+Need＝Max－Allocation。请求不能超过 Need 和 Available。试分配后找安全序列，找不到则回滚。不安全不等于已死锁。
+用当前可用量满足某进程尚未完成的请求，模拟结束并归还占用资源，反复化简。资源分配图不可完全化简时存在死锁。
+可撤销进程、剥夺资源或回滚至检查点。选择代价较小的进程，并防止同一进程反复被牺牲。`.split('\n')
+const tips=[
+'看交互方式和时间要求来区分三类系统。','计算机资源包括硬件和软件。','','时间片固定时，轮流服务的用户越多，等一轮越久。','从内向外依次为硬件、操作系统、应用软件。','轮流执行让各终端都能及时获得服务。','寄存器位于 CPU 内，容量小而访问快。','中断是事件响应机制。磁盘、处理器和内存才是这里讨论的资源。','操作系统为应用软件提供运行环境。','批处理没有直接交互，要靠控制信息说明怎样执行。','多用户、终端交互是分时系统的识别词。','高吞吐对应批处理，交互对应分时，强时限对应实时。','多作业驻留、CPU 交替执行、用户不能直接干预，三个条件一起看。','实体设备归硬件，程序和相关数据归软件。',
+'按用途区分用户程序可见寄存器与控制、状态寄存器。','ZF 即零标志，运算结果为零时置位。','PC 保存下一条待取指令的地址。','','用户栈保存函数调用现场，如参数和返回地址。','内核态允许执行特权指令。','时钟请求来自 CPU 当前指令之外。','','IR 记指令，PC 指向下一条，PSW 描述处理器状态。','寄存器快，但数量和容量有限。','注意题中“当前”和“下一条”的区别。','控制寄存器受权限保护，用户程序不能任意改写。','特权指令需要内核权限。','系统调用通过陷入切换到内核态。','按已响应中断理解。被屏蔽的中断请求可能推迟处理。','OF 看有符号数溢出，无符号数进位或借位看 CF。',
+'可合并等待队列，也可按等待原因分队。','进程创建时建立 PCB，撤销时回收。','事件发生只消除了等待原因，还要竞争 CPU。','按本题把终止也计入去向。运行可转就绪、阻塞或终止。','轮转限制每次占用 CPU 的时间。','就绪只差处理机。','获得 CPU 且正在执行就是运行态。','程序静态存在，进程描述动态执行。','时间片到，进程仍具备执行条件。','阻塞要先转就绪，再由调度器选中。','申请资源无法立即满足时才需等待。','新建和终止属于扩展模型。','状态改变可能联动，例如运行进程阻塞后另一个进程获调度。','按另有就绪进程且发生实际切换的前提理解。','紧急任务可抢占低优先级任务。','每轮分配时间片，适合交互式终端。','只看进入就绪队列的先后。','依次回答是谁、执行到哪里、如何管理。',
+'静态重定位在装入时完成，移动后原地址将失效。','段号和段内偏移组成二维地址。','利用局部性，只装入当前所需部分。','限长是长度，偏移必须严格小于它。','动态重定位在访问时完成，移动后可调整基址。','从分配、保护、转换、共享和扩充理解。','硬件越界检查避免非法访问。','物理地址是实际主存地址，程序通常使用逻辑地址。','请求调页允许程序部分装入。',
+'预先固定不代表各区等大。','只和后面的空闲区合并，起点前移，表项数不变。','最坏适应优先切割最大空闲区。','传统分区要求整体连续装入，不支持按页或段调入。','连续分区用基址和范围描述。','本题关注向用户进程分配的主存区域。','按左闭右开区间判断，上限本身不合法。','地址递增、从头找第一个可用区。','按长度递增，首个够用区就是最小够用区。','将逻辑地址映射到物理地址也称重定位。','紧凑需要移动已分配区域，要求支持重定位。',
+'本题按块交换理解。实际一个逻辑块可以包含多个扇区。','已到目标磁道，等待扇区转到磁头下。','磁头跨磁道移动属于寻道。','传输时间取决于数据量和传输率。','流式按字节组织，记录式按记录组织。','竞争资源要互斥，协作推进要同步。','四个必要条件要一起记。只破坏一个就能预防死锁。']
+Q[1][3]='操作系统是对（　）进行管理的软件。'
+for(let [i,q] of Q.entries()){
+ if([11,12,13,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72].includes(i)){
+ let r=q[3].replaceAll('3 种','3种').replaceAll(' 3','3').replaceAll(' 。','。').replace('， “','，“')
+ if([12,30,33,34,36,37,38,40,41,57,62,66,67,68,69,70,71].includes(i))r=r.replace(/。$/,'____。')
+ else if(i===11)r=r.replaceAll(' 类型','____类型')
+ else if(i===47)r='进程控制块包含____、____、____。'
+ else if(i===72)r='文件的逻辑结构有两种实现形式，分别是无结构的____和有结构的____。'
+ else r=r.replaceAll(' ','____')
+ q[3]=r
+ }
+}
+const cases=[
+[2,'进程与程序、三态转换','同一程序运行两次会产生几个进程？若其中一个进程读盘等待，读完能否立即执行？','假设每次独立启动一个进程，则产生两个进程，可共用程序代码，各有 PCB 和运行现场。\n读盘等待时由运行转阻塞。I/O 完成后由阻塞转就绪，只有再次被调度才进入运行。\n答题时写清状态、触发事件和转换方向。'],
+[6,'同步与互斥 · 生产者消费者','容量为 N 的空缓冲区由多个生产者和消费者共享。写出信号量初值和操作顺序。','empty=N，full=0，mutex=1。\n生产者：生产 → P(empty) → P(mutex) → 放入 → V(mutex) → V(full)。\n消费者：P(full) → P(mutex) → 取出 → V(mutex) → V(empty) → 消费。\n若消费者先锁 mutex 再等待 full，空缓冲时生产者无法放入，可能死锁。'],
+[3,'分页与分段 · 地址变换','页大小 1 KiB，页号从 0 开始，第 2 号页对应 7 号块。逻辑地址 2500 对应哪个物理地址？若换成段长 452 B、偏移 452 B 是否合法？','2500＝2 × 1024＋452，所以页号 2，偏移 452。\n物理地址＝7 × 1024＋452＝7620。\n段长 452 的合法偏移为 0～451，偏移 452 越界。'],
+[3,'页面置换 · FIFO 与 LRU','初始 3 个空页框，访问序列 1、2、3、1、4、2、1。分别计算缺页率。','FIFO 按调入次序。前三次缺页，访问 1 命中不改变顺序，4 淘汰 1，2 命中，1 淘汰 2。共 5/7 ≈ 71.43%。\nLRU 按最近访问次序。访问 1 后，2 最久未用。4 淘汰 2，2 淘汰 3，最后 1 命中。共 5/7 ≈ 71.43%。\n两种算法缺页数相同，但淘汰的页不同。'],
+[4,'磁盘访问 · 三段时间','磁盘转速 7200 转/分，平均寻道 6 ms，传输率 100 MiB/s，读 4 KiB。忽略排队与控制开销，平均访问用时多少？','每圈 60000 ÷ 7200 ≈ 8.333 ms，平均旋转等待取半圈，即 4.167 ms。\n传输时间＝4 ÷ (100 × 1024) × 1000 ≈ 0.039 ms。\n合计约 10.206 ms。注意区分找磁道、等扇区、传数据。'],
+[5,'记录式文件 · 空间计算','有 1000 条定长记录，每条 100 B。块大小 1024 B，记录不能跨块，忽略管理信息。共需多少块？浪费多少空间？','每块可容纳 ⌊1024 ÷ 100⌋＝10 条。所需块数＝⌈1000 ÷ 10⌉＝100。\n未用空间＝100 × 1024－1000 × 100＝2400 B。\n若可跨块，则只需 ⌈100000 ÷ 1024⌉＝98 块。先看题目有无跨块限制。'],
+[2,'处理机调度 · FCFS、SJF、HRRN、RR','A、B、C 的到达时刻依次为 0、1、2，服务时间为 5、4、1。比较四种算法，RR 时间片为 2，同一时刻新到者先入队。','FCFS：A 0～5，B 5～9，C 9～10。周转为 5、8、8，平均 7。带权平均＝(1＋2＋8) ÷ 3＝3.67（约）。\n非抢占 SJF：A 0～5，C 5～6，B 6～10。按 A、B、C 周转为 5、9、4，平均 6。\nHRRN 在时刻 5 比较 B 的 2 和 C 的 4，选 C，与 SJF 同序。\nRR：A 0～2，B 2～4，C 4～5，A 5～7，B 7～9，A 9～10。周转为 10、8、3，平均 7。'],
+[6,'银行家算法 · 安全序列','两类资源 Available=(1,1)。P1、P2、P3 已分配量分别为 (1,0)、(1,1)、(0,1)，最大需求分别为 (2,2)、(2,1)、(2,2)。P1 请求 (1,0)，可否批准？','Need 依次为 (1,2)、(1,0)、(2,1)。原状态 P2 可完成并释放 (1,1)，Work 变为 (2,2)，再完成 P1、P3，故安全。\n请求未超过剩余需求和可用量。试分配后 Work=(0,1)，P1 还需 (0,2)，另两者都缺第一类资源。没有进程能保证完成，回滚并让 P1 等待。']]
+let k=0
+const list=C.map(([name,arr])=>arr.map(t=>[k++,t.includes('★'),t.replace(/[★；。]/g,'' )]))
+const $=id=>document.getElementById(id),html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+let state={done:[],miss:[]},local=true
+try{state=JSON.parse(localStorage.osFinal26)||state}catch{local=false}
+function save(){try{localStorage.osFinal26=JSON.stringify(state)}catch{local=false}}
+let mode=0,filter=1,pool=Q,idx=0,kind='all',picked=[],revealed=false
+const sets={all:'全部 75 题',wrong:'历史错题',miss:'本次复习错题',...Object.fromEntries(C.map(([n],i)=>['c'+i,n])),...Object.fromEntries(C.map((_,i)=>[i+1,'第 '+(i+1)+' 次作业']))}
+function chapter([a,b]){return a==1?(b==7?2:0):a==2?([7,15].includes(b)?3:1):a==3?1:a<6?2:b<5?3:b==5?4:5}
+function progress(){
+ $('status').textContent='已掌握  '+state.done.length+' / 51'
+ $('side').innerHTML='<div class="panel"><h2>试卷分值分布</h2>'+T.map(([n,s],i)=>'<div class="dist"><span>'+n+'</span><div class="bar"><div style="width:'+([20,20,10,20,30][i]/30*100)+'%"></div></div><b>'+[20,20,10,20,30][i]+' 分</b></div>').join('')+'<hr><small>简答建议复习第 2、6 章，计算建议复习第 3、4、5 章。实际分布可调整。</small><br><button class="link gap" onclick="go(3)">查看考试大纲 →</button></div><div class="panel"><h2>复习进度</h2><div class="bar"><div style="width:'+state.done.length/51*100+'%"></div></div><small>已掌握 '+state.done.length+' / 51 个考点 · '+(local?'本机保存':'仅当前页面保存')+'</small><hr><button class="link" onclick="practice(\'wrong\')">历史错题　3 道 →</button><br><button class="link gap" onclick="practice(\'miss\')">复习错题　'+state.miss.length+' 道 →</button></div>'
+}
+function check(i,el){state.done=el.checked?[...state.done,i]:state.done.filter(n=>n!=i);save();progress();let d=el.closest('details');d.querySelector('small').textContent=d.querySelectorAll('input:checked').length+' / '+d.querySelectorAll('input').length}
+function quick(f=filter){
+ filter=f
+ $('content').innerHTML='<div class="flex tools"><h2>考前速记清单</h2><span class="end"></span>'+['全部 51','★ 重点 24','未掌握'].map((n,i)=>'<button class="'+(f==i?'on':'')+'" onclick="quick('+i+')">'+n+'</button>').join('')+'</div>'
+ let first=true
+ list.forEach((a,i)=>{
+ const rows=a.filter(([j,s])=>!f||(f==1?s:!state.done.includes(j)))
+ if(!rows.length)return
+ $('content').insertAdjacentHTML('beforeend','<details '+(first?'open':'')+'><summary><i>0'+(i+1)+'</i>'+C[i][0]+'<small class="end">'+rows.filter(([j])=>state.done.includes(j)).length+' / '+rows.length+'</small></summary>'+rows.map(([j,s,t])=>'<label class="row"><input type="checkbox" onchange="check('+j+',this)" '+(state.done.includes(j)?'checked':'')+'><div><b>'+(s?'<em>★ </em>':'')+t.replace(/^(掌握|理解|了解|认识)/,'')+'</b><p>'+html(notes[j])+'</p></div></label>').join('')+'<div class="row"><button class="link" onclick="practice(\'c'+i+'\')">练习本章作业 · '+Q.filter(q=>chapter(q)==i).length+' 题 →</button></div></details>')
+ first=false
+ })
+ if(first)$('content').innerHTML+='<p>51 个考点已全部勾选，可以开始练习大题了。</p>'
+}
+function practice(s){kind=s;pool=Q.filter((q,i)=>s=='all'||(s=='wrong'?q[6]:s=='miss'?state.miss.includes(i):s=='c'+chapter(q)||s==q[0]));idx=0;go(1)}
+function question(n){
+ idx=n;picked=[];revealed=false
+ $('content').innerHTML='<div class="flex tools"><h2>作业题库</h2><select aria-label="题目范围" class="end" onchange="practice(this.value)">'+Object.entries(sets).map(([v,t])=>'<option value="'+v+'" '+(v==kind?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'
+ if(!pool.length){$('content').innerHTML+='<p>暂无复习错题。答错的客观题会自动加入，重答正确后移出。</p><button class="cta" onclick="practice(\'all\')">练习全部原题</button>';return}
+ const [a,b,type,q,opts,ans,w]=pool[n]
+ let choices=opts.length?opts:type.includes('判断')?['对','错']:[]
+ $('content').innerHTML+='<div class="panel"><div class="flex"><small>作业 '+a+' · 第 '+b+' 题　'+type+(w?' <em>历史错题</em>':'')+'</small><select aria-label="跳题" class="end" onchange="question(+this.value)">'+pool.map((_,i)=>'<option value="'+i+'" '+(i==n?'selected':'')+'>'+(i+1)+' / '+pool.length+'</option>').join('')+'</select></div><div class="q">'+html(q).replace(/ ([①②③])/g,'\n$1')+'</div>'+choices.map((v,i)=>'<button class="opt" onclick="choose(this,'+i+')">'+html(v)+'</button>').join('')+'<div id="feedback" aria-live="polite"></div><div class="flex gap"><button class="outline" onclick="question('+(n-1)+')" '+(!n?'disabled':'')+'>上一题</button><button id="submit" class="cta" style="margin:0" onclick="answer()">'+(choices.length?'核对答案':'查看填空答案')+'</button><button class="end outline" onclick="question('+((n+1)%pool.length)+')">'+(n+1==pool.length?'回到首题':'下一题')+'</button></div></div><small>原题和答案来自学习通。填空题请先默答，再自行核对。复习错题按本网页作答记录更新。</small>'
+}
+function choose(el,i){
+ if(revealed)return
+ if(!pool[idx][2].includes('多')){picked=[];document.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'))}
+ picked=picked.includes(i)?picked.filter(x=>x!=i):[...picked,i];el.classList.toggle('pick')
+}
+function answer(){
+ const item=pool[idx], [a,b,t,q,o,ans,w]=item,id=Q.indexOf(item)
+ let msg=''
+ if(!t.includes('填空')){
+ if(!picked.length){$('feedback').textContent='请先选择答案';return}
+ let good=(o.length?picked.sort().map(i=>'ABCDE'[i]).join(''):['对','错'][picked[0]])==ans.split(' ')[0]
+ msg=good?'回答正确。':'再想一想。'
+ state.miss=state.miss.filter(i=>i!=id);if(!good)state.miss.push(id);save();progress()
+ }
+ revealed=true;$('submit').disabled=true
+ const why={2:'原选 D。① 描述分时交互。批处理分单道、多道，中断让 CPU 在 I/O 期间处理其他任务，②③ 成立。',17:'原选 D。条件码 CC 属于程序状态字，用户栈指针单独保存栈顶位置。学习通给 A，具体体系结构中 IR、PC 也常为独立寄存器，本题选项有歧义。',21:'原选 ABCD。按本题分类，地址与数据寄存器对用户程序可见，状态和控制寄存器归入另一类。'}
+ $('feedback').innerHTML='<div class="answer">'+msg+'学习通答案　'+html(ans)+((why[id]||tips[id])?'\n'+(why[id]||tips[id]):'')+'</div>'
+}
+function go(m){
+ mode=m;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==m));$('hero').hidden=!!m;progress()
+ if(!m)quick()
+ if(m==1)question(idx)
+ if(m==2)$('content').innerHTML='<h2>大题精练</h2><p class="sub" style="margin:8px 0 18px">依据大纲与作业考点自编，非考试原题。先在纸上完成，再展开核对。</p>'+cases.map(([c,t,q,a],i)=>'<div class="panel"><small>第 '+c+' 章　/　'+(i<2?'简答':'计算')+'</small><h3>'+t+'</h3>'+q+'<details class="gap" style="margin-bottom:0"><summary>参考解答</summary><div class="body">'+html(a)+'</div></details></div>').join('')
+ if(m==3)$('content').innerHTML='<div class="panel"><h2>期末考试大纲</h2>2026–2027 学年第一学期 · 大数据专业 26 级升本<br>闭卷笔试，90 分钟，满分 100 分。<table><tr><th>题型</th><th>题量 × 分</th>'+C.map((_,i)=>'<th>'+ (i+1)+'章</th>').join('')+'</tr>'+T.map(([n,s,...v],i)=>'<tr><td>'+n+'</td><td>'+['10 × 2','10 × 2','5 × 2','2 × 10','3 × 10'][i]+'</td>'+v.map(x=>'<td>'+(x||'–')+'</td>').join('')+'</tr>').join('')+'</table><small>表中各章数字为建议题数，出卷时可调整。★ 为大纲重点。</small><hr>理解 50%　简单运用 30%　综合运用 20%<br>容易 30%　较易 40%　较难 25%　难 5%<br>教材为骆斌主编《操作系统教程》第 6 版。<hr></div>'+C.map(([n,arr],i)=>'<details><summary>第 '+(i+1)+' 章　'+n+'</summary><div class="body">'+arr.map((t,j)=>(j+1)+'. '+t).join('\n')+'</div></details>').join('')
+ scrollTo(0,0)
+}
+go(0)
+</script><div style="padding:32px 0;text-align:center"><a style="color:#14645f;font:600 15px system-ui" href="index.html">← 返回期末复习目录</a></div></html>

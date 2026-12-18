@@ -1,0 +1,568 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Scala · 期末复习</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#162e39;font:16px/1.8 "Microsoft YaHei",sans-serif}main,nav{max-width:970px;margin:auto;padding:16px}header{background:#123642;position:sticky;top:0;z-index:1}nav{display:flex;gap:8px;overflow:auto}button,summary,label{cursor:pointer}button{border:none;padding:9px 14px;border-radius:6px;color:white;background:#20655f;font:inherit;white-space:nowrap}nav button{background:transparent}button.on{background:#b8efd9;color:#133b3a}h1{font-size:32px;letter-spacing:-1px}h2{border-top:2px solid #2d7667;margin-top:40px;padding-top:16px;font-size:23px;scroll-margin-top:95px}h3{margin-top:32px}a,b,summary,h3{color:#066558}pre,code{font:15px/1.7 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{background:#e1ece6}pre{padding:14px;background:#e9efec;border-radius:6px}pre code{background:none}table{border-collapse:collapse;width:100%;background:white}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #cad8d3;overflow-wrap:anywhere}th{background:#d4e8df}article{background:white;padding:20px;margin:14px 0;border-radius:10px}article>pre{background:transparent;padding:0;font-size:16px}label{display:block;padding:5px}label:hover{background:#f0f5ed}details{margin-top:12px}textarea{width:100%;font:inherit;padding:6px;border:1px solid #b2c9c0}.bad{border-left:5px solid #ba503b}.good{border-left:5px solid #229069}section>a{display:inline-block;margin-right:14px}p,label{overflow-wrap:anywhere}@media(max-width:620px){nav{padding:6px;gap:0}button{padding:8px;font-size:14px}td,th{padding:5px;font-size:14px}article{padding:12px}main{padding:12px}h1{font-size:26px}}@media print{header,button,textarea,section>a{display:none}body{background:white;font-size:12px}article,tr,pre{break-inside:avoid}article{padding:4px}h2,h3{break-after:avoid}}
+</style><header><nav><button onclick="show(0)" class="on">讲义</button><button onclick="show(1)" class="">题库 85</button><button onclick="show(2)" class="">模拟卷</button><button onclick="show(3)" class="">代码</button><button onclick="show(4)" class="">资料目录</button></nav></header><main><section><a href="#01">01　先改这六处</a><a href="#02-60">02　60 分基础题按章过</a><a href="#03-40">03　40 分代码题怎么写</a><a href="#04">04　范围与资料说明</a><h1 id="scala">Scala 期末复习</h1>
+<p><strong>闭卷机试 · 90 分钟 · 100 分</strong>　按学习通《Scala技术与应用》期末复习区的 26 大数据升本大纲整理，五项分值与截图一致。课程同时放有 24 本科材料，未确认你的班别。以下章号按教材，学习通章节树多了开头的思政单元，教材第 4 章对应平台第 5 单元。</p>
+<p>先遮住答案重做下面 6 个错点，再默写商品题和两道 5 分题。最后用模拟卷计时。题库、作业和模拟卷均不能当作正式考题预测。</p>
+<table>
+<thead>
+<tr>
+<th>题型</th>
+<th>题数 × 分值</th>
+<th>建议时间</th>
+<th>检查重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单选</td>
+<td>15 × 2 = 30</td>
+<td>15 分钟</td>
+<td>圈出“错误”“不包括”，先判断类型</td>
+</tr>
+<tr>
+<td>填空</td>
+<td>5 × 2 = 10</td>
+<td>5 分钟</td>
+<td>大小写、括号、关键字</td>
+</tr>
+<tr>
+<td>判断</td>
+<td>10 × 2 = 20</td>
+<td>8 分钟</td>
+<td>找“只能、一定、全部”的反例</td>
+</tr>
+<tr>
+<td>程序填空</td>
+<td>3 × 5 = 15</td>
+<td>15 分钟</td>
+<td>看空前后的点、参数和期望结果</td>
+</tr>
+<tr>
+<td>综合编程</td>
+<td>3 题共 25</td>
+<td>40 分钟</td>
+<td>建议按 5＋15＋5 练，实际看题面</td>
+</tr>
+<tr>
+<td>检查</td>
+<td>合计 100 分</td>
+<td>7 分钟</td>
+<td>入口、整除、边界、输出类型</td>
+</tr>
+</tbody>
+</table>
+<h2 id="01">01　先改这六处</h2>
+<p>来自已批作业的失分题。右栏每条都要能说出理由。</p>
+<table>
+<thead>
+<tr>
+<th>原题切口</th>
+<th>正确推演</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 2 章第 6 题，按位取反</td>
+<td>补码整数 <code>~x == -x - 1</code>，所以 <code>~(-5) = 5 - 1 = 4</code>。换成 <code>~5</code> 得 −6。</td>
+</tr>
+<tr>
+<td>内建控制第 5 题，循环有返回值吗</td>
+<td>按作业判“对”。Scala 2 的 while 和 do…while 表达式类型为 Unit，值为 <code>()</code>，循环体最后算出 42 也不会把 42 交给外面。</td>
+</tr>
+<tr>
+<td>内建控制第 6 题，yields</td>
+<td>拼写是 <code>yield</code>。无 yield 的普通 for 遍历用于副作用。</td>
+</tr>
+<tr>
+<td>类和构造器第 5 题，辅助构造器必须带参吗</td>
+<td>可以无参。主构造器有参数时可加 <code>def this() = this(0)</code>，第一步调用主构造器或前面定义的辅助构造器，签名不能冲突。</td>
+</tr>
+<tr>
+<td>第 4 章 B 第 1 题，Map.get</td>
+<td>设 <code>m = Map("2" -&gt; "Scala")</code>，则 <code>m("2")</code> 得字符串，<code>m.get("2")</code> 得 Some("Scala")，<code>m.get("3")</code> 得 None。普通 Map 直接取缺失键会抛异常。</td>
+</tr>
+<tr>
+<td>第 5 章第 6 题，特质初始化</td>
+<td>简单的 <code>class C extends P with A with B</code>，独立特质按 P → A → B → C 初始化。父特质先于子特质，共享祖先只初始化一次。方法覆盖时从右侧混入者找起，别把两种顺序混用。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="02-60">02　60 分基础题按章过</h2>
+<p>大纲建议分布如下。每格是题数，最后一列仅计前三种题型。程序题未按章细分，大纲允许调整分布。</p>
+<table>
+<thead>
+<tr>
+<th>教材章</th>
+<th style="text-align: right;">单选</th>
+<th style="text-align: right;">填空</th>
+<th style="text-align: right;">判断</th>
+<th style="text-align: right;">基础分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 入门 ★</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>2 类型与运算 ★</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>3 控制、类与对象 ★★</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>4 自适应类型和函数 ★★★</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>5 继承和多态 ★★</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>6 权限和集合 ★★</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>7 Seq ★</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>8 映射和匹配 ★</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4">第 4 章　先把“输入什么、输出什么”写出来</h3>
+<ul>
+<li><code>Any</code> 是顶层类型，分 AnyVal 和 AnyRef。Scala 2 中 Null 是引用类型的子类型，Nothing 是所有类型的子类型，抛异常的表达式类型为 Nothing。Unit 有值 <code>()</code>。空列表 Nil、缺值 None、空引用 null 分开记。</li>
+<li>元组长度固定、可以混合类型。<code>val p = ("A", 90)</code>，<code>p._1</code> 取 "A"，也可 <code>val (name, score) = p</code>。元组从 1 数，数组和序列下标从 0 数。</li>
+<li><code>def</code> 定义方法，<code>val inc: Int =&gt; Int = x =&gt; x + 1</code> 保存函数值。代码块最后一个表达式给出结果，递归方法显式写结果类型。<code>lazy val</code> 第一次访问时求值并缓存。</li>
+<li><code>def sum(xs: Int*): Int = xs.sum</code> 为变长参数，放在最后。<code>def greet(n: String = "同学") = "Hi " + n</code> 可用 <code>greet()</code> 或 <code>greet(n = "Li")</code>。闭包能使用外部变量。</li>
+<li>高阶函数接收函数或返回函数。<code>_ + _</code> 是两个形参的简写，平方要写 <code>x =&gt; x * x</code>。一元 map、filter 与二元 reduce 看参数个数即可区分。</li>
+</ul>
+<pre><code class="language-scala">def twice(f: Int =&gt; Int, x: Int): Int = f(f(x))
+twice(_ + 3, 2)                          // 2 → 5 → 8
+def mul(a: Int)(b: Int): Int = a * b     // 柯里化，拆成两组参数
+val triple: Int =&gt; Int = mul(3) _        // 部分应用，固定一部分参数
+val half: PartialFunction[Int, Int] = { case n if n % 2 == 0 =&gt; n / 2 }
+List(1, 2, 4).collect(half)              // 偏函数，只处理定义域内的值，得 List(1,2)
+</code></pre>
+<p><strong>自测</strong>　<code>List(1,2,3).map(x =&gt; List(x,x))</code> 得三张小列表。改成 flatMap 会展开一层，得 List(1,1,2,2,3,3)。已经嵌套好只需展开时用 flatten。</p>
+<h3 id="3">第 3 章　读控制流，再读构造过程</h3>
+<p><code>if</code> 是表达式，<code>val big = if (a &gt; b) a else b</code>。while 先判断，do…while 至少执行一次。try 正常走结果，抛异常找匹配的 catch，通常最后执行 finally 做清理。for 的生成器写 <code>&lt;-</code>，守卫写 if，产出写 yield。<code>1 to 5 by 2</code> 得 1、3、5，<code>1 until 5 by 2</code> 只得 1、3。</p>
+<pre><code class="language-scala">class Score(val name: String, private var points: Int) {
+  def this(name: String) = this(name, 0)
+  def add(n: Int): Unit = { points += n }
+}
+object Score {
+  def apply(name: String): Score = new Score(name)
+  def read(s: Score): Int = s.points
+}
+// 在 main 中调用
+val s = Score(&quot;Li&quot;)
+s.add(8)
+println(Score.read(s))  // 8
+</code></pre>
+<p>主构造器在类头，类体语句随构造执行。普通类参数无 val/var 时默认不提供公共访问器。val 只读，var 可改。object 为单例，同文件同名且同作用域的 class 与 object 互为伴生，可互访私有成员。<code>Score("Li")</code> 调用伴生对象的 apply。样例类常自动提供 apply、unapply、copy、结构相等及可读的 toString。</p>
+<h3 id="5">第 5 章　继承、抽象与特质</h3>
+<ul>
+<li>类单继承，可混入多个 trait。抽象类不能直接实例化，可带主构造参数。Scala 2 的 trait 可含具体实现和抽象成员。覆盖具体方法写 override，final 阻止继承或重写对应成员。</li>
+<li><code>val a: Animal = new Cat</code>，能直接调用哪些成员看静态类型 Animal，重写的方法运行时按 Cat 实现执行。内部类实例依附外部对象，<code>new outer.Inner</code>。</li>
+<li><code>trait Log { this: Service =&gt; }</code> 限定混入者也要符合 Service 类型。自身类型约束不会使 Log 自动继承 Service。</li>
+</ul>
+<pre><code class="language-scala">abstract class Animal { def sound: String }
+trait Named { def name: String }
+class Cat(val name: String) extends Animal with Named {
+  override def sound: String = &quot;meow&quot;
+}
+</code></pre>
+<h3 id="12">第 1、2 章　命令、类型和运算</h3>
+<ul>
+<li>Scala 兼顾面向对象与函数式编程，课程使用 JVM。先配置 JDK 与 Scala 的 bin 路径，再用 <code>scala -version</code> 检查。IDEA 工程需选 JDK 与 Scala SDK。<code>scalac Test.scala</code> 编译字节码，<code>scala Test</code> 运行入口，<code>javap -c Test</code> 查看字节码指令。REPL 循环读取、求值、打印。</li>
+<li>区分大小写，注释有 <code>//</code>、<code>/* ... */</code>、<code>/** ... */</code>，块注释可嵌套。val 限制重新绑定，<code>val a = Array(1,2)</code> 仍能执行 <code>a(0) = 9</code>。var 可重新赋同类型值。</li>
+<li>Byte、Short、Int、Long 分别为 8、16、32、64 位，Float、Double 为 32、64 位。默认整数字面量 Int，小数 Double，后缀 L、F。Char 用单引号，String 用双引号，Boolean 只有 true/false。<code>"Hello"(0)</code> 为字符 H。</li>
+<li><code>5 / 2</code> 得 2，<code>5.toDouble / 2</code> 得 2.5，<code>(5 / 2).toDouble</code> 已丢小数。负奇数余数可能为 −1，所以用 <code>% 2 != 0</code>。逻辑与或 <code>&amp;&amp;</code>、<code>||</code> 短路，位运算与、或、异或、取反为 &amp;、|、^、~。左移 &lt;&lt;，算术右移 &gt;&gt;，无符号右移 &gt;&gt;&gt;。</li>
+<li><code>1 + 2</code> 等价于 <code>1.+(2)</code>。字符串插值 <code>s"共 ${xs.size} 项"</code>，格式化 <code>f"$avg%.2f"</code>，raw 保留反斜杠转义文本。<code>==</code> 看值，引用的 eq 看是否同一对象。</li>
+</ul>
+<h3 id="6">第 6 章　权限、导入、迭代器</h3>
+<p>默认公开。private 限定内部及伴生访问，private[this] 更严格，仅当前实例。protected 允许子类访问，同包本身不自动授权。private[pkg] 限定包范围。</p>
+<p>Scala 2 默认导入 <code>java.lang._</code>、<code>scala._</code>、<code>scala.Predef._</code>。常用 List、Map、Set 默认不可变。导入可局部使用，<code>import scala.collection.mutable.{Map =&gt; MMap}</code> 重命名，<code>import p.{X =&gt; _, _}</code> 排除 X 后导入其余成员。</p>
+<p><code>val it = List(2,4).iterator</code>，hasNext 检查，next() 消耗一个。调一次 next 后再 toList 只剩 List(4)，再转一次得 Nil。数组可改元素、长度固定，ArrayBuffer 可增删。不可变集合的更新返回新集合，记得接收结果。</p>
+<h3 id="78-seqmap">第 7、8 章　Seq、Map 和模式匹配</h3>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>选择与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有序可重复</td>
+<td>Seq。List 单链表，头插、head、tail 为常数时间，按位置找和尾追加为线性时间。Vector 适合频繁按下标访问。旧课件 Stream 尾部惰性求值。</td>
+</tr>
+<tr>
+<td>构造与拼接</td>
+<td><code>1 :: 2 :: Nil</code> 从右结合。<code>List(1) ::: List(2)</code> 拼列表，<code>xs :+ 3</code> 尾加。空表用 headOption 更稳。</td>
+</tr>
+<tr>
+<td>去重与查找</td>
+<td>Set 元素唯一，<code>Set(2,4)(2)</code> 得 true，表示包含关系。普通 Set 不保证顺序。空集 <code>Set.empty[Int]</code>。</td>
+</tr>
+<tr>
+<td>键值映射</td>
+<td><code>Map("a" -&gt; 1)</code> 键唯一，值可重复。不可变 Map 用 <code>m + ("b" -&gt; 2)</code>、<code>m - "a"</code>、<code>m.updated("a",3)</code>。缺键可用 <code>m.getOrElse("z",0)</code>。</td>
+</tr>
+<tr>
+<td>模式匹配</td>
+<td>从上到下取第一个成功分支，守卫放在 =&gt; 前，通配分支放最后。漏掉可能值会有 MatchError 风险。</td>
+</tr>
+</tbody>
+</table>
+<p>第 7 章作业变式：设 a 为 List(1,2,3)，b 为 List(2,3,4)。<code>a.union(b)</code> 对列表是拼接，保留重复；<code>a.intersect(b)</code> 得 List(2,3)，<code>a.diff(b)</code> 得 List(1)，反过来得 List(4)。<code>a.foldLeft(0)(_ + _)</code> 得 6，<code>a.scanLeft(0)(_ + _)</code> 得 List(0,1,3,6)。reduce 没初值，空表会抛异常。</p>
+<pre><code class="language-scala">def label(x: Option[Int]): String = x match {
+  case Some(n) if n &gt;= 60 =&gt; &quot;及格&quot;
+  case Some(_) =&gt; &quot;未及格&quot;
+  case None =&gt; &quot;缺考&quot;
+}
+</code></pre>
+<h2 id="03-40">03　40 分代码题怎么写</h2>
+<p><strong>程序填空</strong>　先看要返回一个值还是集合，再看空后函数的参数。下面对应 12.15 题库的六种写法。</p>
+<table>
+<thead>
+<tr>
+<th>线索</th>
+<th>填法</th>
+<th>验算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比较两个值</td>
+<td>if (x &gt; y) x else y</td>
+<td>15 与 9 取 15</td>
+</tr>
+<tr>
+<td>过滤后接 (x,y) =&gt; x+y</td>
+<td>reduce</td>
+<td>88＋92＋74＝254</td>
+</tr>
+<tr>
+<td>条件返回 Boolean，保留原元素</td>
+<td>filter</td>
+<td>8＋14＝22</td>
+</tr>
+<tr>
+<td>只处理整数并乘 10</td>
+<td>collect { case i: Int =&gt; i * 10 }</td>
+<td>跳过字符串得到 List(10,30)</td>
+</tr>
+<tr>
+<td>每项翻倍</td>
+<td>map(_ * 2)</td>
+<td>4 项进，4 项出</td>
+</tr>
+<tr>
+<td>for 内只留 5 的倍数</td>
+<td>if n % 5 == 0</td>
+<td>1 到 30 共 6 项</td>
+</tr>
+</tbody>
+</table>
+<p><strong>综合编程</strong>　先写 object 和 main，再写数据、处理、输出。下面商品题按原题 2＋3＋5＋5 分拆开。完整可运行代码见文末。</p>
+<pre><code class="language-scala">val electronics = productList.filter(_.category == &quot;电子&quot;)
+val avg = if (electronics.isEmpty) 0.0 else electronics.map(_.price).sum / electronics.size
+val upper = productList.map(p =&gt; p.copy(name = p.name.toUpperCase))
+val desc = productList.sortBy(p =&gt; -p.price)
+</code></pre>
+<p>前三个电子价格 399、129、999，总和 1527，除以 3 得 <strong>509.0</strong>。后两问回到全部 5 项。中文名转大写显示不变，可加 "mouse" 测试是否变成 "MOUSE"。降序应为 999、399、129、59、35.5。若题目要求只返回名称，改用 <code>map(_.name.toUpperCase)</code>。</p>
+<table>
+<thead>
+<tr>
+<th>剩下 5 道题</th>
+<th>默写核心</th>
+<th>检查边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偶数平方</td>
+<td><code>(for (i &lt;- 1 to 20 if i % 2 == 0) yield i*i).toList</code></td>
+<td>显式转 List，末项 400</td>
+</tr>
+<tr>
+<td>倍数计数</td>
+<td><code>list.count(_ % n == 0)</code></td>
+<td>约定 n 非零，空表得 0</td>
+</tr>
+<tr>
+<td>转小写</td>
+<td><code>xs.map(_.toLowerCase)</code></td>
+<td>返回新列表并输出</td>
+</tr>
+<tr>
+<td>提取 Some</td>
+<td><code>xs.collect { case Some(x) =&gt; x }</code></td>
+<td>跳过 None，保留 Some(0)</td>
+</tr>
+<tr>
+<td>奇数和</td>
+<td><code>xs.filter(_ % 2 != 0).sum</code></td>
+<td>负奇数也要算</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24">换题训练　集合精讲第 24 页与实训</h3>
+<p>词频题先把文本拆词，再按单词本身分组，最后每组取 size。输入 “spark scala spark list scala spark” 得 spark 3、scala 2、list 1。Map 输出顺序不固定，要求排名时再转 List 排序。字符统计把单词列表换成 <code>text.toList</code> 即可。</p>
+<pre><code class="language-scala">val words = text.split(&quot; &quot;).toList.filter(_.nonEmpty)
+val counts = words.groupBy(identity).map { case (w, ws) =&gt; w -&gt; ws.size }
+val ranked = counts.toList.sortBy { case (w,n) =&gt; (-n,w) }
+</code></pre>
+<p>实训指导书四个实验依次为环境配置、流程控制、面向对象、集合。再试两道变式。① 成绩单 <code>List(("甲",80),("乙",58),("丙",92))</code> 先 <code>filter(_._2 &gt;= 60)</code> 再 <code>sortBy(p =&gt; -p._2)</code>、<code>map(_._1)</code>，得到丙、甲。② 去重升序 <code>List(4,2,4,1).distinct.sorted</code> 得 List(1,2,4)，写文件前可用 <code>mkString(",")</code> 确认内容。</p>
+<h2 id="04">04　范围与资料说明</h2>
+<p>期末大纲明确排除第 9 章隐式转换与 Java 交互、第 10 章类型参数。题库仍有隐式相关单选 19、35 和判断 17，另有大纲未列的 Akka 单选 15、36 和判断 18。保留作拓展，时间紧可跳过。题库判断 8 的原解析简化了默认导入，以第 6 章列出的三项为准。</p>
+<p>本资料综合期末文件夹三份材料、章节目录、当期课件、实训和 7 份可见作业。另有一条课前练习通知未在当前作业列表单列。旧版参考书、源码与配套压缩包作为备查，未逐页研读或执行其中程序。未逐个观看章节视频。分享版仅列资料名称。</p></section><section hidden><a href="#b0">单选 · 38 题</a><a href="#b1">填空 · 15 题</a><a href="#b2">判断 · 20 题</a><a href="#b3">程序填空 · 6 题</a><a href="#b4">综合编程 · 6 题</a><h1>12.15 原题自测</h1><p>按正文收录 38＋15＋20＋6＋6，共 85 题。题库总量超过一张卷。综合题答案已改写为可复用代码。选择和判断点击即核对，其余自行对照。</p><h2 id="b0">单选 · 38 题</h2><article><b>单选 01 · 2 分</b><pre>定义一个&quot;接收两个 Int、返回 Int&quot;的函数，其类型应写作（　）</pre><label><input type=radio name="b0_1" value="A"> A. (Int, Int) =&gt; Int</label><label><input type=radio name="b0_1" value="B"> B. Int =&gt; Int</label><label><input type=radio name="b0_1" value="C"> C. (Int, Int) -&gt; Int</label><label><input type=radio name="b0_1" value="D"> D. Int, Int =&gt; Int</label><details><summary>核对答案</summary><pre>A。多参数函数类型为 (Int, Int) =&gt; Int。</pre></details></article><article><b>单选 02 · 2 分</b><pre>表达式 List(1,2,3).map(_ * 2) 的结果是（　）</pre><label><input type=radio name="b0_2" value="A"> A. List(1,2,3)</label><label><input type=radio name="b0_2" value="B"> B. List(2,4,6)</label><label><input type=radio name="b0_2" value="C"> C. 6</label><label><input type=radio name="b0_2" value="D"> D. List(3,6,9)</label><details><summary>核对答案</summary><pre>B。map 对每个元素乘 2 生成新集合。</pre></details></article><article><b>单选 03 · 2 分</b><pre>下列能正确创建一个&quot;空的不可变 Set&quot;的是（　）</pre><label><input type=radio name="b0_3" value="A"> A. scala.collection.mutable.Set()</label><label><input type=radio name="b0_3" value="B"> B. Set.empty</label><label><input type=radio name="b0_3" value="C"> C. new Set[Int]()</label><label><input type=radio name="b0_3" value="D"> D. Set(1)</label><details><summary>核对答案</summary><pre>B。Set.empty 创建空不可变 Set；A 为可变，C 中 Set 是 trait 不可 new，D 含元素。</pre></details></article><article><b>单选 04 · 2 分</b><pre>关于 Stream，下列说法正确的是（　）</pre><label><input type=radio name="b0_4" value="A"> A. 创建时立即计算所有元素</label><label><input type=radio name="b0_4" value="B"> B. 惰性集合，元素按需计算</label><label><input type=radio name="b0_4" value="C"> C. 属于可变集合</label><label><input type=radio name="b0_4" value="D"> D. 不能表达无限序列</label><details><summary>核对答案</summary><pre>B。Stream 是惰性集合，可表达无限序列。</pre></details></article><article><b>单选 05 · 2 分</b><pre>下列哪个算子可以对集合进行分组操作（　）</pre><label><input type=radio name="b0_5" value="A"> A. groupBy</label><label><input type=radio name="b0_5" value="B"> B. collect</label><label><input type=radio name="b0_5" value="C"> C. take</label><label><input type=radio name="b0_5" value="D"> D. drop</label><details><summary>核对答案</summary><pre>A。groupBy 按条件分组，返回 Map。</pre></details></article><article><b>单选 06 · 2 分</b><pre>关于 var 定义的量，下列说法正确的是（　）</pre><label><input type=radio name="b0_6" value="A"> A. var 定义的是常量，不可修改</label><label><input type=radio name="b0_6" value="B"> B. var 定义的变量其引用可以重新赋值</label><label><input type=radio name="b0_6" value="C"> C. var 必须显式指定类型，不能推断</label><label><input type=radio name="b0_6" value="D"> D. var 只能在类中使用，不能在方法中使用</label><details><summary>核对答案</summary><pre>B。var 定义可变变量，可以重新赋值。</pre></details></article><article><b>单选 07 · 2 分</b><pre>关于 Scala 的 trait（特质），下列说法正确的是（　）</pre><label><input type=radio name="b0_7" value="A"> A. trait 中的方法只能是抽象的</label><label><input type=radio name="b0_7" value="B"> B. trait 中可以有已实现的具体方法</label><label><input type=radio name="b0_7" value="C"> C. trait 不能被类混入</label><label><input type=radio name="b0_7" value="D"> D. trait 中不能定义字段</label><details><summary>核对答案</summary><pre>B。trait 既可有抽象方法，也可有具体实现。</pre></details></article><article><b>单选 08 · 2 分</b><pre>关于伴生对象与伴生类，下列说法正确的是（　）</pre><label><input type=radio name="b0_8" value="A"> A. 伴生对象继承伴生类</label><label><input type=radio name="b0_8" value="B"> B. 伴生对象与伴生类必须定义在同一个源文件中且同名</label><label><input type=radio name="b0_8" value="C"> C. 伴生类不能访问伴生对象的私有成员</label><label><input type=radio name="b0_8" value="D"> D. 伴生对象不能被直接调用</label><details><summary>核对答案</summary><pre>B。同名且同文件的类与 object 互为伴生，可互访私有成员。</pre></details></article><article><b>单选 09 · 2 分</b><pre>关于 Scala 中 val 和 var 描述正确的是（　）</pre><label><input type=radio name="b0_9" value="A"> A. val 修饰变量，var 修饰常量</label><label><input type=radio name="b0_9" value="B"> B. val 一旦初始化，引用不可修改；var 的引用可以重新赋值</label><label><input type=radio name="b0_9" value="C"> C. val 和 var 都支持多次重新赋值</label><label><input type=radio name="b0_9" value="D"> D. val 可以用于定义函数，var 不能</label><details><summary>核对答案</summary><pre>B。val 一旦初始化引用不可修改，var 的引用可以重新赋值。</pre></details></article><article><b>单选 10 · 2 分</b><pre>表达式 (x: Int) =&gt; x + 1 是（　）</pre><label><input type=radio name="b0_10" value="A"> A. 一个方法</label><label><input type=radio name="b0_10" value="B"> B. 一个匿名函数（函数字面量）</label><label><input type=radio name="b0_10" value="C"> C. 一个类</label><label><input type=radio name="b0_10" value="D"> D. 一个元组</label><details><summary>核对答案</summary><pre>B。这是典型的匿名函数/函数字面量。</pre></details></article><article><b>单选 11 · 2 分</b><pre>关于 Option 类型，下列说法正确的是（　）</pre><label><input type=radio name="b0_11" value="A"> A. Some 表示没有值</label><label><input type=radio name="b0_11" value="B"> B. None 表示一个包装好的有效值</label><label><input type=radio name="b0_11" value="C"> C. Some(x) 表示存在一个有效值 x</label><label><input type=radio name="b0_11" value="D"> D. Option 只有 None 一个子类</label><details><summary>核对答案</summary><pre>C。Some 包装有效值，None 表示无值。</pre></details></article><article><b>单选 12 · 2 分</b><pre>关于 scala.collection.immutable.List 的特性，描述正确的是（　）</pre><label><input type=radio name="b0_12" value="A"> A. 可变集合，支持高效尾部追加</label><label><input type=radio name="b0_12" value="B"> B. 不可变单向链表，头部增删（::）效率高</label><label><input type=radio name="b0_12" value="C"> C. 底层为数组，随机访问速度极慢</label><label><input type=radio name="b0_12" value="D"> D. 等价于 Java 的 ArrayList</label><details><summary>核对答案</summary><pre>B。Scala 默认 List 是不可变单向链表，头部操作高效。</pre></details></article><article><b>单选 13 · 2 分</b><pre>下列哪一个是 Scala 的惰性求值关键字（　）</pre><label><input type=radio name="b0_13" value="A"> A. lazy</label><label><input type=radio name="b0_13" value="B"> B. static</label><label><input type=radio name="b0_13" value="C"> C. defer</label><label><input type=radio name="b0_13" value="D"> D. async</label><details><summary>核对答案</summary><pre>A。lazy 用于实现惰性求值。</pre></details></article><article><b>单选 14 · 2 分</b><pre>表达式 List(3,1,2).sortBy(x =&gt; x) 的结果是（　）</pre><label><input type=radio name="b0_14" value="A"> A. List(1,2,3)</label><label><input type=radio name="b0_14" value="B"> B. List(3,2,1)</label><label><input type=radio name="b0_14" value="C"> C. List(2,3,1)</label><label><input type=radio name="b0_14" value="D"> D. List(3,1,2)</label><details><summary>核对答案</summary><pre>A。sortBy 按指定键升序排序。</pre></details></article><article><b>单选 15 · 2 分 · 拓展</b><pre>Akka Actor 模型的核心思想是（　）</pre><label><input type=radio name="b0_15" value="A"> A. 共享内存并通过加锁实现线程同步</label><label><input type=radio name="b0_15" value="B"> B. 通过异步消息传递通信，Actor 之间不共享可变状态</label><label><input type=radio name="b0_15" value="C"> C. 基于协程调度，不需要消息</label><label><input type=radio name="b0_15" value="D"> D. 专门用于数据库事务处理</label><details><summary>核对答案</summary><pre>B。Actor 以消息驱动、隔离状态为核心。</pre></details></article><article><b>单选 16 · 2 分</b><pre>表达式 List(List(1,2), List(3,4)).flatMap(x =&gt; x) 的结果是（　）</pre><label><input type=radio name="b0_16" value="A"> A. List(List(1,2), List(3,4))</label><label><input type=radio name="b0_16" value="B"> B. List(1,2,3,4)</label><label><input type=radio name="b0_16" value="C"> C. List(2,4)</label><label><input type=radio name="b0_16" value="D"> D. 编译报错</label><details><summary>核对答案</summary><pre>B。flatMap 先 map 再 flatten，把嵌套集合拉平。</pre></details></article><article><b>单选 17 · 2 分</b><pre>关于 Seq、Set、Map，说法错误的是（　）</pre><label><input type=radio name="b0_17" value="A"> A. Seq 是有序、元素可重复的序列</label><label><input type=radio name="b0_17" value="B"> B. Set 中的元素不可重复</label><label><input type=radio name="b0_17" value="C"> C. Map 中的 key 唯一</label><label><input type=radio name="b0_17" value="D"> D. Set 支持用下标快速随机访问元素</label><details><summary>核对答案</summary><pre>D。Set 是无序集合，不支持下标索引访问。</pre></details></article><article><b>单选 18 · 2 分</b><pre>表达式 List(1,2,3,4,5,6).filter(_ % 2 == 0) 的结果是（　）</pre><label><input type=radio name="b0_18" value="A"> A. List(1,3,5)</label><label><input type=radio name="b0_18" value="B"> B. List(2,4,6)</label><label><input type=radio name="b0_18" value="C"> C. List(6,5,4)</label><label><input type=radio name="b0_18" value="D"> D. List(1,2)</label><details><summary>核对答案</summary><pre>B。filter 保留满足条件的元素（偶数）。</pre></details></article><article><b>单选 19 · 2 分 · 拓展</b><pre>关于隐式转换（implicit），下列说法正确的是（　）</pre><label><input type=radio name="b0_19" value="A"> A. 隐式转换在运行时动态修改变量类型</label><label><input type=radio name="b0_19" value="B"> B. 编译器在编译期自动插入隐式转换代码</label><label><input type=radio name="b0_19" value="C"> C. 隐式转换必须显式调用才能生效</label><label><input type=radio name="b0_19" value="D"> D. 隐式转换只能作用于 Int 类型</label><details><summary>核对答案</summary><pre>B。implicit 由编译器在编译期按作用域规则自动应用。</pre></details></article><article><b>单选 20 · 2 分</b><pre>表达式 Map(&quot;a&quot; -&gt; 1).getOrElse(&quot;b&quot;, 0) 的结果是（　）</pre><label><input type=radio name="b0_20" value="A"> A. 1</label><label><input type=radio name="b0_20" value="B"> B. 0</label><label><input type=radio name="b0_20" value="C"> C. None</label><label><input type=radio name="b0_20" value="D"> D. 编译报错</label><details><summary>核对答案</summary><pre>B。key &quot;b&quot; 不存在，返回默认值 0。</pre></details></article><article><b>单选 21 · 2 分</b><pre>关于 Scala 的 collect 方法描述正确的是（　）</pre><label><input type=radio name="b0_21" value="A"> A. collect 只能做过滤，不能转换</label><label><input type=radio name="b0_21" value="B"> B. collect 接收偏函数，可同时完成匹配过滤 + 转换</label><label><input type=radio name="b0_21" value="C"> C. collect 等价于单纯的 map</label><label><input type=radio name="b0_21" value="D"> D. collect 只适用于可变集合</label><details><summary>核对答案</summary><pre>B。collect 通过偏函数同时完成匹配过滤与转换。</pre></details></article><article><b>单选 22 · 2 分</b><pre>关于样例类 case class，下列说法正确的是（　）</pre><label><input type=radio name="b0_22" value="A"> A. 必须手动编写 apply 方法才能创建对象</label><label><input type=radio name="b0_22" value="B"> B. 自动生成 apply/unapply，可不用 new 直接创建对象</label><label><input type=radio name="b0_22" value="C"> C. 不能被模式匹配</label><label><input type=radio name="b0_22" value="D"> D. 不能作为消息传递</label><details><summary>核对答案</summary><pre>B。case class 自动生成 apply、unapply、equals、toString 等。</pre></details></article><article><b>单选 23 · 2 分</b><pre>Scala 程序默认自动导入的内容不包括（　）</pre><label><input type=radio name="b0_23" value="A"> A. java.lang._</label><label><input type=radio name="b0_23" value="B"> B. scala._</label><label><input type=radio name="b0_23" value="C"> C. Predef._</label><label><input type=radio name="b0_23" value="D"> D. java.util._</label><details><summary>核对答案</summary><pre>D。默认导入 java.lang._、scala._ 与 Predef._，不含 java.util._。</pre></details></article><article><b>单选 24 · 2 分</b><pre>表达式 List(1,2,3,4).reduce(_ + _) 的结果是（　）</pre><label><input type=radio name="b0_24" value="A"> A. 10</label><label><input type=radio name="b0_24" value="B"> B. 9</label><label><input type=radio name="b0_24" value="C"> C. List(10)</label><label><input type=radio name="b0_24" value="D"> D. 编译报错</label><details><summary>核对答案</summary><pre>A。reduce 两两归约求和，结果为 10。</pre></details></article><article><b>单选 25 · 2 分</b><pre>模式匹配中，用于匹配其余所有未被前面 case 覆盖情况的分支是（　）</pre><label><input type=radio name="b0_25" value="A"> A. case null</label><label><input type=radio name="b0_25" value="B"> B. case _</label><label><input type=radio name="b0_25" value="C"> C. case None</label><label><input type=radio name="b0_25" value="D"> D. default</label><details><summary>核对答案</summary><pre>B。case _ 是通配默认分支。</pre></details></article><article><b>单选 26 · 2 分</b><pre>表达式 List(1,2,3,4).takeRight(2) 运行结果是（　）</pre><label><input type=radio name="b0_26" value="A"> A. List (1,2)</label><label><input type=radio name="b0_26" value="B"> B. List (3,4)</label><label><input type=radio name="b0_26" value="C"> C. List (2,3)</label><label><input type=radio name="b0_26" value="D"> D. List (4,3)</label><details><summary>核对答案</summary><pre>B。takeRight(2) 取右侧（末尾）2 个元素。</pre></details></article><article><b>单选 27 · 2 分</b><pre>关于 Tuple（元组），下列说法正确的是（　）</pre><label><input type=radio name="b0_27" value="A"> A. 元组长度可在运行时动态增加</label><label><input type=radio name="b0_27" value="B"> B. Tuple2 可用 _1、_2 访问元素，且长度创建后固定</label><label><input type=radio name="b0_27" value="C"> C. 元组元素类型必须相同</label><label><input type=radio name="b0_27" value="D"> D. 元组不能存放字符串</label><details><summary>核对答案</summary><pre>B。元组长度固定，元素类型可不同，用 _1、_2… 访问。</pre></details></article><article><b>单选 28 · 2 分</b><pre>Scala 中 for (i &lt;- 1 to 10 by 2) 循环，循环变量 i 取值为（　）</pre><label><input type=radio name="b0_28" value="A"> A. 1,2,3…10</label><label><input type=radio name="b0_28" value="B"> B. 1,3,5,7,9</label><label><input type=radio name="b0_28" value="C"> C. 2,4,6,8,10</label><label><input type=radio name="b0_28" value="D"> D. 1 到 10 随机取值</label><details><summary>核对答案</summary><pre>B。by 2 表示步长为 2，取 1、3、5、7、9。</pre></details></article><article><b>单选 29 · 2 分</b><pre>在 trait 中，用于限定&quot;只有混入特定类型的类才能继承该特质&quot;的机制是（　）</pre><label><input type=radio name="b0_29" value="A"> A. 自身类型（self type）</label><label><input type=radio name="b0_29" value="B"> B. sealed</label><label><input type=radio name="b0_29" value="C"> C. abstract</label><label><input type=radio name="b0_29" value="D"> D. final</label><details><summary>核对答案</summary><pre>A。自身类型写法为 this: 类型 =&gt;。</pre></details></article><article><b>单选 30 · 2 分</b><pre>下列关于高阶函数的描述，错误的是（　）</pre><label><input type=radio name="b0_30" value="A"> A. 函数可以作为参数传给另一个函数</label><label><input type=radio name="b0_30" value="B"> B. 函数可以作为另一个函数的返回值</label><label><input type=radio name="b0_30" value="C"> C. 高阶函数只能定义在 object 中，不能独立使用</label><label><input type=radio name="b0_30" value="D"> D. map 方法可以接收函数作为参数</label><details><summary>核对答案</summary><pre>C。 Scala 中函数可独立定义、传递与返回，并无&quot;只能定义在 object 中&quot;的限制。</pre></details></article><article><b>单选 31 · 2 分</b><pre>表达式 (1 :: 2 :: 3 :: Nil).tail.head 的运行结果是（　）</pre><label><input type=radio name="b0_31" value="A"> A. 1</label><label><input type=radio name="b0_31" value="B"> B. 2</label><label><input type=radio name="b0_31" value="C"> C. 3</label><label><input type=radio name="b0_31" value="D"> D. Nil</label><details><summary>核对答案</summary><pre>B。tail 去掉头节点得到 List(2,3)，再取 head 得到 2。</pre></details></article><article><b>单选 32 · 2 分</b><pre>在 match 表达式中，若要匹配 Some 并取出其中包装的值，正确的写法是（　）</pre><label><input type=radio name="b0_32" value="A"> A. case Some(x) =&gt; ...</label><label><input type=radio name="b0_32" value="B"> B. case Some =&gt; ...</label><label><input type=radio name="b0_32" value="C"> C. case Option(x) =&gt; ...</label><label><input type=radio name="b0_32" value="D"> D. case _x =&gt; ...</label><details><summary>核对答案</summary><pre>A。Some(x) 可在模式匹配中同时完成类型判断与值绑定。</pre></details></article><article><b>单选 33 · 2 分</b><pre>关于高阶函数，下列说法错误的是（　）</pre><label><input type=radio name="b0_33" value="A"> A. map 可以接收函数作为参数</label><label><input type=radio name="b0_33" value="B"> B. 函数可以作为另一个函数的返回值</label><label><input type=radio name="b0_33" value="C"> C. 高阶函数的参数只能是具名函数，不能是匿名函数</label><label><input type=radio name="b0_33" value="D"> D. filter 接收的函数参数返回值类型为 Boolean</label><details><summary>核对答案</summary><pre>C。高阶函数的参数既可以是具名函数，也可以是匿名函数或函数字面量。</pre></details></article><article><b>单选 34 · 2 分</b><pre>表达式 Option(3).map(_ * 2).getOrElse(0) 的结果是（　）</pre><label><input type=radio name="b0_34" value="A"> A. 3</label><label><input type=radio name="b0_34" value="B"> B. 6</label><label><input type=radio name="b0_34" value="C"> C. 0</label><label><input type=radio name="b0_34" value="D"> D. None</label><details><summary>核对答案</summary><pre>B。Option(3) 即 Some(3)，map 后为 Some(6)，getOrElse 取出 6。</pre></details></article><article><b>单选 35 · 2 分 · 拓展</b><pre>若要为 Int 类型扩展一个自定义方法，最常用的 Scala 机制是（　）</pre><label><input type=radio name="b0_35" value="A"> A. implicit class</label><label><input type=radio name="b0_35" value="B"> B. abstract class</label><label><input type=radio name="b0_35" value="C"> C. case object</label><label><input type=radio name="b0_35" value="D"> D. sealed trait</label><details><summary>核对答案</summary><pre>A。隐式类可用于给已有类型&quot;注入&quot;扩展方法。</pre></details></article><article><b>单选 36 · 2 分 · 拓展</b><pre>Akka Actor 模型中，向另一个 Actor 发送一条消息通常使用的操作符是（　）</pre><label><input type=radio name="b0_36" value="A"> A. !</label><label><input type=radio name="b0_36" value="B"> B. :=</label><label><input type=radio name="b0_36" value="C"> C. -&gt;</label><label><input type=radio name="b0_36" value="D"> D. ::</label><details><summary>核对答案</summary><pre>A。! 表示异步&quot;tell&quot;发送消息，消息投递后不等待回复。</pre></details></article><article><b>单选 37 · 2 分</b><pre>下列能正确创建含有键值对 &quot;a&quot; -&gt; 1 的不可变 Map 的是（　）</pre><label><input type=radio name="b0_37" value="A"> A. Map(&quot;a&quot; -&gt; 1)</label><label><input type=radio name="b0_37" value="B"> B. new Map(&quot;a&quot;, 1)</label><label><input type=radio name="b0_37" value="C"> C. Map(&quot;a&quot;, 1)</label><label><input type=radio name="b0_37" value="D"> D. Map[Int, String](&quot;a&quot; -&gt; 1)</label><details><summary>核对答案</summary><pre>A。Map 是 trait 不能直接 new，键值对用 -&gt; 表示，C 写法不合法。</pre></details></article><article><b>单选 38 · 2 分</b><pre>在 trait 中使用 this: 类型 =&gt; 语法，其作用是（　）</pre><label><input type=radio name="b0_38" value="A"> A. 声明一个抽象方法</label><label><input type=radio name="b0_38" value="B"> B. 声明自身类型约束，限定混入者类型</label><label><input type=radio name="b0_38" value="C"> C. 创建一个单例对象</label><label><input type=radio name="b0_38" value="D"> D. 实现多重继承</label><details><summary>核对答案</summary><pre>B。自身类型用于限定该 trait 只能被特定类型的类混入。</pre></details></article><h2 id="b1">填空 · 15 题</h2><article><b>填空 01 · 2 分</b><pre>模式匹配中表示&quot;匹配以上所有其他情况&quot;的分支写法是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>case _</pre></details></article><article><b>填空 02 · 2 分</b><pre>将字符串 &quot;abc&quot; 转换为 &quot;ABC&quot; 应调用的方法是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>toUpperCase</pre></details></article><article><b>填空 03 · 2 分</b><pre>对集合元素两两归约合并为单个值（如求和）的算子是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>reduce（或 reduceLeft）</pre></details></article><article><b>填空 04 · 2 分</b><pre>Scala 中定义单例对象使用的关键字是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>object</pre></details></article><article><b>填空 05 · 2 分</b><pre>表达式 (2 to 10 by 2) 中包含的元素个数为 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>5（即 2,4,6,8,10）</pre></details></article><article><b>填空 06 · 2 分</b><pre>使变量在第一次被访问时才初始化计算的关键字是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>lazy</pre></details></article><article><b>填空 07 · 2 分</b><pre>表达式 List(2,4,6,8).filter(_ &gt; 5) 执行结果是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>List (6, 8)</pre></details></article><article><b>填空 08 · 2 分</b><pre>Option 中表示&quot;没有值&quot;的对象是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>None</pre></details></article><article><b>填空 09 · 2 分</b><pre>Scala 中定义方法（函数）使用的关键字是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>def</pre></details></article><article><b>填空 10 · 2 分</b><pre>把集合中每个元素映射成多个元素并扁平化的算子是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>flatMap</pre></details></article><article><b>填空 11 · 2 分</b><pre>表达式 List(1,2,3).map(_ * 10) 的运行结果是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>List(10,20,30)</pre></details></article><article><b>填空 12 · 2 分</b><pre>与类同名、定义在同一源文件中并可互相访问私有成员的对象，称为该类的 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>伴生对象</pre></details></article><article><b>填空 13 · 2 分</b><pre>Scala 中创建一个空的不可变 Set，写法为 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>Set.empty</pre></details></article><article><b>填空 14 · 2 分</b><pre>在 trait 中，&quot;自身类型&quot;写法形如 this: 类型 =&gt;，其中的关键字是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>this</pre></details></article><article><b>填空 15 · 2 分</b><pre>Map 中按键取值、当 key 不存在时返回给定默认值的方法是 ________。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>getOrElse</pre></details></article><h2 id="b2">判断 · 20 题</h2><article><b>判断 01 · 2 分</b><pre>表达式 1.toString 在 Scala 中可以正常编译并运行。（　）</pre><label><input type=radio name="b2_1" value="√"> √</label><label><input type=radio name="b2_1" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 02 · 2 分</b><pre>Set(1, 2, 2, 3) 的元素个数是 4。（　）</pre><label><input type=radio name="b2_2" value="√"> √</label><label><input type=radio name="b2_2" value="×"> ×</label><details><summary>核对答案</summary><pre>×（实际为 3，Set 自动去重）</pre></details></article><article><b>判断 03 · 2 分</b><pre>表达式 ((x: Int) =&gt; x + 1)(2) 的运行结果是 3。（　）</pre><label><input type=radio name="b2_3" value="√"> √</label><label><input type=radio name="b2_3" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 04 · 2 分</b><pre>case object 可以使用 new 关键字创建多个实例。（　）</pre><label><input type=radio name="b2_4" value="√"> √</label><label><input type=radio name="b2_4" value="×"> ×</label><details><summary>核对答案</summary><pre>×（case object 是单例，不能 new）</pre></details></article><article><b>判断 05 · 2 分</b><pre>Tuple2(1, &quot;a&quot;)._1 的运行结果是 1。（　）</pre><label><input type=radio name="b2_5" value="√"> √</label><label><input type=radio name="b2_5" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 06 · 2 分</b><pre>表达式 List(List(1,2), List(3)).flatten 的结果是 List(1,2,3)。（　）</pre><label><input type=radio name="b2_6" value="√"> √</label><label><input type=radio name="b2_6" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 07 · 2 分</b><pre>try-catch-finally 中，catch 捕获异常后 finally 块仍然会执行。（　）</pre><label><input type=radio name="b2_7" value="√"> √</label><label><input type=radio name="b2_7" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 08 · 2 分</b><pre>Scala 默认导入 scala.collection.mutable 包，因此 List 默认是可变的。（　）</pre><label><input type=radio name="b2_8" value="√"> √</label><label><input type=radio name="b2_8" value="×"> ×</label><details><summary>核对答案</summary><pre>×。默认 List 不可变，默认导入 java.lang._、scala._ 和 scala.Predef._。</pre></details></article><article><b>判断 09 · 2 分</b><pre>Stream 的尾元素只有在被访问时才会计算。（　）</pre><label><input type=radio name="b2_9" value="√"> √</label><label><input type=radio name="b2_9" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 10 · 2 分</b><pre>trait 中既可以声明抽象方法，也可以提供方法的默认实现。（　）</pre><label><input type=radio name="b2_10" value="√"> √</label><label><input type=radio name="b2_10" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 11 · 2 分</b><pre>val 声明的变量引用一旦初始化，就不能再指向其他对象。（　）</pre><label><input type=radio name="b2_11" value="√"> √</label><label><input type=radio name="b2_11" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 12 · 2 分</b><pre>List 的头部增删（::、head::tail）效率高于尾部追加。（　）</pre><label><input type=radio name="b2_12" value="√"> √</label><label><input type=radio name="b2_12" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 13 · 2 分</b><pre>高阶函数一定是递归函数。（　）</pre><label><input type=radio name="b2_13" value="√"> √</label><label><input type=radio name="b2_13" value="×"> ×</label><details><summary>核对答案</summary><pre>×</pre></details></article><article><b>判断 14 · 2 分</b><pre>伴生对象与伴生类必须位于不同的源文件中。（　）</pre><label><input type=radio name="b2_14" value="√"> √</label><label><input type=radio name="b2_14" value="×"> ×</label><details><summary>核对答案</summary><pre>×（须同文件同名）</pre></details></article><article><b>判断 15 · 2 分</b><pre>for (i &lt;- 1 to 6 by 2) 中 i 依次取 1、3、5。（　）</pre><label><input type=radio name="b2_15" value="√"> √</label><label><input type=radio name="b2_15" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 16 · 2 分</b><pre>Some 表示存在有效值，None 表示没有值。（　）</pre><label><input type=radio name="b2_16" value="√"> √</label><label><input type=radio name="b2_16" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 17 · 2 分 · 拓展</b><pre>implicit 隐式转换在运行时动态修改变量类型。（　）</pre><label><input type=radio name="b2_17" value="√"> √</label><label><input type=radio name="b2_17" value="×"> ×</label><details><summary>核对答案</summary><pre>×（编译期自动应用）</pre></details></article><article><b>判断 18 · 2 分 · 拓展</b><pre>Akka Actor 之间主要通过共享内存并加锁进行通信。（　）</pre><label><input type=radio name="b2_18" value="√"> √</label><label><input type=radio name="b2_18" value="×"> ×</label><details><summary>核对答案</summary><pre>×（通过消息传递，不共享状态）</pre></details></article><article><b>判断 19 · 2 分</b><pre>Map 中的 key 是唯一的。（　）</pre><label><input type=radio name="b2_19" value="√"> √</label><label><input type=radio name="b2_19" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 20 · 2 分</b><pre>case class 会自动生成 apply 与 unapply 方法。（　）</pre><label><input type=radio name="b2_20" value="√"> √</label><label><input type=radio name="b2_20" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><h2 id="b3">程序填空 · 6 题</h2><article><b>程序填空 01 · 5 分</b><pre>下列代码返回两个 Int 中的较大值，请补全代码。
+object BiggerDemo {
+def main(args: Array[String]): Unit = {
+  println(bigger(15, 9))
+// 期望输出：15
+}
+def bigger(x: Int, y: Int): Int = ___(1)___}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(1) if (x &gt; y) x else y（或 math.max(x, y)）</pre></details></article><article><b>程序填空 02 · 5 分</b><pre>下列代码使用集合过滤后归约求和，请补全代码。
+object SumDemo {
+def main(args: Array[String]): Unit = {
+  val scores = List(88, 65, 92, 74)
+ // 过滤出大于 70 的成绩，再两两累加求和
+  val total = scores.filter(_ &gt; 70).___(2)___((x, y) =&gt; x + y)
+  println(total)
+// 期望输出：254（88+92+74）
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(2) reduce</pre></details></article><article><b>程序填空 03 · 5 分</b><pre>下列代码过滤出偶数后求和，请补全代码。
+object EvenDemo {
+def main(args: Array[String]): Unit = {
+  val nums = List(3, 8, 11, 14, 7)
+  val res = nums.___(3)___(_ % 2 == 0).sum
+  println(res)
+// 期望输出：22
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(3) filter</pre></details></article><article><b>程序填空 04 · 5 分</b><pre>下列代码用偏函数提取并转换整型元素，请补全代码。
+object CollectDemo {
+def main(args: Array[String]): Unit = {
+  val data = List(1, &quot;a&quot;, 3, &quot;b&quot;)
+  val nums = data.___(4)___ { case i: Int =&gt; i * 10 }
+  println(nums)
+// 期望输出：List(10, 30)
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(4) collect</pre></details></article><article><b>程序填空 05 · 5 分</b><pre>下列代码将列表每个元素乘 2，请补全代码。
+object MapDemo {
+def main(args: Array[String]): Unit = {
+  val nums = List(1, 2, 3, 4)
+  val doubled = nums.___(5)___(_ * 2)
+  println(doubled)
+// 期望输出：List(2, 4, 6, 8)
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(5) map</pre></details></article><article><b>程序填空 06 · 5 分</b><pre>下列代码用 for 推导式加守卫过滤，请补全代码。
+object GuardDemo {
+def main(args: Array[String]): Unit = {
+  val res = for {
+    n &lt;- 1 to 30
+    ___(6)___
+// 守卫：只保留 5 的倍数
+  } yield n
+  println(res)
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(6) if n % 5 == 0</pre></details></article><h2 id="b4">综合编程 · 6 题</h2><article><b>综合编程 01 · 5 分</b><pre>（5 分）用 for 推导式加守卫，生成 1 到 20 中所有偶数的平方所组成的列表。
+预期输出：List(4, 16, 36, 64, 100, 144, 196, 256, 324, 400)</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>val squares = (for (i &lt;- 1 to 20 if i % 2 == 0) yield i * i).toList
+println(squares)
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 02 · 15 分</b><pre>（15 分）定义样例类 Product(name: String, price: Double, category: String)。
+给定产品列表：
+val productList = List(  Product(&quot;机械键盘&quot;, 399.0, &quot;电子&quot;),  Product(&quot;笔记本&quot;, 59.0, &quot;文具&quot;),  Product(&quot;无线鼠标&quot;, 129.0, &quot;电子&quot;),  Product(&quot;钢笔&quot;, 35.5, &quot;文具&quot;),  Product(&quot;显示器&quot;, 999.0, &quot;电子&quot;))
+请使用 Scala 集合算子完成以下 4 个功能：
+（1）筛选分类为&quot;电子&quot;的所有产品；（2 分）
+（2）计算电子类产品的平均价格；（3 分）
+（3）将所有产品名称转为大写（可用 copy 生成新对象）；（5 分）
+（4）按价格对全部产品降序排序。（5 分）
+写出完整可运行的 Scala 代码，包含 object 入口与 main 方法。</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>case class Product(name: String, price: Double, category: String)
+    val productList = List(
+      Product(&quot;机械键盘&quot;,399.0,&quot;电子&quot;), Product(&quot;笔记本&quot;,59.0,&quot;文具&quot;),
+      Product(&quot;无线鼠标&quot;,129.0,&quot;电子&quot;), Product(&quot;钢笔&quot;,35.5,&quot;文具&quot;),
+      Product(&quot;显示器&quot;,999.0,&quot;电子&quot;))
+    val electronics = productList.filter(_.category == &quot;电子&quot;)
+    val avg = if (electronics.isEmpty) 0.0 else electronics.map(_.price).sum / electronics.size
+    val upper = productList.map(p =&gt; p.copy(name = p.name.toUpperCase))
+    val desc = productList.sortBy(p =&gt; -p.price)
+    println(electronics)
+    println(avg)
+    println(upper)
+    println(desc)
+
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 03 · 5 分</b><pre>（5 分）编写函数 countMultiples(list: List[Int], n: Int): Int，返回列表中能被 n 整除的元素个数。
+示例：countMultiples(List(3,6,7,9,10), 3) 预期输出：3</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>def countMultiples(list: List[Int], n: Int): Int = {
+    require(n != 0, &quot;除数不能为零&quot;)
+    list.count(_ % n == 0)
+  }
+
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 04 · 5 分</b><pre>（5 分）写一段代码，将字符串列表中每个字符串转为小写。
+输入示例：List(&quot;SCALA&quot;, &quot;HI&quot;, &quot;JAVA&quot;)，预期结果：List(&quot;scala&quot;, &quot;hi&quot;, &quot;java&quot;)</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>val result = List(&quot;SCALA&quot;,&quot;HI&quot;,&quot;JAVA&quot;).map(_.toLowerCase)
+println(result)
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 05 · 5 分</b><pre>（5 分）编写函数 values(list: List[Option[Int]]): List[Int]，取出其中所有 Some 包装的整数值。
+示例：values(List(Some(1), None, Some(3))) 预期输出：List(1, 3)</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>def values(list: List[Option[Int]]): List[Int] =
+    list.collect { case Some(x) =&gt; x }
+
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 06 · 5 分</b><pre>（5 分）编写 Scala 函数 getOddSum(list: List[Int]): Int，接收一个整数列表，返回列表中所有奇数的总和。
+示例输入：List(1,2,3,4,5,6)，预期输出：9</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>def getOddSum(list: List[Int]): Int = list.filter(_ % 2 != 0).sum
+
+
+完整入口见「代码」页。</pre></details></article></section><section hidden><a href="#m0">单选 · 15 题</a><a href="#m1">填空 · 5 题</a><a href="#m2">判断 · 10 题</a><a href="#m3">程序填空 · 3 题</a><a href="#m4">综合编程 · 3 题</a><h1>90 分钟模拟卷</h1><p>根据大纲组卷，含自编题与题库选题。单选 30、填空 10、判断 20、程序填空 15、综合 25。先答完再核对。选择和判断共 50 分自动统计，余下 50 分自行对照。刷新页面清空作答。</p><button onclick="grade()">核对选择与判断</button> <b id="score"></b><h2 id="m0">单选 · 15 题</h2><article><b>单选 01 · 2 分</b><pre>将 Test.scala 编译为字节码的命令是？</pre><label><input type=radio name="m0_1" value="A"> A. scala</label><label><input type=radio name="m0_1" value="B"> B. scalac</label><label><input type=radio name="m0_1" value="C"> C. javap</label><label><input type=radio name="m0_1" value="D"> D. java</label><details><summary>核对答案</summary><pre>B。scalac 负责编译。</pre></details></article><article><b>单选 02 · 2 分</b><pre>以下哪种注释允许嵌套？</pre><label><input type=radio name="m0_2" value="A"> A. 单行注释</label><label><input type=radio name="m0_2" value="B"> B. 只有行尾注释</label><label><input type=radio name="m0_2" value="C"> C. 块注释</label><label><input type=radio name="m0_2" value="D"> D. 所有注释都不行</label><details><summary>核对答案</summary><pre>C。/* ... */ 可嵌套。</pre></details></article><article><b>单选 03 · 2 分</b><pre>5 / 2 + 1.0 的结果是？</pre><label><input type=radio name="m0_3" value="A"> A. 3.5</label><label><input type=radio name="m0_3" value="B"> B. 2</label><label><input type=radio name="m0_3" value="C"> C. 3.0</label><label><input type=radio name="m0_3" value="D"> D. 编译失败</label><details><summary>核对答案</summary><pre>C。先执行整数除法。</pre></details></article><article><b>单选 04 · 2 分</b><pre>&quot;Hello&quot;(1) 得到什么？</pre><label><input type=radio name="m0_4" value="A"> A. &#x27;H&#x27;</label><label><input type=radio name="m0_4" value="B"> B. &#x27;e&#x27;</label><label><input type=radio name="m0_4" value="C"> C. &quot;He&quot;</label><label><input type=radio name="m0_4" value="D"> D. 1</label><details><summary>核对答案</summary><pre>B。下标从 0 开始，取出 Char。</pre></details></article><article><b>单选 05 · 2 分</b><pre>(1 until 7 by 2).sum 等于多少？</pre><label><input type=radio name="m0_5" value="A"> A. 9</label><label><input type=radio name="m0_5" value="B"> B. 12</label><label><input type=radio name="m0_5" value="C"> C. 16</label><label><input type=radio name="m0_5" value="D"> D. 21</label><details><summary>核对答案</summary><pre>A。1＋3＋5。</pre></details></article><article><b>单选 06 · 2 分</b><pre>辅助构造器第一步应做什么？</pre><label><input type=radio name="m0_6" value="A"> A. return</label><label><input type=radio name="m0_6" value="B"> B. 调用任意方法</label><label><input type=radio name="m0_6" value="C"> C. 直接修改字段</label><label><input type=radio name="m0_6" value="D"> D. 调用主构造器或前面定义的辅助构造器</label><details><summary>核对答案</summary><pre>D。通过 this(...) 完成构造链。</pre></details></article><article><b>单选 07 · 2 分</b><pre>关于伴生对象与伴生类，下列说法正确的是（　）</pre><label><input type=radio name="m0_7" value="A"> A. 伴生对象继承伴生类</label><label><input type=radio name="m0_7" value="B"> B. 伴生对象与伴生类必须定义在同一个源文件中且同名</label><label><input type=radio name="m0_7" value="C"> C. 伴生类不能访问伴生对象的私有成员</label><label><input type=radio name="m0_7" value="D"> D. 伴生对象不能被直接调用</label><details><summary>核对答案</summary><pre>B。同名且同文件的类与 object 互为伴生，可互访私有成员。</pre></details></article><article><b>单选 08 · 2 分</b><pre>定义一个&quot;接收两个 Int、返回 Int&quot;的函数，其类型应写作（　）</pre><label><input type=radio name="m0_8" value="A"> A. (Int, Int) =&gt; Int</label><label><input type=radio name="m0_8" value="B"> B. Int =&gt; Int</label><label><input type=radio name="m0_8" value="C"> C. (Int, Int) -&gt; Int</label><label><input type=radio name="m0_8" value="D"> D. Int, Int =&gt; Int</label><details><summary>核对答案</summary><pre>A。多参数函数类型为 (Int, Int) =&gt; Int。</pre></details></article><article><b>单选 09 · 2 分</b><pre>表达式 List(List(1,2), List(3,4)).flatMap(x =&gt; x) 的结果是（　）</pre><label><input type=radio name="m0_9" value="A"> A. List(List(1,2), List(3,4))</label><label><input type=radio name="m0_9" value="B"> B. List(1,2,3,4)</label><label><input type=radio name="m0_9" value="C"> C. List(2,4)</label><label><input type=radio name="m0_9" value="D"> D. 编译报错</label><details><summary>核对答案</summary><pre>B。flatMap 先 map 再 flatten，把嵌套集合拉平。</pre></details></article><article><b>单选 10 · 2 分</b><pre>关于 Tuple（元组），下列说法正确的是（　）</pre><label><input type=radio name="m0_10" value="A"> A. 元组长度可在运行时动态增加</label><label><input type=radio name="m0_10" value="B"> B. Tuple2 可用 _1、_2 访问元素，且长度创建后固定</label><label><input type=radio name="m0_10" value="C"> C. 元组元素类型必须相同</label><label><input type=radio name="m0_10" value="D"> D. 元组不能存放字符串</label><details><summary>核对答案</summary><pre>B。元组长度固定，元素类型可不同，用 _1、_2… 访问。</pre></details></article><article><b>单选 11 · 2 分</b><pre>关于 Scala 的 trait（特质），下列说法正确的是（　）</pre><label><input type=radio name="m0_11" value="A"> A. trait 中的方法只能是抽象的</label><label><input type=radio name="m0_11" value="B"> B. trait 中可以有已实现的具体方法</label><label><input type=radio name="m0_11" value="C"> C. trait 不能被类混入</label><label><input type=radio name="m0_11" value="D"> D. trait 中不能定义字段</label><details><summary>核对答案</summary><pre>B。trait 既可有抽象方法，也可有具体实现。</pre></details></article><article><b>单选 12 · 2 分</b><pre>在 trait 中，用于限定&quot;只有混入特定类型的类才能继承该特质&quot;的机制是（　）</pre><label><input type=radio name="m0_12" value="A"> A. 自身类型（self type）</label><label><input type=radio name="m0_12" value="B"> B. sealed</label><label><input type=radio name="m0_12" value="C"> C. abstract</label><label><input type=radio name="m0_12" value="D"> D. final</label><details><summary>核对答案</summary><pre>A。自身类型写法为 this: 类型 =&gt;。</pre></details></article><article><b>单选 13 · 2 分</b><pre>Scala 程序默认自动导入的内容不包括（　）</pre><label><input type=radio name="m0_13" value="A"> A. java.lang._</label><label><input type=radio name="m0_13" value="B"> B. scala._</label><label><input type=radio name="m0_13" value="C"> C. Predef._</label><label><input type=radio name="m0_13" value="D"> D. java.util._</label><details><summary>核对答案</summary><pre>D。默认导入 java.lang._、scala._ 与 Predef._，不含 java.util._。</pre></details></article><article><b>单选 14 · 2 分</b><pre>表达式 (1 :: 2 :: 3 :: Nil).tail.head 的运行结果是（　）</pre><label><input type=radio name="m0_14" value="A"> A. 1</label><label><input type=radio name="m0_14" value="B"> B. 2</label><label><input type=radio name="m0_14" value="C"> C. 3</label><label><input type=radio name="m0_14" value="D"> D. Nil</label><details><summary>核对答案</summary><pre>B。tail 去掉头节点得到 List(2,3)，再取 head 得到 2。</pre></details></article><article><b>单选 15 · 2 分</b><pre>表达式 Map(&quot;a&quot; -&gt; 1).getOrElse(&quot;b&quot;, 0) 的结果是（　）</pre><label><input type=radio name="m0_15" value="A"> A. 1</label><label><input type=radio name="m0_15" value="B"> B. 0</label><label><input type=radio name="m0_15" value="C"> C. None</label><label><input type=radio name="m0_15" value="D"> D. 编译报错</label><details><summary>核对答案</summary><pre>B。key &quot;b&quot; 不存在，返回默认值 0。</pre></details></article><h2 id="m1">填空 · 5 题</h2><article><b>填空 01 · 2 分</b><pre>整数表达式 ~(-5) 的值为 ____。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>4，按 -x-1 计算。</pre></details></article><article><b>填空 02 · 2 分</b><pre>for 推导式用于生成结果的关键字为 ____。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>yield</pre></details></article><article><b>填空 03 · 2 分</b><pre>将 def add(a:Int)(b:Int) 分成多组参数的技术称为 ____。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>柯里化</pre></details></article><article><b>填空 04 · 2 分</b><pre>Scala 2 中混入后续特质用关键字 ____。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>with</pre></details></article><article><b>填空 05 · 2 分</b><pre>迭代器检查是否还有元素的方法为 ____。</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>hasNext</pre></details></article><h2 id="m2">判断 · 10 题</h2><article><b>判断 01 · 2 分</b><pre>val 声明的变量引用一旦初始化，就不能再指向其他对象。（　）</pre><label><input type=radio name="m2_1" value="√"> √</label><label><input type=radio name="m2_1" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 02 · 2 分</b><pre>5 / 2 的结果是 2.5。</pre><label><input type=radio name="m2_2" value="√"> √</label><label><input type=radio name="m2_2" value="×"> ×</label><details><summary>核对答案</summary><pre>×，整数相除得 2。</pre></details></article><article><b>判断 03 · 2 分</b><pre>Scala 2 中 while 表达式的类型是 Unit。</pre><label><input type=radio name="m2_3" value="√"> √</label><label><input type=radio name="m2_3" value="×"> ×</label><details><summary>核对答案</summary><pre>√，值为 ()。</pre></details></article><article><b>判断 04 · 2 分</b><pre>辅助构造器一定要有至少一个参数。</pre><label><input type=radio name="m2_4" value="√"> √</label><label><input type=radio name="m2_4" value="×"> ×</label><details><summary>核对答案</summary><pre>×，允许 def this()，注意签名不能冲突。</pre></details></article><article><b>判断 05 · 2 分</b><pre>表达式 ((x: Int) =&gt; x + 1)(2) 的运行结果是 3。（　）</pre><label><input type=radio name="m2_5" value="√"> √</label><label><input type=radio name="m2_5" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 06 · 2 分</b><pre>高阶函数一定是递归函数。（　）</pre><label><input type=radio name="m2_6" value="√"> √</label><label><input type=radio name="m2_6" value="×"> ×</label><details><summary>核对答案</summary><pre>×</pre></details></article><article><b>判断 07 · 2 分</b><pre>trait 中既可以声明抽象方法，也可以提供方法的默认实现。（　）</pre><label><input type=radio name="m2_7" value="√"> √</label><label><input type=radio name="m2_7" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 08 · 2 分</b><pre>Scala 默认导入 scala.collection.mutable 包，因此 List 默认是可变的。（　）</pre><label><input type=radio name="m2_8" value="√"> √</label><label><input type=radio name="m2_8" value="×"> ×</label><details><summary>核对答案</summary><pre>×。默认 List 不可变，默认导入 java.lang._、scala._ 和 scala.Predef._。</pre></details></article><article><b>判断 09 · 2 分</b><pre>List 的头部增删（::、head::tail）效率高于尾部追加。（　）</pre><label><input type=radio name="m2_9" value="√"> √</label><label><input type=radio name="m2_9" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><article><b>判断 10 · 2 分</b><pre>Map 中的 key 是唯一的。（　）</pre><label><input type=radio name="m2_10" value="√"> √</label><label><input type=radio name="m2_10" value="×"> ×</label><details><summary>核对答案</summary><pre>√</pre></details></article><h2 id="m3">程序填空 · 3 题</h2><article><b>程序填空 01 · 5 分</b><pre>下列代码使用集合过滤后归约求和，请补全代码。
+object SumDemo {
+def main(args: Array[String]): Unit = {
+  val scores = List(88, 65, 92, 74)
+ // 过滤出大于 70 的成绩，再两两累加求和
+  val total = scores.filter(_ &gt; 70).___(2)___((x, y) =&gt; x + y)
+  println(total)
+// 期望输出：254（88+92+74）
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(2) reduce</pre></details></article><article><b>程序填空 02 · 5 分</b><pre>下列代码用偏函数提取并转换整型元素，请补全代码。
+object CollectDemo {
+def main(args: Array[String]): Unit = {
+  val data = List(1, &quot;a&quot;, 3, &quot;b&quot;)
+  val nums = data.___(4)___ { case i: Int =&gt; i * 10 }
+  println(nums)
+// 期望输出：List(10, 30)
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(4) collect</pre></details></article><article><b>程序填空 03 · 5 分</b><pre>下列代码用 for 推导式加守卫过滤，请补全代码。
+object GuardDemo {
+def main(args: Array[String]): Unit = {
+  val res = for {
+    n &lt;- 1 to 30
+    ___(6)___
+// 守卫：只保留 5 的倍数
+  } yield n
+  println(res)
+}
+}</pre><textarea rows="1" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>(6) if n % 5 == 0</pre></details></article><h2 id="m4">综合编程 · 3 题</h2><article><b>综合编程 01 · 5 分</b><pre>（5 分）用 for 推导式加守卫，生成 1 到 20 中所有偶数的平方所组成的列表。
+预期输出：List(4, 16, 36, 64, 100, 144, 196, 256, 324, 400)</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>val squares = (for (i &lt;- 1 to 20 if i % 2 == 0) yield i * i).toList
+println(squares)
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 02 · 15 分</b><pre>（15 分）定义样例类 Product(name: String, price: Double, category: String)。
+给定产品列表：
+val productList = List(  Product(&quot;机械键盘&quot;, 399.0, &quot;电子&quot;),  Product(&quot;笔记本&quot;, 59.0, &quot;文具&quot;),  Product(&quot;无线鼠标&quot;, 129.0, &quot;电子&quot;),  Product(&quot;钢笔&quot;, 35.5, &quot;文具&quot;),  Product(&quot;显示器&quot;, 999.0, &quot;电子&quot;))
+请使用 Scala 集合算子完成以下 4 个功能：
+（1）筛选分类为&quot;电子&quot;的所有产品；（2 分）
+（2）计算电子类产品的平均价格；（3 分）
+（3）将所有产品名称转为大写（可用 copy 生成新对象）；（5 分）
+（4）按价格对全部产品降序排序。（5 分）
+写出完整可运行的 Scala 代码，包含 object 入口与 main 方法。</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>case class Product(name: String, price: Double, category: String)
+    val productList = List(
+      Product(&quot;机械键盘&quot;,399.0,&quot;电子&quot;), Product(&quot;笔记本&quot;,59.0,&quot;文具&quot;),
+      Product(&quot;无线鼠标&quot;,129.0,&quot;电子&quot;), Product(&quot;钢笔&quot;,35.5,&quot;文具&quot;),
+      Product(&quot;显示器&quot;,999.0,&quot;电子&quot;))
+    val electronics = productList.filter(_.category == &quot;电子&quot;)
+    val avg = if (electronics.isEmpty) 0.0 else electronics.map(_.price).sum / electronics.size
+    val upper = productList.map(p =&gt; p.copy(name = p.name.toUpperCase))
+    val desc = productList.sortBy(p =&gt; -p.price)
+    println(electronics)
+    println(avg)
+    println(upper)
+    println(desc)
+
+完整入口见「代码」页。</pre></details></article><article><b>综合编程 03 · 5 分</b><pre>（5 分）编写函数 values(list: List[Option[Int]]): List[Int]，取出其中所有 Some 包装的整数值。
+示例：values(List(Some(1), None, Some(3))) 预期输出：List(1, 3)</pre><textarea rows="6" placeholder="写下你的答案"></textarea><details><summary>核对答案</summary><pre>def values(list: List[Option[Int]]): List[Int] =
+    list.collect { case Some(x) =&gt; x }
+
+完整入口见「代码」页。</pre></details></article><button onclick="grade();window.scrollTo(0,0)">查看客观题得分</button></section><section hidden><h1>编程参考 · Review.scala</h1><p>　Scala 2.13.18 已编译并运行。在 PowerShell 中进入文件目录，依次运行以下命令。交单题时只保留对应定义和输出。</p><pre>scalac -encoding UTF-8 Review.scala
+$env:JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
+scala Review</pre><pre>object Review {
+  case class Product(name: String, price: Double, category: String)
+  def countMultiples(list: List[Int], n: Int): Int = {
+    require(n != 0, &quot;除数不能为零&quot;)
+    list.count(_ % n == 0)
+  }
+  def values(list: List[Option[Int]]): List[Int] =
+    list.collect { case Some(x) =&gt; x }
+  def getOddSum(list: List[Int]): Int = list.filter(_ % 2 != 0).sum
+
+  def main(args: Array[String]): Unit = {
+    // 程序填空 1～6
+    def bigger(x: Int, y: Int): Int = if (x &gt; y) x else y
+    assert(bigger(15, 9) == 15)
+    assert(List(88,65,92,74).filter(_ &gt; 70).reduce(_ + _) == 254)
+    assert(List(3,8,11,14,7).filter(_ % 2 == 0).sum == 22)
+    assert(List[Any](1,&quot;a&quot;,3,&quot;b&quot;).collect { case i: Int =&gt; i * 10 } == List(10,30))
+    assert(List(1,2,3,4).map(_ * 2) == List(2,4,6,8))
+    assert((for (n &lt;- 1 to 30 if n % 5 == 0) yield n).toList == List(5,10,15,20,25,30))
+
+    // 综合 1 • Range 推导后显式转 List
+    val squares = (for (i &lt;- 1 to 20 if i % 2 == 0) yield i * i).toList
+    println(squares)
+    assert(squares == List(4,16,36,64,100,144,196,256,324,400))
+
+    // 综合 2 • 分清电子子集与全部商品
+    val productList = List(
+      Product(&quot;机械键盘&quot;,399.0,&quot;电子&quot;), Product(&quot;笔记本&quot;,59.0,&quot;文具&quot;),
+      Product(&quot;无线鼠标&quot;,129.0,&quot;电子&quot;), Product(&quot;钢笔&quot;,35.5,&quot;文具&quot;),
+      Product(&quot;显示器&quot;,999.0,&quot;电子&quot;))
+    val electronics = productList.filter(_.category == &quot;电子&quot;)
+    val avg = if (electronics.isEmpty) 0.0 else electronics.map(_.price).sum / electronics.size
+    val upper = productList.map(p =&gt; p.copy(name = p.name.toUpperCase))
+    val desc = productList.sortBy(p =&gt; -p.price)
+    println(electronics)
+    println(avg)
+    println(upper)
+    println(desc)
+    assert(electronics.size == 3 &amp;&amp; math.abs(avg - 1527.0/3) &lt; 0.00001)
+    assert(upper.size == 5 &amp;&amp; desc.map(_.price) == List(999.0,399.0,129.0,59.0,35.5))
+
+    // 综合 3～6
+    println(countMultiples(List(3,6,7,9,10), 3))
+    val lower = List(&quot;SCALA&quot;,&quot;HI&quot;,&quot;JAVA&quot;).map(_.toLowerCase)
+    println(lower)
+    println(values(List(Some(1),None,Some(3))))
+    println(getOddSum(List(1,2,3,4,5,6)))
+    assert(countMultiples(List(3,6,7,9,10),3) == 3)
+    assert(lower == List(&quot;scala&quot;,&quot;hi&quot;,&quot;java&quot;))
+    assert(values(List(Some(1),None,Some(3))) == List(1,3))
+    assert(getOddSum(List(-3,2,5)) == 2 &amp;&amp; getOddSum(Nil) == 0)
+
+    // 课件变式 • 词频，次数降序，同频按单词升序
+    val lines = List(&quot;scala java&quot;, &quot;scala spark&quot;)
+    val freq = lines.flatMap(_.split(&quot;\\s+&quot;)).filter(_.nonEmpty)
+      .groupBy(identity).map { case (word, xs) =&gt; (word, xs.size) }
+    val ranking = freq.toList.sortBy { case (word, n) =&gt; (-n, word) }
+    println(ranking)
+    assert(ranking == List((&quot;scala&quot;,2),(&quot;java&quot;,1),(&quot;spark&quot;,1)))
+  }
+}
+
+</pre></section><section hidden><h1>学习通资料索引</h1><p>《Scala技术与应用》 · 课程号 236047564 · 2026-12-18 整理。资料区同名重复课件取一套，保留当期两个班别的实训指导书。点名册、软件、往届学生提交物及行政检查包未收录。点击文件名打开本地原件。</p><h2>期末复习</h2><p>5+26-27-01-26大数据升本《Scala程序设计》期末考试大纲.docx</p><p>Scala练习题库-12.15.docx</p><p>Scala集合精讲-案例版.pptx</p><h2>课件与实训</h2><p>Scala绑定源码.docx</p><p>《第1章+Scala入门与基础》课件.pptx</p><p>《第2章+Scala数据类型与基本运算》.pptx</p><p>《第3章+Scala内建控制、类和对象》.pptx</p><p>《第4章+Scala自适应类型和函数》课.pptx</p><p>《第5章++Scala继承和多态》课件.pptx</p><p>《第6章+Scala的权限和集合》课件.pptx</p><p>《第7章+Scala的Seq类型》课件.pptx</p><p>《第8章+Scala映射和模式匹配》课件.pptx</p><p>《第9章+Scala的隐式转换和Java.pptx</p><p>《第10章+Scala类型参数》课件.pptx</p><p>第3章+Scala内建控制课内实训+-+19大数据x班.pptx</p><p>计算机与人工智能学院2026-2027-1升本《Scala程序设计》26大数据升本1-3班-授课计划-孙梦琴.docx</p><p>计算机与人工智能学院2026-2027-1升本《Scala程序设计》26大数据升本1-3班-教学大纲-孙梦琴.doc.docx</p><p>计算机与人工智能学院2026-2027-1升本《Scala程序设计》26大数据升本1-3班-课内实训指导书-孙梦琴.docx</p><p>计算机与人工智能学院2026-2027-1升本《Scala程序设计》26大数据升本1-3班-课程纲要-孙梦琴.docx</p><p>计算机与人工智能学院2026-2027-1本科《Scala技术与应用》24大数据本科1-2班-课内实训指导书-孙梦琴.docx</p><p>计算机学院2023-2024-1本科《Scala程序设计》21大数据本科1-3班-实验指导书-魏碧晴（1030）.docx</p><h2>源码与课后答案</h2><p>chapter03.zip</p><p>chapter03_03.zip</p><p>chapter04.zip</p><p>chapter04_2.zip</p><p>chapter05_01.zip</p><p>chapter05_02.zip</p><p>chapter06_01.zip</p><p>chapter07.zip</p><p>chapter08.zip</p><p>chapter09_01.zip</p><p>chpter10_01.zip</p><p>scala课后习题答案.zip</p><h2>参考阅读</h2><p>Programming.Scala.2nd.Edition.2014.12.pdf</p><p>SCALA程序设计__第2版.pdf</p><p>Scala程序设计（第2版）【迷你书】.pdf</p><p>Scala语言规范.pdf</p><p>《Scala实用指南》.pdf</p><h2>作业记录 · 仅列主题</h2><p>课后作业 第7章 Scala的Seq类型</p><p>第五章(副本)</p><p>课后作业 第4章 Scala自适应类型和函数B</p><p>课后作业 第3章 Scala的类和构造器</p><p>课后作业 第3章 Scala内建控制</p><p>课后作业 第2章Scala数据类型和基本运算</p><p>第一章的作业</p><h2>平台章节</h2><p>1. 课程思政案例</p><p>   1.1 课程思政案例 </p><p>2. Scala入门与基础</p><p>   2.1 开学第一课 </p><p>   2.2 Scala的简介、特点和应用 </p><p>   2.3 Scala环境配置和安装 </p><p>   2.4 Scala的编译和运行 </p><p>   2.5 Scala基础语法 </p><p>3. Scala数据类型与基本运算</p><p>   3.1 Scala的数值类型 </p><p>   3.2 Scala的非数值类型 </p><p>   3.3 Scala的基本运算 </p><p>   3.4 Scala的数据类型与运算的应用 </p><p>4. Scala内建控制、类和对象</p><p>   4.1 Scala的IDEA环境搭建 </p><p>   4.2 Scala的内建控制 </p><p>   4.3 Scala的类和构造器 </p><p>   4.4 Scala的伴生类和对象 </p><p>5. Scala自适应类型和函数</p><p>   5.1 Scala的自适应类型 </p><p>   5.2 Scala的函数基础 </p><p>   5.3 Scala的函数进阶 </p><p>   5.4 Scala的高阶函数 </p><p>6. Scala继承和多态</p><p>   6.1 Scala的继承与多态 </p><p>   6.2 Scala的继承关系 </p><p>   6.3 Scala的抽象与内部类 </p><p>   6.4 Scala的trait </p><p>7. Scala的权限和集合</p><p>   7.1 Scala的访问权限 </p><p>   7.2 Scala的包及其导入 </p><p>   7.3 Scala的集合 </p><p>   7.4 Scala的迭代器 </p><p>8. Scala的Seq类型</p><p>   8.1 Scala的Seq </p><p>   8.2 Scala的List </p><p>   8.3 Scala的Vector </p><p>9. Scala映射和模式匹配</p><p>   9.1 Scala的Set集合 </p><p>   9.2 Scala的Map集合 </p><p>   9.3 Scala的集合性能 </p><p>   9.4 Scala的模式匹配 </p><p>10. Scala的隐式转换和Java交互</p><p>   10.1 Scala的隐式转换 </p><p>   10.2 Scala的隐式转换规则 </p><p>   10.3 Scala与Java的环境搭建 </p><p>   10.4 Scala与Java的交互 </p><p>11. Scala类型参数</p><p>   11.1 Scala的泛型 </p><p>   11.2 Scala的泛型界定 </p><p>   11.3 Scala的型变 </p></section></main><script>
+const secs=document.querySelectorAll('section')
+function show(n){secs.forEach((s,i)=>s.hidden=i!==n);document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));window.scrollTo(0,0)}
+function check(a){const r=a.querySelector('input:checked'),d=a.querySelector('details');d.open=true;let ok=r&&r.value===d.querySelector('pre').textContent[0];a.className=ok?'good':'bad';d.querySelector('summary').textContent=ok?'正确':r?'答错了，查看解析':'未作答';return ok?2:0}
+secs[1].onchange=e=>{if(e.target.type==='radio')check(e.target.closest('article'))}
+function grade(){let n=0;secs[2].querySelectorAll('article').forEach(a=>{if(a.querySelector('input'))n+=check(a)});document.getElementById('score').textContent='单选与判断 '+n+' / 50 分'}
+secs[2].onchange=e=>{if(e.target.type==='radio'){document.getElementById('score').textContent='已修改，请重新核对';let a=e.target.closest('article');a.className='';a.querySelector('details').open=false;a.querySelector('summary').textContent='核对答案'}}
+</script><div style="padding:32px 0;text-align:center"><a style="color:#14645f;font:600 15px system-ui" href="index.html">← 返回期末复习目录</a></div></html>

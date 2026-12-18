@@ -1,0 +1,1085 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>数据库复习 · 309 题</title><style>body{max-width:820px;margin:auto;padding:18px;font:17px/1.8 system-ui;color:#183448;background:#f5f8fa}article,details{background:white;padding:15px;margin:10px 0;border-radius:9px}summary,b{color:#006b63}header{position:sticky;top:0;background:#f5f8fa;padding:10px 0}input,button{padding:9px;font:inherit;max-width:90%}p{white-space:pre-line}label{cursor:pointer}article:has(:checked){border-left:4px solid #bf5107}</style>
+<h1>数据库原理与应用 · 自测</h1>学习通综合复习题库原序整理，未附官方答案。勾选需重练的题，仅本页有效。下方先列普通作业零分题，点击展开核对。
+
+<details><summary>项目1 · 15　关系中的行称为____，列称为____。 </summary><p>原答： 0 分 (1) 元祖 (2) 属性 
+参考答案： (1) 元组(记录) (2) 属性(字段) </p></details>
+<details><summary>项目2 · 7　在关系模式的规范化中，____范式要求不在数据库中存储可以通过简单计算得出的数据。 </summary><p>原答： 0 分 (1) 第三 
+参考答案： (1) 3NF(第三范式) </p></details>
+<details><summary>项目2 · 8　在数据库设计步骤中，____阶段的任务是将概念模型转换为选用的数据库管理系统所支持的数据模型。 </summary><p>原答： 0 分 (1) 逻辑设计结构 
+参考答案： (1) 逻辑结构设计 </p></details>
+<details><summary>项目2 · 9　局部E-R图之间的冲突主要有属性冲突、____和____3种。 </summary><p>原答： 0 分 (1) 结构冲突 (2) 命名冲突 
+参考答案： (1) 命名冲突 (2) 结构冲突 </p></details>
+<details><summary>项目3 · 11　指定外键约束时，若要求从父表中删除某条数据时，子表中与该数据相关的所有外键字段值均设置为NULL，则应该使用ON DELETE子句的____选项。 </summary><p>原答： 0 分 (1) CASCADE 
+参考答案： (1) SET NULL </p></details>
+<details><summary>项目3 · 17　请写出将数据表stock的结构完整地复制到新表inventory的完整语句:____。 </summary><p>原答： 0 分 (1) CRETAE TABLE inventory AS SELECT * FROM stock; 
+参考答案： (1) CREATE TABLE inventory LIKE stock </p></details>
+<details><summary>项目3 · 20　MySQL中有文本字符串和二进制字符串，其中可以存储图片数据的是____。 </summary><p>原答： 0 分 (1) BLOB 
+参考答案： (1) 二进制字符串 </p></details>
+<details><summary>项目4 · 12　插入一条完整的数据时，可以省略字段名称，但插入数据的顺序必须和____顺序相同。 </summary><p>原答： 0 分 (1) 表中字段定义 
+参考答案： (1) 表定义字段；表字段； 表中字段的定义； 数据库表中字段的定义； 表中字段 </p></details>
+<details><summary>项目5 · 1　子句 “LIMIT 2,3”的含义是显示查询结果中的( )记录。 A. 第2条、第3条 B. 第2条~第4条 C. 第1条~第3条 D. 第3条~第5条 </summary><p>原答: B :第2条~第4条; 
+参考答案: D :第3条~第5条; 0 分 </p></details>
+<details><summary>项目5 · 6　在 SELECT 语句中，用于将查询结果排序的子句是( )。 A. ORDER BY B. WHERE C. GROUP BY D. FROM </summary><p>原答: B :WHERE; 
+参考答案: A :ORDER BY; 0 分 </p></details>
+<details><summary>项目5 · 8　在 SELECT 语句中，用于实现选择运算的子句是( )。 A. FROM B. ORDER BY C. SELECT D. WHERE </summary><p>原答: B :ORDER BY; 
+参考答案: D :WHERE; 0 分 </p></details>
+<header><input id="kw" placeholder="搜关键词或题号"><button id="rev">只看标记</button> <span id="num"></span></header>
+<article id="1"><label><input type="checkbox"> <b>1 · 单选</b>　标记重练</label><p>数据库（DB）、数据库管理系统（DBMS）、数据库系统（DBS）三者的关系是（ ）。
+A. DB 包含 DBMS
+B. DBS 包含 DB 和 DBMS
+C. DBMS 包含 DBS
+D. 三者互不包含</p></article>
+<article id="2"><label><input type="checkbox"> <b>2 · 单选</b>　标记重练</label><p>MySQL 服务器默认使用的端口号是（ ）。
+A. 80
+B. 1433
+C. 3306
+D. 8080</p></article>
+<article id="3"><label><input type="checkbox"> <b>3 · 单选</b>　标记重练</label><p>在关系数据库中，二维表中的一行称为一个（ ）。
+A. 属性
+B. 元组
+C. 域
+D. 主键</p></article>
+<article id="4"><label><input type="checkbox"> <b>4 · 单选</b>　标记重练</label><p>在关系数据库中，二维表中的一列称为一个（ ）。
+A. 元组
+B. 记录
+C. 属性（字段）
+D. 关系</p></article>
+<article id="5"><label><input type="checkbox"> <b>5 · 单选</b>　标记重练</label><p>能唯一标识关系中每一个元组的属性或属性组称为（ ）。
+A. 外键
+B. 主键
+C. 索引
+D. 视图</p></article>
+<article id="6"><label><input type="checkbox"> <b>6 · 单选</b>　标记重练</label><p>从关系中挑出满足给定条件的元组（行）的运算称为（ ）。
+A. 投影
+B. 连接
+C. 选择
+D. 并</p></article>
+<article id="7"><label><input type="checkbox"> <b>7 · 单选</b>　标记重练</label><p>从关系中选取若干指定列组成新关系的运算称为（ ）。
+A. 选择
+B. 投影
+C. 连接
+D. 除</p></article>
+<article id="8"><label><input type="checkbox"> <b>8 · 单选</b>　标记重练</label><p>在 E-R 图中，用于表示“实体”的图形是（ ）。
+A. 矩形
+B. 椭圆
+C. 菱形
+D. 三角形</p></article>
+<article id="9"><label><input type="checkbox"> <b>9 · 单选</b>　标记重练</label><p>在命令行中登录 MySQL 服务器，常用的命令是（ ）。
+A. mysql -u root -p
+B. mysql -h -p
+C. mysqladmin start
+D. mysqld -u root</p></article>
+<article id="10"><label><input type="checkbox"> <b>10 · 单选</b>　标记重练</label><p>从数据模型分类看，MySQL 属于（ ）数据库管理系统。
+A. 层次型
+B. 网状型
+C. 关系型
+D. 面向对象型</p></article>
+<article id="11"><label><input type="checkbox"> <b>11 · 单选</b>　标记重练</label><p>数据库设计的第一个阶段是（ ）。
+A. 需求分析
+B. 概念结构设计
+C. 逻辑结构设计
+D. 物理结构设计</p></article>
+<article id="12"><label><input type="checkbox"> <b>12 · 单选</b>　标记重练</label><p>概念结构设计阶段最常用的描述工具是（ ）。
+A. 数据流图
+B. E-R 图
+C. 程序流程图
+D. 二维表</p></article>
+<article id="13"><label><input type="checkbox"> <b>13 · 单选</b>　标记重练</label><p>在 E-R 图中，用于表示“属性”的图形是（ ）。
+A. 矩形
+B. 菱形
+C. 椭圆
+D. 三角形</p></article>
+<article id="14"><label><input type="checkbox"> <b>14 · 单选</b>　标记重练</label><p>一名学生可以借阅多本图书，一本图书也可以被多名学生借阅，学生与图书之间是（ ）联系。
+A. 1:1
+B. 1:n
+C. m:n
+D. 无联系</p></article>
+<article id="15"><label><input type="checkbox"> <b>15 · 单选</b>　标记重练</label><p>一个班级有多名学生，而一名学生只属于一个班级，班级与学生之间是（ ）联系。
+A. 1:1
+B. 1:n
+C. m:n
+D. 无联系</p></article>
+<article id="16"><label><input type="checkbox"> <b>16 · 单选</b>　标记重练</label><p>对关系模式进行规范化的主要目的是（ ）。
+A. 增加数据冗余
+B. 减少数据冗余、避免插入和更新异常
+C. 一定提高查询速度
+D. 增加表的数量</p></article>
+<article id="17"><label><input type="checkbox"> <b>17 · 单选</b>　标记重练</label><p>第一范式（1NF）要求关系中的每一个属性都是（ ）。
+A. 可以再分的
+B. 不可再分的原子项
+C. 必须是数值
+D. 必须唯一</p></article>
+<article id="18"><label><input type="checkbox"> <b>18 · 单选</b>　标记重练</label><p>需求分析阶段调查的重点是（ ）。
+A. 用户对数据和业务处理的需求
+B. 服务器硬件品牌
+C. 编程语言的语法
+D. 网络拓扑结构</p></article>
+<article id="19"><label><input type="checkbox"> <b>19 · 单选</b>　标记重练</label><p>把 E-R 图转换为一组关系模式，属于数据库设计的（ ）阶段。
+A. 需求分析
+B. 概念结构设计
+C. 逻辑结构设计
+D. 数据库实施</p></article>
+<article id="20"><label><input type="checkbox"> <b>20 · 单选</b>　标记重练</label><p>在关系模式规范化中，第三范式（3NF）主要消除（ ）。
+A. 非主属性对码的部分函数依赖
+B. 非主属性对码的传递函数依赖
+C. 主属性之间的依赖
+D. 多值依赖</p></article>
+<article id="21"><label><input type="checkbox"> <b>21 · 单选</b>　标记重练</label><p>在 MySQL 中，创建数据库的 SQL 语句是（ ）。
+A. CREATE TABLE
+B. CREATE DATABASE
+C. NEW DATABASE
+D. ALTER DATABASE</p></article>
+<article id="22"><label><input type="checkbox"> <b>22 · 单选</b>　标记重练</label><p>查看 MySQL 服务器中所有数据库列表，应使用（ ）。
+A. SHOW TABLES
+B. SHOW DATABASES
+C. LIST DATABASES
+D. DESCRIBE DATABASES</p></article>
+<article id="23"><label><input type="checkbox"> <b>23 · 单选</b>　标记重练</label><p>选择（切换）当前要操作的数据库，应使用（ ）。
+A. USE 数据库名
+B. OPEN 数据库名
+C. SELECT 数据库名
+D. ENTER 数据库名</p></article>
+<article id="24"><label><input type="checkbox"> <b>24 · 单选</b>　标记重练</label><p>删除一张数据表（连同表结构）应使用（ ）。
+A. DELETE TABLE
+B. REMOVE TABLE
+C. DROP TABLE
+D. CLEAR TABLE</p></article>
+<article id="25"><label><input type="checkbox"> <b>25 · 单选</b>　标记重练</label><p>查看某张数据表的结构，常用（ ）。
+A. SHOW TABLES
+B. DESCRIBE 表名（DESC 表名）
+C. SELECT * FROM 表名
+D. LIST 表名</p></article>
+<article id="26"><label><input type="checkbox"> <b>26 · 单选</b>　标记重练</label><p>定义主键约束使用的关键字是（ ）。
+A. FOREIGN KEY
+B. UNIQUE
+C. PRIMARY KEY
+D. NOT NULL</p></article>
+<article id="27"><label><input type="checkbox"> <b>27 · 单选</b>　标记重练</label><p>保证某列取值不能为空的约束是（ ）。
+A. DEFAULT
+B. NOT NULL
+C. CHECK
+D. UNIQUE</p></article>
+<article id="28"><label><input type="checkbox"> <b>28 · 单选</b>　标记重练</label><p>为某列指定默认值，应使用的关键字是（ ）。
+A. DEFAULT
+B. NULL
+C. AUTO_INCREMENT
+D. UNIQUE</p></article>
+<article id="29"><label><input type="checkbox"> <b>29 · 单选</b>　标记重练</label><p>在 MySQL 中，适合存放可变长度字符串的数据类型是（ ）。
+A. CHAR
+B. VARCHAR
+C. INT
+D. DATE</p></article>
+<article id="30"><label><input type="checkbox"> <b>30 · 单选</b>　标记重练</label><p>外键约束主要用于保证数据的（ ）。
+A. 实体完整性
+B. 参照完整性
+C. 用户自定义完整性
+D. 域完整性</p></article>
+<article id="31"><label><input type="checkbox"> <b>31 · 单选</b>　标记重练</label><p>向数据表中插入新记录，应使用（ ）。
+A. INSERT INTO
+B. UPDATE
+C. SELECT INTO
+D. ADD INTO</p></article>
+<article id="32"><label><input type="checkbox"> <b>32 · 单选</b>　标记重练</label><p>修改数据表中已有记录的数据，应使用（ ）。
+A. ALTER TABLE
+B. UPDATE ... SET
+C. MODIFY
+D. CHANGE</p></article>
+<article id="33"><label><input type="checkbox"> <b>33 · 单选</b>　标记重练</label><p>删除数据表中的记录，应使用（ ）。
+A. DROP TABLE
+B. DELETE FROM
+C. REMOVE FROM
+D. CLEAR</p></article>
+<article id="34"><label><input type="checkbox"> <b>34 · 单选</b>　标记重练</label><p>执行 UPDATE 语句时若省略 WHERE 子句，将（ ）。
+A. 只修改第一行
+B. 修改表中所有记录
+C. 直接报错
+D. 不修改任何记录</p></article>
+<article id="35"><label><input type="checkbox"> <b>35 · 单选</b>　标记重练</label><p>用一条 INSERT 语句同时插入多行数据时，各行数据之间用（ ）分隔。
+A. 分号
+B. 逗号
+C. 空格
+D. 冒号</p></article>
+<article id="36"><label><input type="checkbox"> <b>36 · 单选</b>　标记重练</label><p>与 DELETE FROM 相比，TRUNCATE TABLE 通常（ ）。
+A. 执行速度更快且不能带 WHERE 条件
+B. 执行速度更慢
+C. 可以逐行回滚
+D. 只能删除部分行</p></article>
+<article id="37"><label><input type="checkbox"> <b>37 · 单选</b>　标记重练</label><p>插入记录时若未给某列赋值，而该列定义了 DEFAULT 约束，则该列（ ）。
+A. 取 NULL
+B. 自动取默认值
+C. 语句报错
+D. 自动取 0</p></article>
+<article id="38"><label><input type="checkbox"> <b>38 · 单选</b>　标记重练</label><p>要删除表中的全部数据但保留表结构，应使用（ ）。
+A. DROP TABLE
+B. DELETE FROM 表名
+C. DROP DATABASE
+D. ALTER TABLE</p></article>
+<article id="39"><label><input type="checkbox"> <b>39 · 单选</b>　标记重练</label><p>INSERT 语句中若省略列名列表，VALUES 中各值的顺序必须（ ）。
+A. 任意排列
+B. 与表中列的定义顺序一致
+C. 按字母顺序
+D. 按主键顺序</p></article>
+<article id="40"><label><input type="checkbox"> <b>40 · 单选</b>　标记重练</label><p>在 UPDATE、DELETE 语句中，限定操作记录范围的子句是（ ）。
+A. ORDER BY
+B. GROUP BY
+C. WHERE
+D. HAVING</p></article>
+<article id="41"><label><input type="checkbox"> <b>41 · 单选</b>　标记重练</label><p>SQL 语言中用于实现数据查询的语句是（ ）。
+A. SELECT
+B. QUERY
+C. FIND
+D. GET</p></article>
+<article id="42"><label><input type="checkbox"> <b>42 · 单选</b>　标记重练</label><p>要查询表中的全部列，简便写法是（ ）。
+A. SELECT ALL
+B. SELECT *
+C. SELECT ?
+D. SELECT #</p></article>
+<article id="43"><label><input type="checkbox"> <b>43 · 单选</b>　标记重练</label><p>去掉查询结果中的重复行，应使用（ ）。
+A. DISTINCT
+B. UNIQUE
+C. DIFFERENT
+D. ONLY</p></article>
+<article id="44"><label><input type="checkbox"> <b>44 · 单选</b>　标记重练</label><p>将查询结果按某列降序排列，应使用（ ）。
+A. ORDER BY 列名 ASC
+B. ORDER BY 列名 DESC
+C. GROUP BY 列名 DESC
+D. SORT BY 列名</p></article>
+<article id="45"><label><input type="checkbox"> <b>45 · 单选</b>　标记重练</label><p>统计查询结果中的记录行数，应使用聚合函数（ ）。
+A. SUM( )
+B. AVG( )
+C. COUNT( )
+D. MAX( )</p></article>
+<article id="46"><label><input type="checkbox"> <b>46 · 单选</b>　标记重练</label><p>计算某数值列的平均值，应使用聚合函数（ ）。
+A. SUM( )
+B. AVG( )
+C. COUNT( )
+D. MIN( )</p></article>
+<article id="47"><label><input type="checkbox"> <b>47 · 单选</b>　标记重练</label><p>对分组之后的结果再进行条件筛选，应使用（ ）。
+A. WHERE
+B. HAVING
+C. ORDER BY
+D. LIMIT</p></article>
+<article id="48"><label><input type="checkbox"> <b>48 · 单选</b>　标记重练</label><p>在 LIKE 模糊查询中，代表任意多个字符的通配符是（ ）。
+A. _
+B. %
+C. *
+D. ?</p></article>
+<article id="49"><label><input type="checkbox"> <b>49 · 单选</b>　标记重练</label><p>判断某列的取值是否为空值，正确的写法是（ ）。
+A. = NULL
+B. == NULL
+C. IS NULL
+D. LIKE NULL</p></article>
+<article id="50"><label><input type="checkbox"> <b>50 · 单选</b>　标记重练</label><p>把两个 SELECT 语句的结果集合并（自动去重），应使用（ ）。
+A. JOIN
+B. UNION
+C. GROUP
+D. MERGE</p></article>
+<article id="51"><label><input type="checkbox"> <b>51 · 单选</b>　标记重练</label><p>关于视图，下列说法正确的是（ ）。
+A. 视图是真实存放数据的表
+B. 视图是虚表，不单独存储数据
+C. 视图不能被查询
+D. 视图一定占用大量磁盘空间</p></article>
+<article id="52"><label><input type="checkbox"> <b>52 · 单选</b>　标记重练</label><p>创建视图应使用（ ）。
+A. CREATE TABLE
+B. CREATE VIEW
+C. CREATE INDEX
+D. CREATE PROCEDURE</p></article>
+<article id="53"><label><input type="checkbox"> <b>53 · 单选</b>　标记重练</label><p>视图中的数据最终来源于（ ）。
+A. 一个或多个基本表
+B. 只能是另一个视图
+C. 操作系统文本文件
+D. 索引文件</p></article>
+<article id="54"><label><input type="checkbox"> <b>54 · 单选</b>　标记重练</label><p>查询视图中的数据，使用的语句是（ ）。
+A. SELECT
+B. VIEW
+C. SHOW VIEW
+D. CALL</p></article>
+<article id="55"><label><input type="checkbox"> <b>55 · 单选</b>　标记重练</label><p>删除视图应使用（ ）。
+A. DELETE VIEW
+B. DROP VIEW
+C. REMOVE VIEW
+D. CLEAR VIEW</p></article>
+<article id="56"><label><input type="checkbox"> <b>56 · 单选</b>　标记重练</label><p>修改已有视图的定义，通常使用（ ）。
+A. ALTER TABLE
+B. CREATE OR REPLACE VIEW / ALTER VIEW
+C. UPDATE VIEW
+D. MODIFY VIEW</p></article>
+<article id="57"><label><input type="checkbox"> <b>57 · 单选</b>　标记重练</label><p>下列各项中，不属于视图优点的是（ ）。
+A. 简化复杂的查询
+B. 提高数据安全性
+C. 提供一定的逻辑独立性
+D. 一定能显著提高查询速度</p></article>
+<article id="58"><label><input type="checkbox"> <b>58 · 单选</b>　标记重练</label><p>在数据库中，视图实际保存的是（ ）。
+A. 全部数据记录
+B. 视图的定义（SELECT 语句）
+C. 索引数据
+D. 日志信息</p></article>
+<article id="59"><label><input type="checkbox"> <b>59 · 单选</b>　标记重练</label><p>包含 GROUP BY 或聚合函数的视图，通常（ ）。
+A. 可以直接更新
+B. 不能直接更新
+C. 必须被删除
+D. 会自动转为基本表</p></article>
+<article id="60"><label><input type="checkbox"> <b>60 · 单选</b>　标记重练</label><p>对可更新视图执行 INSERT、UPDATE 操作，最终（ ）。
+A. 只改动视图本身
+B. 转换为对其基本表的操作
+C. 被系统忽略
+D. 一定会报错</p></article>
+<article id="61"><label><input type="checkbox"> <b>61 · 单选</b>　标记重练</label><p>在数据表上建立索引的主要目的是（ ）。
+A. 加快数据检索速度
+B. 减少存储空间
+C. 保证数据完整性
+D. 增加数据冗余</p></article>
+<article id="62"><label><input type="checkbox"> <b>62 · 单选</b>　标记重练</label><p>从作用上看，索引最类似于书本中的（ ）。
+A. 封面
+B. 目录
+C. 页码
+D. 封底</p></article>
+<article id="63"><label><input type="checkbox"> <b>63 · 单选</b>　标记重练</label><p>为表创建索引，应使用（ ）。
+A. CREATE INDEX
+B. CREATE VIEW
+C. CREATE TABLE
+D. CREATE USER</p></article>
+<article id="64"><label><input type="checkbox"> <b>64 · 单选</b>　标记重练</label><p>查看某张表上已建立的索引，应使用（ ）。
+A. SHOW TABLES
+B. SHOW INDEX FROM 表名
+C. DESCRIBE INDEX
+D. SELECT INDEX</p></article>
+<article id="65"><label><input type="checkbox"> <b>65 · 单选</b>　标记重练</label><p>删除索引应使用（ ）。
+A. DELETE INDEX
+B. DROP INDEX
+C. REMOVE INDEX
+D. CLEAR INDEX</p></article>
+<article id="66"><label><input type="checkbox"> <b>66 · 单选</b>　标记重练</label><p>为表定义 PRIMARY KEY 主键约束后，MySQL 会自动建立（ ）。
+A. 普通索引
+B. 主键索引（唯一索引）
+C. 全文索引
+D. 不建立任何索引</p></article>
+<article id="67"><label><input type="checkbox"> <b>67 · 单选</b>　标记重练</label><p>关于索引，下列说法正确的是（ ）。
+A. 索引建得越多越好
+B. 索引占用额外空间，并会降低插入、修改的速度
+C. 索引不占用存储空间
+D. 索引只影响 DELETE 语句</p></article>
+<article id="68"><label><input type="checkbox"> <b>68 · 单选</b>　标记重练</label><p>唯一索引要求被索引列的取值（ ）。
+A. 可以任意重复
+B. 不允许重复（NULL 除外）
+C. 必须是数值
+D. 必须非空</p></article>
+<article id="69"><label><input type="checkbox"> <b>69 · 单选</b>　标记重练</label><p>MySQL 的 InnoDB 存储引擎中，索引最常用的数据结构是（ ）。
+A. 数组
+B. B+ 树
+C. 栈
+D. 队列</p></article>
+<article id="70"><label><input type="checkbox"> <b>70 · 单选</b>　标记重练</label><p>下列列中，最适合建立索引的是（ ）。
+A. 很少被查询的列
+B. 经常出现在 WHERE 条件中的列
+C. 取值几乎完全相同的列
+D. 很长的备注文本列</p></article>
+<article id="71"><label><input type="checkbox"> <b>71 · 单选</b>　标记重练</label><p>创建存储过程应使用（ ）。
+A. CREATE PROCEDURE
+B. CREATE FUNCTION
+C. CREATE TRIGGER
+D. CREATE VIEW</p></article>
+<article id="72"><label><input type="checkbox"> <b>72 · 单选</b>　标记重练</label><p>调用存储过程应使用（ ）。
+A. SELECT
+B. CALL
+C. RUN
+D. EXECUTE VIEW</p></article>
+<article id="73"><label><input type="checkbox"> <b>73 · 单选</b>　标记重练</label><p>删除存储过程应使用（ ）。
+A. DELETE PROCEDURE
+B. DROP PROCEDURE
+C. REMOVE PROCEDURE
+D. CLEAR</p></article>
+<article id="74"><label><input type="checkbox"> <b>74 · 单选</b>　标记重练</label><p>存储函数与存储过程的一个主要区别是（ ）。
+A. 存储函数必须有返回值
+B. 存储函数不能有参数
+C. 存储过程必须返回值
+D. 二者完全相同</p></article>
+<article id="75"><label><input type="checkbox"> <b>75 · 单选</b>　标记重练</label><p>创建存储函数应使用（ ）。
+A. CREATE PROCEDURE
+B. CREATE FUNCTION
+C. CREATE EVENT
+D. CREATE TRIGGER</p></article>
+<article id="76"><label><input type="checkbox"> <b>76 · 单选</b>　标记重练</label><p>在命令行编写存储过程前，通常要先用哪个命令改变语句结束符?（ ）
+A. DELIMITER
+B. SEPARATOR
+C. END
+D. TERMINATOR</p></article>
+<article id="77"><label><input type="checkbox"> <b>77 · 单选</b>　标记重练</label><p>下列事件中，不能触发触发器执行的是（ ）。
+A. INSERT
+B. UPDATE
+C. DELETE
+D. SELECT</p></article>
+<article id="78"><label><input type="checkbox"> <b>78 · 单选</b>　标记重练</label><p>在 INSERT 触发器中，引用新插入记录的某列应使用（ ）。
+A. OLD.列名
+B. NEW.列名
+C. CURRENT.列名
+D. THIS.列名</p></article>
+<article id="79"><label><input type="checkbox"> <b>79 · 单选</b>　标记重练</label><p>MySQL 中用户变量名的前缀符号是（ ）。
+A. #
+B. @
+C. $
+D. &amp;</p></article>
+<article id="80"><label><input type="checkbox"> <b>80 · 单选</b>　标记重练</label><p>在存储过程中逐行处理查询结果集，需要使用的机制是（ ）。
+A. 游标
+B. 索引
+C. 视图
+D. 事务</p></article>
+<article id="81"><label><input type="checkbox"> <b>81 · 单选</b>　标记重练</label><p>事务 ACID 特性中的字母
+A. 表示（ ）。
+A. 原子性
+B. 一致性
+C. 隔离性
+D. 持久性</p></article>
+<article id="82"><label><input type="checkbox"> <b>82 · 单选</b>　标记重练</label><p>事务的“持久性”是指（ ）。
+A. 事务中的操作要么全做要么全不做
+B. 事务提交后对数据的改变是永久的
+C. 事务之间互不干扰
+D. 数据必须满足完整性约束</p></article>
+<article id="83"><label><input type="checkbox"> <b>83 · 单选</b>　标记重练</label><p>提交事务，使修改永久生效，应使用（ ）。
+A. COMMIT
+B. ROLLBACK
+C. SAVEPOINT
+D. BEGIN</p></article>
+<article id="84"><label><input type="checkbox"> <b>84 · 单选</b>　标记重练</label><p>撤销尚未提交的事务操作，应使用（ ）。
+A. COMMIT
+B. ROLLBACK
+C. END
+D. CANCEL</p></article>
+<article id="85"><label><input type="checkbox"> <b>85 · 单选</b>　标记重练</label><p>显式开始一个事务，通常使用（ ）。
+A. START TRANSACTION / BEGIN
+B. CREATE TRANSACTION
+C. OPEN TRANSACTION
+D. RUN TRANSACTION</p></article>
+<article id="86"><label><input type="checkbox"> <b>86 · 单选</b>　标记重练</label><p>关于 MySQL 的自动提交模式，正确的是（ ）。
+A. 默认关闭，每条语句都要手动 COMMIT
+B. 默认开启，autocommit=1
+C. MySQL 没有该设置
+D. 只有 MyISAM 才开启</p></article>
+<article id="87"><label><input type="checkbox"> <b>87 · 单选</b>　标记重练</label><p>MySQL 的 InnoDB 存储引擎默认的事务隔离级别是（ ）。
+A. READ UNCOMMITTED
+B. READ COMMITTED
+C. REPEATABLE READ
+D. SERIALIZABLE</p></article>
+<article id="88"><label><input type="checkbox"> <b>88 · 单选</b>　标记重练</label><p>一个事务读到了另一个尚未提交事务修改过的数据，这种现象称为（ ）。
+A. 脏读
+B. 不可重复读
+C. 幻读
+D. 丢失更新</p></article>
+<article id="89"><label><input type="checkbox"> <b>89 · 单选</b>　标记重练</label><p>在四个事务隔离级别中，隔离程度最高、并发性能最低的是（ ）。
+A. READ UNCOMMITTED
+B. READ COMMITTED
+C. REPEATABLE READ
+D. SERIALIZABLE</p></article>
+<article id="90"><label><input type="checkbox"> <b>90 · 单选</b>　标记重练</label><p>MySQL 中支持事务、支持行级锁和外键的常用存储引擎是（ ）。
+A. MyISAM
+B. InnoDB
+C. MEMORY
+D. CSV</p></article>
+<article id="91"><label><input type="checkbox"> <b>91 · 单选</b>　标记重练</label><p>在 MySQL 中创建新用户，应使用（ ）。
+A. CREATE USER
+B. ADD USER
+C. NEW USER
+D. INSERT USER</p></article>
+<article id="92"><label><input type="checkbox"> <b>92 · 单选</b>　标记重练</label><p>为用户授予数据库操作权限，应使用（ ）。
+A. GRANT
+B. GIVE
+C. ALLOW
+D. PERMIT</p></article>
+<article id="93"><label><input type="checkbox"> <b>93 · 单选</b>　标记重练</label><p>收回已授予用户的权限，应使用（ ）。
+A. REVOKE
+B. REMOVE
+C. DELETE
+D. DENY</p></article>
+<article id="94"><label><input type="checkbox"> <b>94 · 单选</b>　标记重练</label><p>查看某个用户当前拥有的权限，应使用（ ）。
+A. SHOW GRANTS
+B. SHOW USERS
+C. SELECT PRIV
+D. LIST GRANTS</p></article>
+<article id="95"><label><input type="checkbox"> <b>95 · 单选</b>　标记重练</label><p>删除一个 MySQL 用户账户，应使用（ ）。
+A. DELETE USER
+B. DROP USER
+C. REMOVE USER
+D. CLEAR USER</p></article>
+<article id="96"><label><input type="checkbox"> <b>96 · 单选</b>　标记重练</label><p>MySQL 提供的、用于逻辑备份数据库的命令行工具是（ ）。
+A. mysqldump
+B. mysqlimport
+C. mysqlcheck
+D. mysqlshow</p></article>
+<article id="97"><label><input type="checkbox"> <b>97 · 单选</b>　标记重练</label><p>使用备份文件恢复数据库，常用的命令行写法是（ ）。
+A. mysql -u 用户名 -p 数据库名 &lt; 备份文件
+B. copy 备份文件
+C. SELECT INTO 备份文件
+D. EXPORT 备份文件</p></article>
+<article id="98"><label><input type="checkbox"> <b>98 · 单选</b>　标记重练</label><p>记录所有更改数据的 SQL 语句、可用于数据恢复和主从复制的日志是（ ）。
+A. 错误日志
+B. 二进制日志（binlog）
+C. 慢查询日志
+D. 通用查询日志</p></article>
+<article id="99"><label><input type="checkbox"> <b>99 · 单选</b>　标记重练</label><p>用于记录执行时间超过设定阈值的 SQL 语句的日志是（ ）。
+A. 二进制日志
+B. 错误日志
+C. 慢查询日志
+D. 通用查询日志</p></article>
+<article id="100"><label><input type="checkbox"> <b>100 · 单选</b>　标记重练</label><p>MySQL 中存放用户账户、密码和权限信息的系统数据库是（ ）。
+A. information_schema
+B. mysql
+C. performance_schema
+D. sys</p></article>
+<article id="101"><label><input type="checkbox"> <b>101 · 单选</b>　标记重练</label><p>数据库(DB)、数据库系统(DBS)、数据库管理系统(DBMS)之间的关系是( )。
+A. DB 包含 DBS 和 DBMS
+B. DBMS 包含 DB 和 DBS
+C. DBS 包含 DB 和 DBMS
+D. 没有任何关系</p></article>
+<article id="102"><label><input type="checkbox"> <b>102 · 单选</b>　标记重练</label><p>在数据库设计中，绘制 E-R 图是( )阶段的任务。
+A. 需求分析
+B. 概念结构设计
+C. 逻辑结构设计
+D. 物理结构设计</p></article>
+<article id="103"><label><input type="checkbox"> <b>103 · 单选</b>　标记重练</label><p>在 MySQL 中创建数据库 mytest 使用的语句是( )。
+A. CREATE mytest
+B. CREATE TABLE mytest
+C. DATABASE mytest
+D. CREATE DATABASE mytest</p></article>
+<article id="104"><label><input type="checkbox"> <b>104 · 单选</b>　标记重练</label><p>在 MySQL 数据库中，数据操作的基本语句不包括( )语句。
+A. INSERT
+B. UPDATE
+C. DELETE
+D. CREATE</p></article>
+<article id="105"><label><input type="checkbox"> <b>105 · 单选</b>　标记重练</label><p>在 SELECT 语句中，用于实现选择运算的子句是( )。
+A. SELECT
+B. FROM
+C. WHERE
+D. ORDER BY</p></article>
+<article id="106"><label><input type="checkbox"> <b>106 · 单选</b>　标记重练</label><p>在关系数据库中，视图对应数据库系统内部体系结构三级模式中的( )。
+A. 数据模式
+B. 存储模式
+C. 内模式
+D. 外模式</p></article>
+<article id="107"><label><input type="checkbox"> <b>107 · 单选</b>　标记重练</label><p>创建索引的主要目的是( )。
+A. 保护表中记录
+B. 节省存储空间
+C. 备份表中记录
+D. 提高查询速度</p></article>
+<article id="108"><label><input type="checkbox"> <b>108 · 单选</b>　标记重练</label><p>在数据库系统的内部体系结构中，用户所见的数据模式为( )。
+A. 概念模式
+B. 外模式
+C. 内模式
+D. 物理模式</p></article>
+<article id="109"><label><input type="checkbox"> <b>109 · 单选</b>　标记重练</label><p>在数据库设计中，设计关系模式是( )阶段的任务。
+A. 需求分析
+B. 物理结构设计
+C. 逻辑结构设计
+D. 概念结构设计</p></article>
+<article id="110"><label><input type="checkbox"> <b>110 · 单选</b>　标记重练</label><p>在MySQL中创建数据库后，需要用( )语句来指定当前数据库。
+A. USE
+B. SELECT
+C. CREATE
+D. SHOW</p></article>
+<article id="111"><label><input type="checkbox"> <b>111 · 单选</b>　标记重练</label><p>下列关于 INSERT 语句的描述，错误的是( )。
+A. 可以向表中插入若干条数据
+B. 可以在表中任意位置插入数据
+C. 可以把一张表中的多条数据插入另一张表中
+D. 当省略所有字段名称时，表示为全部字段插入数据</p></article>
+<article id="112"><label><input type="checkbox"> <b>112 · 单选</b>　标记重练</label><p>在 SELECT 语句中使用关键字( )可以去除重复记录。
+A. DISTINCT
+B. UNIQUE
+C. LIMIT
+D. HAVING</p></article>
+<article id="113"><label><input type="checkbox"> <b>113 · 单选</b>　标记重练</label><p>视图是基于( )导出的虚拟表。
+A. 单一基本表
+B. 单一视图
+C. 基本表或视图
+D. 数据库</p></article>
+<article id="114"><label><input type="checkbox"> <b>114 · 单选</b>　标记重练</label><p>下列适合创建索引的是( )。
+A. 重复值较少的字段
+B. 重复值较多的字段
+C. 表中记录非常少
+D. 经常更新的表</p></article>
+<article id="115"><label><input type="checkbox"> <b>115 · 单选</b>　标记重练</label><p>数据库的根本目标是解决数据的( )问题。
+A. 存储
+B. 共享
+C. 安全
+D. 保护</p></article>
+<article id="116"><label><input type="checkbox"> <b>116 · 单选</b>　标记重练</label><p>用二维表格来表示实体集以及实体集之间的联系的数据模型是( )。
+A. 关系模型
+B. 层次模型
+C. 网状模型
+D. E-R模型</p></article>
+<article id="117"><label><input type="checkbox"> <b>117 · 单选</b>　标记重练</label><p>在E-R图中，用来表示实体集之间的联系的图形是( )。
+A. 椭圆形
+B. 矩形
+C. 菱形
+D. 平行四边形</p></article>
+<article id="118"><label><input type="checkbox"> <b>118 · 单选</b>　标记重练</label><p>在关系数据库中，一个关系对应一个( )。
+A. 二维表格
+B. 字段
+C. 记录
+D. 域</p></article>
+<article id="119"><label><input type="checkbox"> <b>119 · 单选</b>　标记重练</label><p>一间宿舍对应多个学生，宿舍和学生之间的联系是( )。
+A. 一对一
+B. 一对多
+C. 多对一
+D. 多对多</p></article>
+<article id="120"><label><input type="checkbox"> <b>120 · 单选</b>　标记重练</label><p>在下列运算中，不改变关系中的属性个数但能减少元组个数的是( )。
+A. 笛卡儿积
+B. 交
+C. 等值连接
+D. 并</p></article>
+<article id="121"><label><input type="checkbox"> <b>121 · 单选</b>　标记重练</label><p>设关系R和关系S的属性个数分别是3和4，关系T是关系R和关系S的笛卡儿积，则关系T的属性个数是( )。
+A. 7
+B. 9
+C. 12
+D. 16</p></article>
+<article id="122"><label><input type="checkbox"> <b>122 · 单选</b>　标记重练</label><p>在数据库设计中，读者的读者编号在某局部 E-R 图中被定义为字符型，而在另一个局部 E-R 图中被定义为数值型，这种冲突称为( )。
+A. 属性冲突
+B. 命名冲突
+C. 联系冲突
+D. 结构冲突</p></article>
+<article id="123"><label><input type="checkbox"> <b>123 · 单选</b>　标记重练</label><p>下面有关关系模式的叙述中，不正确的是( )。
+A. 一个实体集转换为一个独立的关系模式
+B. 一个一对一联系可以与任意一端所对应的关系模式合并
+C. 一个一对多联系可以与任意一端所对应的关系模式合并
+D. 一个多对多联系转换为一个独立的关系模式</p></article>
+<article id="124"><label><input type="checkbox"> <b>124 · 单选</b>　标记重练</label><p>满足2NF的关系模式( )。
+A. 必定满足1NF
+B. 不一定满足1NF
+C. 必定满足3NF
+D. 必定满足4NF</p></article>
+<article id="125"><label><input type="checkbox"> <b>125 · 单选</b>　标记重练</label><p>在 MySQL 中创建数据库后，需要用( )语句来指定当前数据库。
+A. USE
+B. SELECT
+C. CREATE
+D. SHOW</p></article>
+<article id="126"><label><input type="checkbox"> <b>126 · 单选</b>　标记重练</label><p>下面不能存储整数 256 的数据类型是( )。
+A. BIGINT
+B. INT
+C. TINYINT
+D. SMALLINT</p></article>
+<article id="127"><label><input type="checkbox"> <b>127 · 单选</b>　标记重练</label><p>在 MySQL 数据库中，可用于存储图片数据的数据类型是( )。
+A. INT
+B. FLOAT
+C. DECIMAL
+D. BLOB</p></article>
+<article id="128"><label><input type="checkbox"> <b>128 · 单选</b>　标记重练</label><p>下面有关 DECIMAL(5,2)的说法中，正确的是( )。
+A. 5 表示数据的总位数，2 表示整数位数
+B. 5 表示数据的总位数，2 表示小数位数
+C. 5 表示小数位数，2 表示整数位数
+D. 5 表示整数位数，2 表示小数位数</p></article>
+<article id="129"><label><input type="checkbox"> <b>129 · 单选</b>　标记重练</label><p>以下说法正确的是( )。
+A. INT(4)中的 4 表示取值范围
+B. BINARY(4)中的 4 表示字节数
+C. VARCHAR(4)中的4表示最大字节数
+D. VARBINARY(4)中的4表示最大字符数</p></article>
+<article id="130"><label><input type="checkbox"> <b>130 · 单选</b>　标记重练</label><p>( )约束能够实现实体完整性。
+A. 唯一
+B. 外键
+C. 默认值
+D. 主键</p></article>
+<article id="131"><label><input type="checkbox"> <b>131 · 单选</b>　标记重练</label><p>下面有关唯一约束和主键约束的描述，正确的是( )。
+A. 唯一约束的字段不可以为空值
+B. 唯一约束的字段不可以有重复值
+C. 主键约束的字段可以为空值
+D. 主键约束的字段可以有重复值</p></article>
+<article id="132"><label><input type="checkbox"> <b>132 · 单选</b>　标记重练</label><p>指定某个字段的取值范围为0~100应该使用( )约束。
+A. 外键
+B. 唯一
+C. 主键
+D. 检查</p></article>
+<article id="133"><label><input type="checkbox"> <b>133 · 单选</b>　标记重练</label><p>对于指定了外键约束的数据表，使用( )子句时，在父表修改主键字段值时，会同时修改子表对应的外键字段值。
+A. ON UPDATE RESTRICT
+B. ON UPDATE CASCADE
+C. ON DELETE RESTRICT
+D. ON DELETE CASCADE</p></article>
+<article id="134"><label><input type="checkbox"> <b>134 · 单选</b>　标记重练</label><p>在 MySQL 数据操作的基本语句中，用于删除表中数据的语句是( )。
+A. INSERT
+B. UPDATE
+C. DELETE
+D. REPLACE</p></article>
+<article id="135"><label><input type="checkbox"> <b>135 · 单选</b>　标记重练</label><p>执行 INSERT 语句时，如果未指定字段名称，则表示( )。
+A. 可以随便给定几个字段的值
+B. 只需给定主键的值
+C. 必须给定每个字段的值
+D. 只需给定有约束限制的字段的值</p></article>
+<article id="136"><label><input type="checkbox"> <b>136 · 单选</b>　标记重练</label><p>下列关于 REPLACE 语句的描述，正确的是( )。
+A. 主键字段值重复时，直接修改原有数据
+B. 主键字段值重复时，先删除原有数据，再插入新数据
+C. 主键字段值重复时，无法插入新数据
+D. 主键字段值重复时，将原有数据的主键字段值修改为 NULL</p></article>
+<article id="137"><label><input type="checkbox"> <b>137 · 单选</b>　标记重练</label><p>UPDATE 语句的功能是( )。
+A. 定义数据
+B. 修改数据
+C. 查询数据
+D. 删除数据</p></article>
+<article id="138"><label><input type="checkbox"> <b>138 · 单选</b>　标记重练</label><p>下列关于 UPDATE 语句的描述，正确的是( )。
+A. 一次只能修改一个字段的数据
+B. 可以修改字段的数据类型
+C. 一次可以修改所有字段的数据
+D. 可以修改字段的名称</p></article>
+<article id="139"><label><input type="checkbox"> <b>139 · 单选</b>　标记重练</label><p>以下在图书表 book 中删除书名 title 为大学物理的图书数据的语句，正确的是( )。
+A. DELETE FROM book WHERE title = ‘大学物理’;
+B. DELETE * FROM book WHERE title = ‘大学物理’;
+C. DROP FROM book WHERE title = ‘大学物理’;
+D. DROP * FROM book WHERE title = ‘大学物理’;</p></article>
+<article id="140"><label><input type="checkbox"> <b>140 · 单选</b>　标记重练</label><p>要快速完全清空一张表中的数据，可使用( )语句。
+A. TRUNCATE
+B. DELETE
+C. DROP TABLE
+D. ALTER TABLE</p></article>
+<article id="141"><label><input type="checkbox"> <b>141 · 单选</b>　标记重练</label><p>下列关于 DELETE 和 TRUNCATE 语句的说法，正确的是( )。
+A. 两者都可以删除满足指定条件的数据
+B. 前者可以删除满足指定条件的数据，后者不能
+C. 后者可以删除满足指定条件的数据，前者不能
+D. 两种语句必须配合使用才能删除满足指定条件的数据</p></article>
+<article id="142"><label><input type="checkbox"> <b>142 · 单选</b>　标记重练</label><p>“SELECT * FROM reader LIMIT 3” 表示( )。
+A. 选择全部记录
+B. 选择第 3 个字段
+C. 选择前 3 条记录
+D. 选择第 3 条记录</p></article>
+<article id="143"><label><input type="checkbox"> <b>143 · 单选</b>　标记重练</label><p>统计表中的记录数时使用的聚合函数是( )。
+A. SUM
+B. AVG
+C. COUNT
+D. MAX</p></article>
+<article id="144"><label><input type="checkbox"> <b>144 · 单选</b>　标记重练</label><p>在 SELECT 语句中，用于将查询结果排序的子句是( )。
+A. FROM
+B. WHERE
+C. GROUP BY
+D. ORDER BY</p></article>
+<article id="145"><label><input type="checkbox"> <b>145 · 单选</b>　标记重练</label><p>在 SELECT 语句中，用于数据分组的子句是( )。
+A. GROUP BY
+B. FROM
+C. WHERE
+D. UNION</p></article>
+<article id="146"><label><input type="checkbox"> <b>146 · 单选</b>　标记重练</label><p>与 LIKE ‘a_b’匹配的字符串是( )。
+A. ’asdfb’
+B. ‘accb’
+C. ‘acb’
+D. ‘abc’</p></article>
+<article id="147"><label><input type="checkbox"> <b>147 · 单选</b>　标记重练</label><p>在 SELECT 语句中, 用于将查询结果降序排列的关键字是( )。
+A. UP
+B. DOWN
+C. ASC
+D. DESC</p></article>
+<article id="148"><label><input type="checkbox"> <b>148 · 单选</b>　标记重练</label><p>下列运算符中, 可以实现模糊查询的是( )。
+A. =
+B. &gt;=
+C. IS NULL
+D. LIKE</p></article>
+<article id="149"><label><input type="checkbox"> <b>149 · 单选</b>　标记重练</label><p>子句 “LIMIT 2,3”的含义是显示查询结果中的( )记录。
+A. 第2条、第3条
+B. 第1条~第3条
+C. 第3条~第5条
+D. 第2条~第4条</p></article>
+<article id="150"><label><input type="checkbox"> <b>150 · 单选</b>　标记重练</label><p>在关系数据库中，视图对应数据库系统内部体系结构三级模式中的（ ）。
+A. 数据模式
+B. 存储模式
+C. 内模式
+D. 外模式</p></article>
+<article id="151"><label><input type="checkbox"> <b>151 · 单选</b>　标记重练</label><p>视图是基于（ ）导出的虚拟表。
+A. 单一基本表
+B. 单一视图
+C. 基本表或视图
+D. 数据库</p></article>
+<article id="152"><label><input type="checkbox"> <b>152 · 单选</b>　标记重练</label><p>下列语句中的（ ）语句不能对视图进行操作。
+A. UPDATE
+B. CREATE TABLE
+C. DELETE
+D. INSERT</p></article>
+<article id="153"><label><input type="checkbox"> <b>153 · 单选</b>　标记重练</label><p>删除一个视图的语句是（ ）。
+A. DROP
+B. DELETE
+C. CLEAR
+D. REMOVE</p></article>
+<article id="154"><label><input type="checkbox"> <b>154 · 单选</b>　标记重练</label><p>以下可以更新的是（ ）的视图。
+A. 基于多表创建
+B. 含有聚合函数
+C. 含有 GROUP BY 子句
+D. 基于单表创建</p></article>
+<article id="155"><label><input type="checkbox"> <b>155 · 单选</b>　标记重练</label><p>不属于 MySQL 索引类型的是( )。
+A. 重复值索引
+B. 唯一索引
+C. 主键索引
+D. 全文索引</p></article>
+<article id="156"><label><input type="checkbox"> <b>156 · 单选</b>　标记重练</label><p>索引可以提高执行( )语句的效率。
+A. DELETE
+B. UPDATE
+C. SELECT
+D. INSERT</p></article>
+<article id="157"><label><input type="checkbox"> <b>157 · 单选</b>　标记重练</label><p>以下对索引描述正确的是( )。
+A. 只能在一个字段上创建索引
+B. 创建索引一定会提升数据库的性能
+C. 一张表只能有一个索引
+D. 一张表可以有多个索引 </p></article>
+<article id="158"><label><input type="checkbox"> <b>158 · 填空</b>　标记重练</label><p>数据库管理系统的英文缩写是 ____。</p></article>
+<article id="159"><label><input type="checkbox"> <b>159 · 填空</b>　标记重练</label><p>结构化查询语言的英文缩写是 ____。</p></article>
+<article id="160"><label><input type="checkbox"> <b>160 · 填空</b>　标记重练</label><p>在 mysql 命令行中，除 quit 外，还可以使用 ____命令退出 MySQL。</p></article>
+<article id="161"><label><input type="checkbox"> <b>161 · 填空</b>　标记重练</label><p>关系模型中，属性的取值范围称为 ____。</p></article>
+<article id="162"><label><input type="checkbox"> <b>162 · 填空</b>　标记重练</label><p>描述概念模型最常用、最直观的工具是 ____图。</p></article>
+<article id="163"><label><input type="checkbox"> <b>163 · 填空</b>　标记重练</label><p>数据库设计一般分为需求分析、____、逻辑结构设计、物理结构设计、数据库实施、运行维护六个阶段。</p></article>
+<article id="164"><label><input type="checkbox"> <b>164 · 填空</b>　标记重练</label><p>E-R 图的三个基本要素是实体、属性和 ____。</p></article>
+<article id="165"><label><input type="checkbox"> <b>165 · 填空</b>　标记重练</label><p>两个实体集之间的联系类型可分为一对一、一对多和 ____三种。</p></article>
+<article id="166"><label><input type="checkbox"> <b>166 · 填空</b>　标记重练</label><p>在 E-R 图中，实体用矩形表示，属性用椭圆表示，联系用 ____表示。</p></article>
+<article id="167"><label><input type="checkbox"> <b>167 · 填空</b>　标记重练</label><p>1NF、2NF、3NF 中的 NF 是英文 Normal Form 的缩写，中文称为 ____。</p></article>
+<article id="168"><label><input type="checkbox"> <b>168 · 填空</b>　标记重练</label><p>创建数据表使用 ____TABLE 语句。</p></article>
+<article id="169"><label><input type="checkbox"> <b>169 · 填空</b>　标记重练</label><p>修改已有数据表的结构使用 ____TABLE 语句。</p></article>
+<article id="170"><label><input type="checkbox"> <b>170 · 填空</b>　标记重练</label><p>MySQL 中定义整数类型最常用的关键字是 ____。</p></article>
+<article id="171"><label><input type="checkbox"> <b>171 · 填空</b>　标记重练</label><p>用于限制列的取值必须满足指定条件的约束称为 ____约束。</p></article>
+<article id="172"><label><input type="checkbox"> <b>172 · 填空</b>　标记重练</label><p>使表中某列的值自动递增，应使用 ____属性。</p></article>
+<article id="173"><label><input type="checkbox"> <b>173 · 填空</b>　标记重练</label><p>向数据表插入记录使用的关键字是 ____。</p></article>
+<article id="174"><label><input type="checkbox"> <b>174 · 填空</b>　标记重练</label><p>修改数据表中记录使用 ____语句。</p></article>
+<article id="175"><label><input type="checkbox"> <b>175 · 填空</b>　标记重练</label><p>删除数据表中记录使用 ____语句。</p></article>
+<article id="176"><label><input type="checkbox"> <b>176 · 填空</b>　标记重练</label><p>在 UPDATE 语句中，为列赋新值使用的关键字是 ____。</p></article>
+<article id="177"><label><input type="checkbox"> <b>177 · 填空</b>　标记重练</label><p>INSERT、UPDATE、DELETE 语句中用来限定操作范围的条件子句是 ____。</p></article>
+<article id="178"><label><input type="checkbox"> <b>178 · 填空</b>　标记重练</label><p>SELECT 语句中指定查询条件的关键字是 ____。</p></article>
+<article id="179"><label><input type="checkbox"> <b>179 · 填空</b>　标记重练</label><p>对查询结果按某列分组使用 ____子句。</p></article>
+<article id="180"><label><input type="checkbox"> <b>180 · 填空</b>　标记重练</label><p>限制查询结果返回的记录条数使用 ____子句。</p></article>
+<article id="181"><label><input type="checkbox"> <b>181 · 填空</b>　标记重练</label><p>为列或表指定别名，通常使用 ____关键字。</p></article>
+<article id="182"><label><input type="checkbox"> <b>182 · 填空</b>　标记重练</label><p>在 WHERE 子句中判断某列取值是否落在某个区间，使用 ____。</p></article>
+<article id="183"><label><input type="checkbox"> <b>183 · 填空</b>　标记重练</label><p>创建视图使用的语句是 CREATE ____。</p></article>
+<article id="184"><label><input type="checkbox"> <b>184 · 填空</b>　标记重练</label><p>视图是一张 ____表，其数据并不单独存储。</p></article>
+<article id="185"><label><input type="checkbox"> <b>185 · 填空</b>　标记重练</label><p>删除视图使用 ____VIEW 语句。</p></article>
+<article id="186"><label><input type="checkbox"> <b>186 · 填空</b>　标记重练</label><p>创建视图时，用来引出视图所依据的 SELECT 查询语句的关键字是 ____。</p></article>
+<article id="187"><label><input type="checkbox"> <b>187 · 填空</b>　标记重练</label><p>查看视图的定义可使用 SHOW CREATE ____语句。</p></article>
+<article id="188"><label><input type="checkbox"> <b>188 · 填空</b>　标记重练</label><p>创建索引使用的语句是 CREATE ____。</p></article>
+<article id="189"><label><input type="checkbox"> <b>189 · 填空</b>　标记重练</label><p>删除索引使用 ____INDEX 语句。</p></article>
+<article id="190"><label><input type="checkbox"> <b>190 · 填空</b>　标记重练</label><p>定义主键后，系统会自动在该列上建立 ____索引。</p></article>
+<article id="191"><label><input type="checkbox"> <b>191 · 填空</b>　标记重练</label><p>索引在加快查询的同时，会额外占用 ____空间。</p></article>
+<article id="192"><label><input type="checkbox"> <b>192 · 填空</b>　标记重练</label><p>查看表中索引信息可使用 SHOW ____FROM 表名。</p></article>
+<article id="193"><label><input type="checkbox"> <b>193 · 填空</b>　标记重练</label><p>创建存储过程使用 CREATE ____语句。</p></article>
+<article id="194"><label><input type="checkbox"> <b>194 · 填空</b>　标记重练</label><p>调用存储过程使用 ____语句。</p></article>
+<article id="195"><label><input type="checkbox"> <b>195 · 填空</b>　标记重练</label><p>在存储过程或存储函数中声明局部变量，使用的关键字是 ____。</p></article>
+<article id="196"><label><input type="checkbox"> <b>196 · 填空</b>　标记重练</label><p>触发器按触发时机可分为 BEFORE 和 ____两类。</p></article>
+<article id="197"><label><input type="checkbox"> <b>197 · 填空</b>　标记重练</label><p>MySQL 中修改 SQL 语句结束符的命令是 ____。</p></article>
+<article id="198"><label><input type="checkbox"> <b>198 · 填空</b>　标记重练</label><p>事务的四个基本特性简称为 ____特性。</p></article>
+<article id="199"><label><input type="checkbox"> <b>199 · 填空</b>　标记重练</label><p>回滚（撤销）事务使用 ____语句。</p></article>
+<article id="200"><label><input type="checkbox"> <b>200 · 填空</b>　标记重练</label><p>提交事务使用 ____语句。</p></article>
+<article id="201"><label><input type="checkbox"> <b>201 · 填空</b>　标记重练</label><p>在事务内部设置保存点使用 ____语句。</p></article>
+<article id="202"><label><input type="checkbox"> <b>202 · 填空</b>　标记重练</label><p>事务的四个特性分别是原子性、一致性、____和持久性。</p></article>
+<article id="203"><label><input type="checkbox"> <b>203 · 填空</b>　标记重练</label><p>为用户授予权限使用 ____语句。</p></article>
+<article id="204"><label><input type="checkbox"> <b>204 · 填空</b>　标记重练</label><p>收回用户权限使用 ____语句。</p></article>
+<article id="205"><label><input type="checkbox"> <b>205 · 填空</b>　标记重练</label><p>删除用户使用 ____USER 语句。</p></article>
+<article id="206"><label><input type="checkbox"> <b>206 · 填空</b>　标记重练</label><p>MySQL 中备份数据库常用的命令行工具是 ____。</p></article>
+<article id="207"><label><input type="checkbox"> <b>207 · 填空</b>　标记重练</label><p>记录 MySQL 服务器启动、运行和停止过程中出错信息的日志称为 ____日志。</p></article>
+<article id="208"><label><input type="checkbox"> <b>208 · 填空</b>　标记重练</label><p>数据独立性分为逻辑独立性与物理独立性。当数据的物理存储结构改变时，其逻辑结构可以不变，因此，基于逻辑结构的应用程序不必修改，这种独立性是____。</p></article>
+<article id="209"><label><input type="checkbox"> <b>209 · 填空</b>　标记重练</label><p>多表连接查询中，按两表对应列取值相等进行连接称为 ____连接。</p></article>
+<article id="210"><label><input type="checkbox"> <b>210 · 填空</b>　标记重练</label><p>数据库只存储视图的____，不存储数据。</p></article>
+<article id="211"><label><input type="checkbox"> <b>211 · 填空</b>　标记重练</label><p>每张表只能有____个主键索引且不允许有空值。</p></article>
+<article id="212"><label><input type="checkbox"> <b>212 · 填空</b>　标记重练</label><p>一个数据库只能有1个内模式，但可以有____个外模式。</p></article>
+<article id="213"><label><input type="checkbox"> <b>213 · 填空</b>　标记重练</label><p>求某列最大值的聚合函数是 ____( )。</p></article>
+<article id="214"><label><input type="checkbox"> <b>214 · 填空</b>　标记重练</label><p>修改视图定义的语句是____。</p></article>
+<article id="215"><label><input type="checkbox"> <b>215 · 填空</b>　标记重练</label><p>索引是按照数据表中某一个或多个字段进行____，并用指针指向记录的位置。</p></article>
+<article id="216"><label><input type="checkbox"> <b>216 · 填空</b>　标记重练</label><p>一个数据库只能有____个内模式，但可以有____个外模式。</p></article>
+<article id="217"><label><input type="checkbox"> <b>217 · 填空</b>　标记重练</label><p>关系中的行称为____，列称为____。</p></article>
+<article id="218"><label><input type="checkbox"> <b>218 · 填空</b>　标记重练</label><p>若关系 R 有 4 个元组、关系 S 有 5 个元组，则 R×S 有____个元组。</p></article>
+<article id="219"><label><input type="checkbox"> <b>219 · 填空</b>　标记重练</label><p>MySQL 安装成功后，系统中会默认建立一个名为____的超级管理员。</p></article>
+<article id="220"><label><input type="checkbox"> <b>220 · 填空</b>　标记重练</label><p>在数据库设计步骤中，____阶段的任务是将概念模型转换为选用的数据库管理系统所支持的数据模型。</p></article>
+<article id="221"><label><input type="checkbox"> <b>221 · 填空</b>　标记重练</label><p>在数据库设计步骤中，____阶段的任务是收集并分析数据。</p></article>
+<article id="222"><label><input type="checkbox"> <b>222 · 填空</b>　标记重练</label><p>局部E-R图之间的冲突主要有属性冲突、____和____3种。</p></article>
+<article id="223"><label><input type="checkbox"> <b>223 · 填空</b>　标记重练</label><p>在关系模式的规范化中，____范式要求不在数据库中存储可以通过简单计算得出的数据。</p></article>
+<article id="224"><label><input type="checkbox"> <b>224 · 填空</b>　标记重练</label><p>存储精度要求较高的实数数据，最优的数据类型是____。</p></article>
+<article id="225"><label><input type="checkbox"> <b>225 · 填空</b>　标记重练</label><p>MySQL 中有文本字符串和二进制字符串，其中可以存储图片数据的是____。</p></article>
+<article id="226"><label><input type="checkbox"> <b>226 · 填空</b>　标记重练</label><p>请写出将数据表 stock 的结构完整地复制到新表 inventory 的完整语句：____。</p></article>
+<article id="227"><label><input type="checkbox"> <b>227 · 填空</b>　标记重练</label><p>请写出将数据表名 inventory 修改为 inventory2 的完整语句：____。</p></article>
+<article id="228"><label><input type="checkbox"> <b>228 · 填空</b>　标记重练</label><p>请写出删除数据表 inventory2 的完整语句：____。</p></article>
+<article id="229"><label><input type="checkbox"> <b>229 · 填空</b>　标记重练</label><p>若要求两张相关联的数据表保持数据的参照完整性，则应该指定____约束。</p></article>
+<article id="230"><label><input type="checkbox"> <b>230 · 填空</b>　标记重练</label><p>指定外键约束时，若要求从父表中删除某条数据时，子表中与该数据相关的所有外键字段值均设置为 NULL，则应该使用 ON DELETE 子句的____选项。</p></article>
+<article id="231"><label><input type="checkbox"> <b>231 · 填空</b>　标记重练</label><p>若要求性别字段值只能是“男”或“女”，则应该指定____约束。</p></article>
+<article id="232"><label><input type="checkbox"> <b>232 · 填空</b>　标记重练</label><p>若要求某个字段的值唯一且不允许为空值, 则应该指定____约束。</p></article>
+<article id="233"><label><input type="checkbox"> <b>233 · 填空</b>　标记重练</label><p>向数据表中插入数据，可以使用 INSERT 或____语句。</p></article>
+<article id="234"><label><input type="checkbox"> <b>234 · 填空</b>　标记重练</label><p>插入一条完整的数据时，可以省略字段名称，但插入数据的顺序必须和____顺序相同。</p></article>
+<article id="235"><label><input type="checkbox"> <b>235 · 填空</b>　标记重练</label><p>要修改指定条件的数据, 需要通过____子句指定要修改的数据应满足的条件。</p></article>
+<article id="236"><label><input type="checkbox"> <b>236 · 填空</b>　标记重练</label><p>对于创建数据表时指定了____约束的子表, 必须先插入父表中的数据, 然后才能插入子表中的数据。</p></article>
+<article id="237"><label><input type="checkbox"> <b>237 · 填空</b>　标记重练</label><p>删除父表中的数据时, 如果子表的 ON DELETE 子句的选项设置为____, 那么将同时自动删除子表中外键字段值与父表中要删除数据的主键字段值相同的所有数据。</p></article>
+<article id="238"><label><input type="checkbox"> <b>238 · 填空</b>　标记重练</label><p>当 SELECT 语句涉及多张表时, 各表共有的字段的表示形式为____。</p></article>
+<article id="239"><label><input type="checkbox"> <b>239 · 填空</b>　标记重练</label><p>当 SELECT 语句中包含 WHERE 子句和 GROUP BY 子句时, 先执行____子句。</p></article>
+<article id="240"><label><input type="checkbox"> <b>240 · 填空</b>　标记重练</label><p>使用自连接时需要为表指定两个____, 使之成为逻辑上的两张表。</p></article>
+<article id="241"><label><input type="checkbox"> <b>241 · 填空</b>　标记重练</label><p>HAVING 子句必须和____配合使用。</p></article>
+<article id="242"><label><input type="checkbox"> <b>242 · 填空</b>　标记重练</label><p>数据库只存储视图的____，不存储____。</p></article>
+<article id="243"><label><input type="checkbox"> <b>243 · 填空</b>　标记重练</label><p>可更新视图中的行和基本表中的行必须具有____的关系。</p></article>
+<article id="244"><label><input type="checkbox"> <b>244 · 填空</b>　标记重练</label><p>使用 INSERT 语句向视图插入的数据实际存入了____。</p></article>
+<article id="245"><label><input type="checkbox"> <b>245 · 填空</b>　标记重练</label><p>如果创建视图时使用了 WITH CHECK OPTION 子句，则在更新数据时系统会检查新数据是否符合视图定义中____子句指定的条件。</p></article>
+<article id="246"><label><input type="checkbox"> <b>246 · 填空</b>　标记重练</label><p>如果唯一索引是组合索引，则多个字段值的组合必须是____的。</p></article>
+<article id="247"><label><input type="checkbox"> <b>247 · 填空</b>　标记重练</label><p>全文索引只能在____、____或 TEXT 类型的字段上创建。</p></article>
+<article id="248"><label><input type="checkbox"> <b>248 · 填空</b>　标记重练</label><p>删除表中某个字段，则该字段上的索引____。 </p></article>
+<article id="249"><label><input type="checkbox"> <b>249 · 判断</b>　标记重练</label><p>数据库（DB）与数据库管理系统（DBMS）是同一个概念，只是叫法不同。（ ）
+A. 对
+B. 错</p></article>
+<article id="250"><label><input type="checkbox"> <b>250 · 判断</b>　标记重练</label><p>关系中每一列的数据必须来自同一个域，即列是同质的。（ ）
+A. 对
+B. 错</p></article>
+<article id="251"><label><input type="checkbox"> <b>251 · 判断</b>　标记重练</label><p>关系中元组的先后顺序可以任意交换，并不改变关系的含义。（ ）
+A. 对
+B. 错</p></article>
+<article id="252"><label><input type="checkbox"> <b>252 · 判断</b>　标记重练</label><p>MySQL 是一款开源的关系型数据库管理系统。（ ）
+A. 对
+B. 错</p></article>
+<article id="253"><label><input type="checkbox"> <b>253 · 判断</b>　标记重练</label><p>MySQL 安装后只能使用图形界面登录，不能使用命令行方式登录。（ ）
+A. 对
+B. 错</p></article>
+<article id="254"><label><input type="checkbox"> <b>254 · 判断</b>　标记重练</label><p>需求分析阶段的主要任务是弄清用户的数据需求、业务处理需求和性能要求。（ ）
+A. 对
+B. 错</p></article>
+<article id="255"><label><input type="checkbox"> <b>255 · 判断</b>　标记重练</label><p>E-R 图只能描述实体，不能描述实体之间的联系。（ ）
+A. 对
+B. 错</p></article>
+<article id="256"><label><input type="checkbox"> <b>256 · 判断</b>　标记重练</label><p>一个 m:n 联系转换为关系模式时，通常需要单独转换为一张关系表。（ ）
+A. 对
+B. 错</p></article>
+<article id="257"><label><input type="checkbox"> <b>257 · 判断</b>　标记重练</label><p>关系的范式越高越好，范式越高查询效率一定越高。（ ）
+A. 对
+B. 错</p></article>
+<article id="258"><label><input type="checkbox"> <b>258 · 判断</b>　标记重练</label><p>逻辑结构设计的任务是把概念模型转换为某个 DBMS 支持的数据模型。（ ）
+A. 对
+B. 错</p></article>
+<article id="259"><label><input type="checkbox"> <b>259 · 判断</b>　标记重练</label><p>一张表只能定义一个主键，但主键可以由多个列联合组成。（ ）
+A. 对
+B. 错</p></article>
+<article id="260"><label><input type="checkbox"> <b>260 · 判断</b>　标记重练</label><p>UNIQUE 约束要求被约束列的取值不能重复。（ ）
+A. 对
+B. 错</p></article>
+<article id="261"><label><input type="checkbox"> <b>261 · 判断</b>　标记重练</label><p>DROP TABLE 只删除表中的数据，表结构仍然保留。（ ）
+A. 对
+B. 错</p></article>
+<article id="262"><label><input type="checkbox"> <b>262 · 判断</b>　标记重练</label><p>CHAR 是定长字符串类型，VARCHAR 是可变长字符串类型。（ ）
+A. 对
+B. 错</p></article>
+<article id="263"><label><input type="checkbox"> <b>263 · 判断</b>　标记重练</label><p>定义为 PRIMARY KEY 的列允许取 NULL 值。（ ）
+A. 对
+B. 错</p></article>
+<article id="264"><label><input type="checkbox"> <b>264 · 判断</b>　标记重练</label><p>一条 INSERT 语句一次只能插入一条记录，不能同时插入多条。（ ）
+A. 对
+B. 错</p></article>
+<article id="265"><label><input type="checkbox"> <b>265 · 判断</b>　标记重练</label><p>DELETE FROM 表名 不带 WHERE 子句，会删除表中的全部数据。（ ）
+A. 对
+B. 错</p></article>
+<article id="266"><label><input type="checkbox"> <b>266 · 判断</b>　标记重练</label><p>DROP TABLE 会连同表结构一起删除，DELETE 只删除表中的数据。（ ）
+A. 对
+B. 错</p></article>
+<article id="267"><label><input type="checkbox"> <b>267 · 判断</b>　标记重练</label><p>UPDATE 语句中的 SET 子句可以同时修改多个列的值。（ ）
+A. 对
+B. 错</p></article>
+<article id="268"><label><input type="checkbox"> <b>268 · 判断</b>　标记重练</label><p>向定义了主键的表中插入与已有记录重复的主键值，MySQL 会正常插入。（ ）
+A. 对
+B. 错</p></article>
+<article id="269"><label><input type="checkbox"> <b>269 · 判断</b>　标记重练</label><p>SELECT 语句中，WHERE 子句必须写在 FROM 子句之前。（ ）
+A. 对
+B. 错</p></article>
+<article id="270"><label><input type="checkbox"> <b>270 · 判断</b>　标记重练</label><p>聚合函数 COUNT(*) 统计的是结果集中的行数，包括含 NULL 值的行。（ ）
+A. 对
+B. 错</p></article>
+<article id="271"><label><input type="checkbox"> <b>271 · 判断</b>　标记重练</label><p>ORDER BY 子句若未写明排序方式，默认按升序 ASC 排列。（ ）
+A. 对
+B. 错</p></article>
+<article id="272"><label><input type="checkbox"> <b>272 · 判断</b>　标记重练</label><p>HAVING 子句与 WHERE 子句作用完全相同，可以任意互换。（ ）
+A. 对
+B. 错</p></article>
+<article id="273"><label><input type="checkbox"> <b>273 · 判断</b>　标记重练</label><p>子查询一般写在另一个查询的括号中，可出现在 WHERE 或 FROM 子句里。（ ）
+A. 对
+B. 错</p></article>
+<article id="274"><label><input type="checkbox"> <b>274 · 判断</b>　标记重练</label><p>视图与基本表一样，会在磁盘上独立保存一份完整数据。（ ）
+A. 对
+B. 错</p></article>
+<article id="275"><label><input type="checkbox"> <b>275 · 判断</b>　标记重练</label><p>删除基本表后，建立在该表上的视图通常将无法正常使用。（ ）
+A. 对
+B. 错</p></article>
+<article id="276"><label><input type="checkbox"> <b>276 · 判断</b>　标记重练</label><p>视图可以像基本表一样，用 SELECT 语句进行查询。（ ）
+A. 对
+B. 错</p></article>
+<article id="277"><label><input type="checkbox"> <b>277 · 判断</b>　标记重练</label><p>所有视图都可以随意执行 INSERT、UPDATE、DELETE 操作。（ ）
+A. 对
+B. 错</p></article>
+<article id="278"><label><input type="checkbox"> <b>278 · 判断</b>　标记重练</label><p>通过视图隐藏表中的某些敏感列，可以提高数据的安全性。（ ）
+A. 对
+B. 错</p></article>
+<article id="279"><label><input type="checkbox"> <b>279 · 判断</b>　标记重练</label><p>一张数据表上最多只能创建一个索引。（ ）
+A. 对
+B. 错</p></article>
+<article id="280"><label><input type="checkbox"> <b>280 · 判断</b>　标记重练</label><p>创建索引后，执行 INSERT、UPDATE、DELETE 时需要同步维护索引，会带来额外开销。（ ）
+A. 对
+B. 错</p></article>
+<article id="281"><label><input type="checkbox"> <b>281 · 判断</b>　标记重练</label><p>只要建立了索引，所有 SQL 语句的执行速度都一定会提高。（ ）
+A. 对
+B. 错</p></article>
+<article id="282"><label><input type="checkbox"> <b>282 · 判断</b>　标记重练</label><p>主键列以及经常作为多表连接条件的列适合建立索引。（ ）
+A. 对
+B. 错</p></article>
+<article id="283"><label><input type="checkbox"> <b>283 · 判断</b>　标记重练</label><p>执行 DROP INDEX 会把基本表中的数据一起删除。（ ）
+A. 对
+B. 错</p></article>
+<article id="284"><label><input type="checkbox"> <b>284 · 判断</b>　标记重练</label><p>存储过程是预先编写并存储在数据库中的一组 SQL 语句，可以被反复调用。（ ）
+A. 对
+B. 错</p></article>
+<article id="285"><label><input type="checkbox"> <b>285 · 判断</b>　标记重练</label><p>存储函数必须通过 RETURN 语句向调用者返回一个值。（ ）
+A. 对
+B. 错</p></article>
+<article id="286"><label><input type="checkbox"> <b>286 · 判断</b>　标记重练</label><p>执行 SELECT 查询语句可以触发触发器自动运行。（ ）
+A. 对
+B. 错</p></article>
+<article id="287"><label><input type="checkbox"> <b>287 · 判断</b>　标记重练</label><p>事件（EVENT）是按设定的时间或周期由 MySQL 自动执行的任务。（ ）
+A. 对
+B. 错</p></article>
+<article id="288"><label><input type="checkbox"> <b>288 · 判断</b>　标记重练</label><p>存储过程的参数类型只有 IN 一种。（ ）
+A. 对
+B. 错</p></article>
+<article id="289"><label><input type="checkbox"> <b>289 · 判断</b>　标记重练</label><p>事务是用户定义的一个数据库操作序列，这些操作要么全部执行，要么全部不执行。（ ）
+A. 对
+B. 错</p></article>
+<article id="290"><label><input type="checkbox"> <b>290 · 判断</b>　标记重练</label><p>执行 COMMIT 之后，仍可以用 ROLLBACK 撤销该事务的修改。（ ）
+A. 对
+B. 错</p></article>
+<article id="291"><label><input type="checkbox"> <b>291 · 判断</b>　标记重练</label><p>事务的隔离性是指一个事务的执行不应受到其他事务的干扰。（ ）
+A. 对
+B. 错</p></article>
+<article id="292"><label><input type="checkbox"> <b>292 · 判断</b>　标记重练</label><p>MyISAM 存储引擎支持事务和外键约束。（ ）
+A. 对
+B. 错</p></article>
+<article id="293"><label><input type="checkbox"> <b>293 · 判断</b>　标记重练</label><p>MySQL 中 autocommit 默认值为 1，即每条 SQL 语句自动作为一个事务提交。（ ）
+A. 对
+B. 错</p></article>
+<article id="294"><label><input type="checkbox"> <b>294 · 判断</b>　标记重练</label><p>MySQL 的用户和权限信息主要存放在系统数据库 mysql 的权限表中。（ ）
+A. 对
+B. 错</p></article>
+<article id="295"><label><input type="checkbox"> <b>295 · 判断</b>　标记重练</label><p>GRANT 语句用于为用户授予指定数据库或数据表的操作权限。（ ）
+A. 对
+B. 错</p></article>
+<article id="296"><label><input type="checkbox"> <b>296 · 判断</b>　标记重练</label><p>定期备份数据库是保障数据安全、防止数据丢失的重要措施。（ ）
+A. 对
+B. 错</p></article>
+<article id="297"><label><input type="checkbox"> <b>297 · 判断</b>　标记重练</label><p>二进制日志只能用于主从复制，完全不能用于数据恢复。（ ）
+A. 对
+B. 错</p></article>
+<article id="298"><label><input type="checkbox"> <b>298 · 判断</b>　标记重练</label><p>为方便管理，应当把所有用户都设置为拥有 root 用户的全部权限。（ ）
+A. 对
+B. 错</p></article>
+<article id="299"><label><input type="checkbox"> <b>299 · 判断</b>　标记重练</label><p>数据库管理系统（DBMS）是位于用户与操作系统之间的一层数据管理软件。（ ）
+A. 对
+B. 错</p></article>
+<article id="300"><label><input type="checkbox"> <b>300 · 判断</b>　标记重练</label><p>数据库设计并实施完成以后就不再需要任何运行维护工作。（ ）
+A. 对
+B. 错</p></article>
+<article id="301"><label><input type="checkbox"> <b>301 · 判断</b>　标记重练</label><p>满足 3NF 的关系模式一定也满足 2NF 和 1NF。（ ）
+A. 对
+B. 错</p></article>
+<article id="302"><label><input type="checkbox"> <b>302 · 判断</b>　标记重练</label><p>一张表中可以定义多个 UNIQUE 约束，但只能定义一个主键。（ ）
+A. 对
+B. 错</p></article>
+<article id="303"><label><input type="checkbox"> <b>303 · 判断</b>　标记重练</label><p>LIMIT 子句必须写在 SELECT 语句的最前面。（ ）
+A. 对
+B. 错</p></article>
+<article id="304"><label><input type="checkbox"> <b>304 · 判断</b>　标记重练</label><p>视图可以基于另一个已经存在的视图来定义。（ ）
+A. 对
+B. 错</p></article>
+<article id="305"><label><input type="checkbox"> <b>305 · 判断</b>　标记重练</label><p>删除数据表时，该表上建立的所有索引会被一并删除。（ ）
+A. 对
+B. 错</p></article>
+<article id="306"><label><input type="checkbox"> <b>306 · 判断</b>　标记重练</label><p>局部变量可以在存储过程的任意位置随时声明，不必集中在开头。（ ）
+A. 对
+B. 错</p></article>
+<article id="307"><label><input type="checkbox"> <b>307 · 判断</b>　标记重练</label><p>事务的隔离性是指一个事务的执行不应受到其他事务的干扰。( )
+A. 对
+B. 错</p></article>
+<article id="308"><label><input type="checkbox"> <b>308 · 判断</b>　标记重练</label><p>用备份文件恢复数据库之前，通常需要先创建好目标数据库。（ ）
+A. 对
+B. 错 </p></article>
+<article id="309"><label><input type="checkbox"> <b>309 · 填空</b>　标记重练</label><p>使用 “FROM reader LEFT JOIN borrow ON reader.reader_id = borrow.reader_id”实现读者表 reader 与借还书表 borrow 的连接查询时, 结果集中将包含______表的全部记录。</p></article>
+<script>let only=false;function show(){let k=kw.value.trim().toLowerCase(),n=0;for(let a of document.querySelectorAll('article')){a.hidden=(only&&!a.querySelector('input').checked)||(k&&(/^\d+$/.test(k)?a.id!==k:!a.textContent.toLowerCase().includes(k)));if(!a.hidden)n++}num.textContent=n+' 题'}kw.oninput=show;rev.onclick=()=>{only=!only;rev.textContent=only?'显示全部':'只看标记';show()};document.onchange=show;show()</script><div style="padding:32px 0;text-align:center"><a style="color:#14645f;font:600 15px system-ui" href="index.html">← 返回期末复习目录</a></div></html>
