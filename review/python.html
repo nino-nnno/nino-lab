@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 基础与应用 · 期末复习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#20382f;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1090px;margin:auto;padding:36px 4%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #cad6cd;padding-bottom:18px}a{color:#195a47;text-decoration:none;font-weight:600}section{display:grid;grid-template-columns:265px minmax(0,1fr);gap:5%;margin-top:32px}h1{font-size:25px;line-height:1.35;margin:0 0 8px}small,summary,#meta{font-size:14px;color:#52695f}summary{cursor:pointer;font-weight:600}details{margin:18px 0}details div{padding:6px 0;border-bottom:1px solid #dde4dc;font-size:15px}button,select,input{font:inherit;color:inherit;border:1px solid #ccd8d0;border-radius:9px;background:white;padding:9px 13px;min-height:44px;max-width:100%}button{cursor:pointer;font-size:15px}button:disabled{cursor:default}button:enabled:hover{border-color:#157056}select,input{display:block;width:100%;margin:10px 0}.row button{flex:1;padding:8px 4px}button[aria-pressed=true],.go{background:#165b47;color:white;border-color:#165b47}article{background:white;border:1px solid #dce3db;border-radius:16px;padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}h2{font-size:19px;line-height:1.65;margin:12px 0 20px;font-weight:600;white-space:pre-wrap}#choices button{display:flex;gap:12px;width:100%;margin:9px 0;text-align:left;font-size:16px;white-space:pre-wrap}#choices .ok,#result{background:#e5f4eb;border-color:#4d9878;color:#14583b}#choices .bad,#result.bad{background:#fff0e8;color:#98391f;border-color:#c48065}#result{padding:12px;border-radius:8px;white-space:pre-wrap;margin:14px 0}textarea{width:100%;resize:vertical;padding:12px;font:16px/1.5 monospace;border:1px solid #cad6cd;border-radius:8px}footer{margin-top:18px;flex-wrap:wrap}#jump{width:66px;margin:0;padding:6px;text-align:center}progress{width:100%;height:6px;accent-color:#19654e}#mark{margin-left:auto}#nav{display:flex;align-items:center;gap:5px}#check{margin-top:10px}button:disabled:not(#choices button){opacity:.45}
+@media(max-width:760px){main{padding:16px 4%}section{display:block;margin-top:16px}header{padding-bottom:10px}h1{font-size:22px}details{margin:9px 0}.filters{display:flex;gap:6px}.filters>*{margin:4px 0 9px;min-width:0}select{flex:1.5}input{flex:1}article{margin-top:14px}h2{font-size:17px}footer button{padding:7px 10px}#nav{order:3;width:100%;justify-content:center}#mark{margin:auto}}
+</style><main><header><a href="index.html">← 期末复习</a><small id="status">错题保存在本机</small></header>
+<section><aside><h1>Python 基础与应用</h1><small>学习通作业练习 · 26 题</small><details><summary>考前速记</summary><div>列表从 0 开始，切片 [2:5] 取第 3 至 5 项。</div><div>append 加一个元素，extend 逐个追加。</div><div>集合用 & 求交集，竖线求并集，^ 求对称差。</div><div>空字典用 {}，空集合用 set()。</div><div>*args 接收位置参数，len(args) 判断个数。</div></details><div class="filters"><select id="group" aria-label="题目分类"><option value="">全部分类</option></select><input id="search" type="search" placeholder="搜题或考点" aria-label="搜索"></div>
+<div class="row"><button id="all">顺序练</button><button id="sample">随机 10 题</button><button id="wrong">错题</button></div></aside>
+<div><article id="card"><div id="meta"></div><progress id="bar"></progress><h2 id="question"></h2><div id="choices"></div><button class="go" id="check">核对答案</button><div id="result" role="status" hidden></div></article>
+<footer id="foot"><button id="prev">上一题</button><div id="nav"><input id="jump" type="number" min="1" aria-label="跳转题号"><small id="total"></small></div><button id="mark">加入错题</button><button id="next" class="go">下一题</button></footer></div></section></main>
+<script>
+const bank=[["学习通 · 运算", "输入两个整数求出和差积商并输出结果到屏幕。", "a, b = int(input()), int(input())\nprint(a+b, a-b, a*b, a/b if b else \"除数为零\")", [], ""], ["学习通 · 循环", "输入10个整数数据，求出数据的和并输出。", "print(sum(int(input()) for _ in range(10)))", [], ""], ["学习通 · 列表", "创建一个列表 lst，里面元素为 10, 20, 30, 40, 50。", "(1) lst = [10, 20, 30, 40, 50]", [], ""], ["学习通 · 列表", "使用索引取出列表 nums = [5, 8, 13, 21, 34] 的第 3 个元素（13）", "(1) nums[2]", [], ""], ["学习通 · 列表", "给定 a = [1, 2, 3]，用 append 添加数字 4", "(1) a.append(4)", [], ""], ["学习通 · 列表", "b = [10, 20, 40] ，在 20 和 40 中间插入 30", "(1) b.insert(2, 30)", [], ""], ["学习通 · 列表", "c = [\" 苹果\", \"香蕉\", \"橙子\"]，删掉 \"香蕉\"。", "(1) c.remove(\" 香蕉\");del c[c.index(\"香蕉\")]", [], ""], ["学习通 · 列表", "d = [11, 22, 33, 44] ，删除最后一个元素。", "(1) d.pop();del d[-1];del d[3]", [], ""], ["学习通 · 列表", "e = [1,2,3,4,5,6,7,8] ，切片取出 [3,4,5]。", "(1) e[2:5]", [], ""], ["学习通 · 列表", "f = [100, 200, 300] ，把 200 修改成 250。", "(1) f[1] = 250", [], ""], ["学习通 · 列表", "list1 = [1, 2] ，list2 = [3, 4]，把两个列表合并成一个新列表。", "(1) list1 + list2;list1.extend(list2)", [], ""], ["学习通 · 列表", "g = [9, 2, 7, 1, 5] ，从小到大排序。", "(1) g.sort()", [], ""], ["学习通 · 集合", "以下关于 Python 集合（set）说法正确的是？", "C", ["集合里面元素可以重复", "集合是有序序列，可以通过下标取值", "集合中的元素必须是不可变类型", "集合使用()来创建"], ""], ["学习通 · 集合", "执行代码： s = {1,2,2,3} ， print(s) 的输出结果是？", "B", ["{1,2,2,3}", "{1,2,3}", "[1,2,3]", "(1,2,3)"], ""], ["学习通 · 集合", "下列哪种方式可以创建一个空集合？", "B", ["s = {}", "s = set()", "s = ()", "s = [ ]"], ""], ["学习通 · 集合", "已知 s1 = {1,2,3} ， s2 = {3,4,5} ， s1 & s2 的结果是？", "B", ["{1,2,3,4,5}", "{3}", "{1,2}", "{4,5}"], ""], ["学习通 · 集合", "已知 s1 = {1,2,3} ， s2 = {3,4,5} ， s1 | s2 表示？", "B", ["交集", "并集", "差集", "异或集"], ""], ["学习通 · 集合", "已知 s1 = {1,2,3} ， s2 = {3,4,5} ， s1 - s2 的结果是？", "A", ["{1,2}", "{4,5}", "{3}", "{1,2,3,4,5}"], ""], ["学习通 · 集合", "集合方法中，用来删除指定元素，元素不存在不会报错的是？", "B", ["remove ()", "discard ()", "pop ()", "del"], ""], ["学习通 · 集合", "下面哪个元素不能放到集合里面？（）", "D", ["数字10", "字符串\"abc\"", "元组(1,2)", "列表[1,2]"], ""], ["学习通 · 集合", "s = {1,2,3} ，执行 s.add(2) 之后，集合 s 是？（）", "B", ["{1,2,2,3}", "{1,2,3}", "{1,3}", "报错"], ""], ["学习通 · 集合", "已知 s1 = {1,2,3} ， s2 = {3,4,5} ， s1 ^ s2 的结果是？", "B", ["{3}", "{1,2,4,5}", "{1,2,3,4,5}", "{1，2}"], ""], ["学习通 · 字典", "请按要求写出命令代码： 1. 定义空字典 d 2. 向 d 新增 2 个键值对元素 { “ a ” :1, ” b ” :3} 3. 修改第 2 个元素的值为 50 4. 判断字符 \"c\" 是否是 d 的键 5. 计算 d 的长度 6. 清空 d", "d = {}\nd.update(a=1, b=3)\nd[\"b\"] = 50\n\"c\" in d\nlen(d)\nd.clear()", [], ""], ["学习通 · 字典", "以下哪条语句定义了一个Python字典", "A", ["{ }", "{1, 2, 3}", "[1, 2, 3]", "(1, 2, 3)"], ""], ["学习通 · 字典", "以下不能创建一个字典的语句是", "C", ["dict1 = {}", "dict2 = { 3 : 5 }", "dict3 = {[1,2,3]:’uestc’}", "dict4 = {(1,2,3): ‘uestc’}"], ""], ["学习通 · 函数", "写一个可变参数函数，按参数个数计算正方形、长方形或梯形的面积。", "def area(*args):\n    if len(args) == 1: return args[0]**2\n    if len(args) == 2: return args[0]*args[1]\n    if len(args) == 3: return (args[0]+args[1])*args[2]/2\n    raise ValueError(\"需要 1 至 3 个参数\")", [], ""]], $=id=>document.getElementById(id),key='review-v1-python'
+let mode='all',list=[],pos=0,errors=new Set(),saved={},picked=new Set(),locked=false
+try{saved=JSON.parse(localStorage.getItem(key)||'{}');errors=new Set(saved.errors||[])}catch{}
+const group=$('group')
+for(const g of new Set(bank.map(x=>x[0])))group.add(new Option(g+' · '+bank.filter(x=>x[0]===g).length,g))
+function save(){
+ $('wrong').textContent='错题 '+errors.size
+ $('mark').textContent=errors.has(list[pos])?'移出错题':'加入错题'
+ if(mode==='all'&&!$('search').value&&list.length){saved.group=group.value;saved.pos=pos}
+ try{localStorage.setItem(key,JSON.stringify({...saved,errors:[...errors]}))}catch{$('status').textContent='仅本页保存'}
+}
+function filter(m='all',p=0){
+ mode=m
+ const term=$('search').value.trim().toLowerCase()
+ list=bank.map((_,i)=>i).filter(i=>(!group.value||bank[i][0]===group.value)&&(mode!=='wrong'||errors.has(i))&&bank[i].join(' ').toLowerCase().includes(term))
+ if(mode==='sample'){for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}list=list.slice(0,10)}
+ for(const id of ['all','sample','wrong'])$(id).setAttribute('aria-pressed',id===mode)
+ show(p)
+}
+function show(n){
+ pos=n>=0&&n<list.length?n:0
+ locked=false;picked.clear();save()
+ $('choices').replaceChildren()
+ $('result').hidden=true;$('check').hidden=!list.length;$('foot').style.display=list.length?'':'none'
+ $('bar').hidden=!list.length
+ if(!list.length){$('meta').textContent='';$('question').textContent=mode==='wrong'?'当前范围没有错题':'没有匹配的题目';return}
+ const [g,q,a,o]=bank[list[pos]]
+ $('bar').max=list.length;$('bar').value=pos+1
+ $('meta').textContent=g+'　/　'+(!o.length?'自测':o.length===2?'判断':a.length>1?'多选':'单选')+'　'+(pos+1)+' / '+list.length
+ $('question').textContent=q
+ $('jump').value=pos+1;$('jump').max=list.length;$('total').textContent='/ '+list.length
+ $('prev').disabled=!pos;$('next').textContent=pos===list.length-1?(mode==='sample'?'再来一组':'回到首题'):'下一题'
+ $('check').hidden=o.length>0&&a.length===1;$('check').textContent=o.length?'核对答案':'查看参考答案'
+ o.forEach((v,i)=>{
+ let b=document.createElement('button'),l='ABCDEF'[i];b.textContent=l+'　'+v;b.setAttribute('aria-pressed',false)
+ b.onclick=()=>{if(locked)return;if(picked.has(l))picked.delete(l);else picked.add(l);b.setAttribute('aria-pressed',picked.has(l));if(a.length===1)check()}
+ $('choices').append(b)})
+ if(!o.length){let t=document.createElement('textarea');t.rows=3;t.placeholder='先试着写答案（可选）';$('choices').append(t)}
+}
+function check(){
+ const [g,q,a,o,e]=bank[list[pos]],right=[...picked].sort().join('')===a
+ if(o.length&&!picked.size){$('check').textContent='请先选择选项';return}
+ locked=true;$('check').hidden=true
+ if(o.length&&!right)errors.add(list[pos])
+ ;[...$('choices').querySelectorAll('button')].forEach((b,i)=>{b.disabled=true;let l='ABCDEF'[i];b.className=a.includes(l)?'ok':picked.has(l)?'bad':''})
+ save();$('result').hidden=false;$('result').className=o.length&&!right?'bad':''
+ $('result').textContent=(o.length?(right?'答对了 · ':'已加入错题 · 正确答案 '):'参考答案\n')+(o.length===2?o[a==='A'?0:1]:a)+(e?'\n'+e:'')
+}
+function move(i){show(i);if($('card').getBoundingClientRect().top<0)$('card').scrollIntoView()}
+$('next').onclick=()=>{if(pos===list.length-1&&mode!=='all')filter(mode);else move(pos+1)}
+$('prev').onclick=()=>move(pos-1)
+$('jump').onchange=e=>move(Number(e.target.value)-1)
+$('check').onclick=check
+$('mark').onclick=()=>{let id=list[pos];if(errors.has(id)){errors.delete(id);if(mode==='wrong'){list.splice(pos,1);show(pos)}}else errors.add(id);save()}
+group.onchange=()=>filter(mode);$('search').oninput=()=>filter(mode)
+for(const id of ['all','sample','wrong'])$(id).onclick=()=>{if(id==='wrong'){group.value='';$('search').value=''}filter(id)}
+group.value=saved.group||'';filter('all',saved.pos||0)
+</script></html>
